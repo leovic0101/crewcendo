@@ -1,0 +1,63 @@
+{
+  "version": "2.1.6",
+  "status": "accepted local release",
+  "date": "2026-12-27",
+  "scope": "supervised ForgeMind workflow",
+  "decision": "decisions/DEC-0010_2026-12-27_walk-216-release_v01.html",
+  "release_sha256": "cbfa509cc779f5d09f1d9a285ac38a93771ff4bca4434551a2a0200e9a8be1ba",
+  "runtime_sha256": {
+    "guard.py": "442af2e70185062beff534e62ec39bf81b644440dd73c332e33275a3293e50bc",
+    "inputs.json": "5b500af5ff480c93d132ae9ce4be6970836e960f35b4ccc707b270f2d52f853b",
+    "policy.json": "14767dbe1fb91f1c3e7464ee032bbb445d79884dc34a85f28b757e011f7aaee8",
+    "test_guard.py": "7b654a7f82d381a07ba4fec494a1dd6d0e16d1a9eadf6ad44763be6e024d3e62",
+    "planner.py": "a1ed15f5a76577471f7be591a565e7a49dd7e09bd2524ef44130d280ec32b648",
+    "source.py": "7189a02b108149413428aa560e96b88dc14c650475d92e2f8c08dfa6d648c045",
+    "center.py": "c7c590ee105daae65c4668feec8f7ef81e0a6e81fbca427cecf238e998deae1e",
+    "flow.py": "863efa37f3fcbedf0ccf4e85212c59e5eae2a2302c54faa5748c1bc864dfa2e5",
+    "test_flow.py": "c3428a5f6d5a503914396b40262e736d353a22dd5c171a24e19bdb368dcc7fce"
+  },
+  "documents_sha256": {
+    "ARC-0001_2026-12-27_walk-2.1.6-agent-workflow_v01.html": "863b8e20eac4ae564920e613b191fa53da7a046c62e624095cad4ce76001dcf4",
+    "GDE-0002_2026-12-27_walk-2.1.6-quick-start_v01.html": "f05ae888cd2faef60256ebfd67963484d72914ddee2dcc299f97412462933638",
+    "MAN-0003_2026-12-27_walk-2.1.6-user-manual_v01.html": "1e94f1cfe47c5448c9c396b6a0e94e9df6b3a5131faaa390c021fce9dccafa1d",
+    "decisions/DEC-0010_2026-12-27_walk-216-release_v01.html": "fc0f02858387839ca6ea3aceb186c4c669c2dd632fc4d452789c4684fad4bd8f"
+  },
+  "validation_sha256": {
+    "validation/VAL-0017_2026-12-27_walk-216-compass_v01.html": "adda75b6179cab30c71dd4bc190258194f0be3af26b013043ff9eee08b614727"
+  },
+  "launcher_sha256": {
+    "/Volumes/dev/development/shared-copilot/.vscode/tasks.json": "d9b8b1bc20980cb2c39992f1cb1919a3b83a8e4c4a047e383b34fdc568d39b78",
+    "/Volumes/dev/development/forgemind/ForgeMind.code-workspace": "3ecf081bfab57d58305b7d712a2475e7c97e2c301c632e0b777fe2bb5171a11c"
+  },
+  "work_decisions_at_release": 0,
+  "recordings": {
+    "ready": {
+      "key": "a6edbf4894264223ab67fe62cad52d37",
+      "times": [
+        "18:23:45",
+        "18:23:48",
+        "18:23:54",
+        "18:23:59",
+        "18:24:03",
+        "18:24:10",
+        "18:24:11",
+        "18:24:12",
+        "18:24:20"
+      ]
+    },
+    "hold": {
+      "key": "0d59f6f839024f1f8901ea356f0e0859",
+      "times": [
+        "18:22:42",
+        "18:22:45",
+        "18:22:51",
+        "18:23:00",
+        "18:23:07",
+        "18:23:15",
+        "18:23:16",
+        "18:23:17",
+        "18:23:25"
+      ]
+    }
+  }
+}

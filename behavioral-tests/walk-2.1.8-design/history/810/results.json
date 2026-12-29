@@ -1,0 +1,61 @@
+{
+  "version": "2.1.8",
+  "build": "Walk-Copilot-2.1.8-810",
+  "status": "Hold",
+  "provider": "copilot/gpt-6.1-terra",
+  "work": "8c0b1883c34c4c7fb07f5dbdd00217b5",
+  "time": "2026-12-28T23:35:05.524032+00:00",
+  "evidence": "7eef71a59c98d099f2eb9896d3641e1075ef7fae57af222ee333d118b22c282e",
+  "runtime": "c7e9b064f7a8f89cc9a56539fe8cbce7728c3808f15e2a53890d7a5493e1fc86",
+  "vsix": "a826f1bd58878764cbed219c5d7e637e0ca069776671c059e511027fb64677a2",
+  "dispatch": [
+    {
+      "time": "2026-12-28T23:35:05.592459+00:00",
+      "role": "Compass",
+      "stage": "plan",
+      "input": "8f124a4a926031527eaf3277325eac37b0770981cca04fd665c667c8c23a8a07"
+    },
+    {
+      "time": "2026-12-28T23:35:20.901705+00:00",
+      "role": "Probe",
+      "stage": "test",
+      "input": "12a46901bdf152e59031453ffea3153536cce5e9d418af581646cbdf0a421a29"
+    },
+    {
+      "time": "2026-12-28T23:35:37.817069+00:00",
+      "role": "Bastion",
+      "stage": "risk",
+      "input": "d22a5423695e61b509d311d475369e4658f44d8c48d485ca3bb9c125302ff037"
+    },
+    {
+      "time": "2026-12-28T23:35:59.402817+00:00",
+      "role": "Atlas",
+      "stage": "design",
+      "input": "c6a9ed4d3247ed7328acf49bc482fd0d0d079770d8ae68def143a8099aacb82d"
+    },
+    {
+      "time": "2026-12-28T23:36:16.856812+00:00",
+      "role": "Sentinel",
+      "stage": "review",
+      "input": "489004b6d3b68e02b5a62e12e3fc17cdc7d551f5a6d038bf3e43921c3c16ef6e"
+    },
+    {
+      "time": "2026-12-28T23:36:37.232925+00:00",
+      "role": "Compass",
+      "stage": "final",
+      "input": "d82efeb563bc1b46c51ead33371cc1d74ff6674742341332b663ce508111c25d"
+    }
+  ],
+  "history": [
+    "f4890c8f6cf9413cac28abfb17d4ccfe",
+    "a1fe9a8bdac0408e8d04a05fd54a1dfa",
+    "3fd0274b57e647809a8b5d245a97df11",
+    "8c0b1883c34c4c7fb07f5dbdd00217b5"
+  ],
+  "artifacts": {
+    "m0-adr-proposals.md": "a5079578640128bc40fb8c402be86e0ec23e71aa21a0b65b317a13619ed3c298",
+    "m0-threat-model.md": "17b6f9a031a56c660b9829fed028514e1eea2a75f4832ff3e36294f1afb22650",
+    "m0-interfaces.md": "04681f51cc0d0e65d0740b77b24ee085f4c5368b66c5238ac212b4ba8d9ad8fb",
+    "review.json": "746f1c3460fd293a6410ffa753f347e7c82e3fdf1a2d1cab7bf8b292e221cb61"
+  }
+}

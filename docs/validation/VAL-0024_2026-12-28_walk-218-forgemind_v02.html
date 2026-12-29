@@ -1,0 +1,417 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'"><title>ForgeMind · Compass design review</title><style>
+body{background:#edf1ef;color:#162f40;font:17px/1.55 system-ui;margin:auto;max-width:970px;padding:3vw;overflow-wrap:anywhere}section,header,form{background:white;padding:clamp(16px,3vw,36px);border-radius:18px;margin-bottom:18px}header{color:white;background:#123447}small{color:#92edcf}h2,h1{line-height:1.18}h2,b{color:#076654}summary,button{cursor:pointer;font-weight:650;padding:10px}button{background:#09685e;color:white;border:0;border-radius:8px}pre{white-space:pre-wrap;font:inherit}label{display:block;padding:12px}input{font:inherit}th,td{padding:8px;border-bottom:1px solid #cad8d2;text-align:left;vertical-align:top}table{width:100%;font-size:15px;border-collapse:collapse}button{margin:3px}button.active,button:hover{background:#ffcf6f;color:#102e40}output{display:block;padding:14px;background:#e5f5f0}summary{color:#15504f}</style>
+<header><small>WALK 2.1.8　/　FORGEMIND　/　M0-02</small><h1>Hold</h1><p>Probe requested a hold · Bastion requested a hold · Atlas requested a hold · Sentinel requested a hold · Compass requested a hold · Compass identified a blocker</p><code>8c0b1883c34c4c7fb07f5dbdd00217b5</code><p>2026-12-28T23:35:05.524032+00:00 · copilot/gpt-6.1-terra</p></header><section><h2>What happened</h2><p>HOLD for draft retention: checkpoint freshness and rollback-resistant anchoring remain unspecified. Citation coverage and DEV acceptance boundaries also remain unresolved. Implementation is independently blocked.</p><p><b>Compass recommends</b> · Retain HOLD pending human review. Define citation coverage, DEV rejection and rollback-resistant freshness; specify race and restart tests. Extra verification costs time but limits replay and stale-evidence risks.</p><p><b>Independent review</b> · Advisory design review only. Evidence is limited to the supplied drafts; repository guidance and implementation were not inspected. Unresolved citation and DEV acceptance boundaries hold draft retention. The human decides disposition. Implementation remains independently blocked by unverified SUP-01, SEC-01 review, unassigned owners and missing qualified fixtures.</p><p>Five roles · Six requests · 14 proposed tests · Eight error outcomes · Zero live decisions</p></section><section><h2>Why the draft is on hold</h2>
+<p>With separate reports for each candidate, five candidates need at least 35 references. The contract permits 32. How should the model cite a report without receiving a protected key?</p>
+<p><b>Proposed correction outside the reviewed draft</b> · Limit each proposal to four candidates with eight temporary references each. Resolve those references locally. Two supplemental checks reproduced the count problem and tested a smaller batch with missing, duplicate, unknown and foreign references.</p>
+<p>Keep synthetic evidence out of acceptance even if someone removes a DEV label. Require trusted origin. Test units changes on both sides of publication and restart from a stale journal after withdrawal. These product tests are pending. No owner action can lift this hold on the sealed run.</p></section><section><h2>One prompt in ForgeMind</h2><p>Copilot Chat · Local → Ask · GPT-6.1 Terra</p><pre>@walkdesign M0-02</pre>
+<p>Compass wrote the assignments and reconciled the results. The independent controller enforced a fixed order and a separate, tool-free request for each step. Probe and Bastion each saw their own brief and the same contract. Neither saw the other’s response or Atlas’s design. Atlas received both. Sentinel reviewed the original contributions.</p>
+<div id="route"><button data-note="23:35:05 UTC · HOLD. Checkpoint freshness and rollback-resistant anchoring are unspecified. Coordinated replay could restore revoked state. SUP-01 owner verification and SEC-01 completion remain implementation prerequisites. The human owner decides.">1 · Compass</button><button data-note="23:35:20 UTC · Five candidates may need 35 reports but allow 32 keys; clarify coverage. SUP-01 and SEC-01 block implementation. Proposed tests use isolated stores, recording fakes, redacted denial audits and zero device calls.">2 · Probe</button><button data-note="23:35:37 UTC · Artifact citations and DEV acceptance boundaries remain underspecified. Atlas: define them; Probe: propose tests; Sentinel: review residuals. SUP-01 and SEC-01 precede implementation. Later tests remain pending. Denials preserve protected state, redact audit and leave device spy empty.">3 · Bastion</button><button data-note="23:35:59 UTC · ADR-P proposed: resolve 35 reports versus 32 keys, model key exclusion versus citations, and DEV acceptance boundaries. SUP-01 verification, SEC-01 review, assigned owners and qualified fixtures remain implementation prerequisites.">4 · Atlas</button><button data-note="23:36:16 UTC · Advisory design review only. Evidence is limited to the supplied drafts; repository guidance and implementation were not inspected. Unresolved citation and DEV acceptance boundaries hold draft retention. The human decides disposition. Implementation remains independently blocked by unverified SUP-01, SEC-01 review, unassigned owners and missing qualified fixtures.">5 · Sentinel</button><button data-note="23:36:37 UTC · Retain HOLD pending human review. Define citation coverage, DEV rejection and rollback-resistant freshness; specify race and restart tests. Extra verification costs time but limits replay and stale-evidence risks.">6 · Compass</button></div><p><button id="play">Replay handoffs</button></p><output aria-live="polite">Select a role for an excerpt of its recorded response. Playback is local.</output>
+<p>Build 810 used six role requests for this work item. Its separate revocation check used one planning call. Builds 805–808 each used seven calls including the revocation drill. Build 809 stopped after its drill and five review responses. Across these six builds, 41 model requests may consume subscription credits. No billing amount was verified. All six requests in this review used the same model. Context isolation does not remove shared model bias. This workflow uses the pinned role profiles through Copilot’s model interface. Native subagent delegation remains suspended.</p></section>
+<section><h2>What you are deciding</h2><p><b>Do not approve this draft.</b> The controller blocked the owner form. No release or implementation decision is available. Resolve the objections in a new version. Preserve this run for comparison.</p><p>This is a standalone snapshot. No model requests or decisions are made here. The operator view is authoritative.</p></section><section><h2>What changed since the hold?</h2>
+<p>Previous work <code>9fac295678bb4d81ae4ff1345bbe6e30</code> remains held. The following experiments used temporary data on the development Mac. Their scope is narrower than the proposed product controls.</p>
+<h3>1 · Can a recovered file still be used?</h3>
+<p>Proposal H permanently invalidates a withdrawn pair. A restart also expires the old permission. In a temporary SQLite database a child exited just before commit and just after it. The journal and eligibility flag changed together or stayed unchanged. Both recovered cases rejected the old authorization in the new epoch.</p>
+<div id="steps"><b>1 · Publish the pair</b> → <b>2 · Revoke permission</b> → <b>3 · Restart</b> → <b>4 · Verify files</b></div>
+<p><button id="crash">Replay revocation and restart</button> <button id="clean">Compare a clean restart</button></p>
+<p id="trace" aria-live="polite">Illustration only. Select either scenario to follow a synthetic file.</p>
+<h3>2 · What if someone copies a cookie?</h3>
+<p>Proposal I binds the session to a signing key. A second temporary key with the correct cookie failed verification. Two concurrent uses of one valid proof succeeded exactly once. Expired, altered and replayed requests failed. This exercise used Node Web Crypto. Browser login, peer verification and malicious same-origin scripts require separate tests.</p>
+<h3>3 · Can a worker read unrelated data?</h3>
+<p>Proposal J denies access unless confinement is verified. The unrestricted control could read both dummy files, write, alter a synthetic audit record, reach a dummy service socket and connect to the test listener. The restricted Mac child could do none of those things. Both correctly returned 8 for the span of 1, 4 and 9. A 65-byte fixture exceeded the example’s 64-byte limit. This small experiment cannot establish the full geometry limits, identity separation or power-loss behavior.</p>
+<details><summary>Repeat the local experiments</summary><p>In the reviewed test directory use the operator guide to run test_recovery.py, test_session.cjs and test_worker.py. Require both restart tests, the session assertions and the paired Mac control to pass. A missing Mac restriction is a failed check. No model calls or approval required.</p></details></section><section><h2>Which files could be handed off?</h2>
+<p><b>None today.</b> The proposed demonstration would recognize only pre-reviewed synthetic fixtures with an independently signed reference. The Mac test used temporary keys. No real reference inventory was provisioned.</p>
+<p>Two workers could produce the same wrong answer. In proposal M the local authority also checks the approved source, exact transform, measurements and output digest. Unknown input stays available for inspection only. A copied file cannot be recalled. Proposal N denies stale or offline handoff, even if both workers agree.</p>
+<p><b>Cost and tradeoff</b> · A small reference collection limits the initial review effort and keeps the trust assumptions visible. It restricts which examples can be exported. Broader coverage requires an independently reviewed geometry verifier. Physical tolerances remain an owner decision under D08. The cube criterion applies only to a synthetic test.</p></section><section><h2>Owner decision · What should the demonstration allow?</h2>
+<p><b>Follow-up outside the sealed review.</b> The original proposal requires two independent custodians before any reference can authorize export. A single person operating two keys cannot demonstrate that separation. No keys, limits or people have been configured.</p>
+<h3>Option A · Keep inspection available and leave export blocked</h3>
+<p>Recommended while only one operator is available. Keep synthetic geometry work and the manual handoff design in scope. This has the lowest operating cost. The export milestone cannot be marked complete until the missing controls are independently verified.</p>
+<h3>Option B · Prepare for a controlled synthetic handoff</h3>
+<p>Identify the fixture signer and a different release custodian. Review a small reference set and its rollback procedure. Require the verified build to reject a correctly signed substitution and a revoked key. This preserves the M0 export objective with added setup and recurring review. Copies outside ForgeMind remain beyond recall.</p>
+<p>The choice changes the proposed operating model only. This choice cannot record a work decision. Physical tolerances under D08 remain out of scope for synthetic arithmetic.</p>
+<details><summary>Proposed human owners and evidence for 15 risks</summary>
+<p>The human roles are proposals. Agents support them without decision authority. The request included proposed human roles. The supporting agent crosswalk is supplemental. No human was assigned.</p>
+<div style="overflow:auto"><table><thead><tr><th>Risk</th><th>Human role</th><th>Agent support</th><th>Evidence</th></tr></thead><tbody><tr><td>injection</td><td>AI integration lead</td><td>Forge, Bastion</td><td>Hostile header and filename excluded from requests</td></tr><tr><td>fabrication</td><td>Data integrity lead</td><td>Atlas, Probe</td><td>Independent valid-ID forgery, collusion and invented-key tests</td></tr><tr><td>csrf</td><td>Web security lead</td><td>Forge, Bastion</td><td>Missing token and wrong origin rejected separately</td></tr><tr><td>host</td><td>Web security lead</td><td>Forge, Probe</td><td>Rebinding and invalid Host each denied</td></tr><tr><td>session</td><td>Identity lead</td><td>Bastion, Probe</td><td>Copied cookie and replay fail while a fresh valid proof succeeds</td></tr><tr><td>script</td><td>Console engineering lead</td><td>Forge, Lens</td><td>Hostile filename remains inert and a legitimate control works</td></tr><tr><td>mesh</td><td>Geometry lead</td><td>Atlas, Probe</td><td>Isolated malformed and excessive inputs fail safely</td></tr><tr><td>endpoint</td><td>Inference operations lead</td><td>Anchor, Bastion</td><td>Out-of-policy targets rejected before disclosure</td></tr><tr><td>export</td><td>Storage lead</td><td>Forge, Probe</td><td>Path, replacement and power-loss cases preserve originals</td></tr><tr><td>revision</td><td>Data integrity lead</td><td>Atlas, Probe</td><td>Competing units, restart and withdrawal cannot revive authority</td></tr><tr><td>promotion</td><td>Release manager</td><td>Anchor, Sentinel</td><td>A development demonstration cannot produce a release receipt</td></tr><tr><td>dependency</td><td>Supply chain lead</td><td>Anchor, Bastion</td><td>Tampered package and privilege expansion independently refused</td></tr><tr><td>lan</td><td>Network operations lead</td><td>Anchor, Probe</td><td>No remote session or production device route</td></tr><tr><td>controller</td><td>Device safety lead</td><td>Atlas, Bastion</td><td>Substitution and raw commands produce zero device calls</td></tr><tr><td>fixture signer</td><td>Release security lead</td><td>Anchor, Sentinel</td><td>Correctly signed altered record rejected against independent inventory</td></tr></tbody></table></div></details></section><section><h2>Implementation blocked · SUP-01</h2>Probe previously flagged unverified development isolation. This draft cannot clear that hold. Verify separate identity, synthetic workspace, no production mounts, device routes or credentials before implementation. M0-01 permits design work only within the stated development boundary.</section><section><h2>Compass recommendation</h2><p><b>alternative</b> · Use deterministic server-side citation mapping, an independently anchored checkpoint, and a defined DEV rejection boundary. This adds authority and operational complexity.</p><p><b>comparison</b> · The reviews repeat the citation and DEV concerns; they do not establish conflicting conclusions. Citation capacity depends on unspecified report sharing. Race safeguards remain unverified, not demonstrated defects.</p><p><b>disposition</b> · HOLD</p><p><b>firstTest</b> · Propose an M0-05 synthetic coordinated rollback test: replay revoked state and its checkpoint; expect denial and unchanged protected state. Include a current-state success control. Confirm backlog fit first.</p><p><b>prerequisites</b> · Owner verification of SUP-01, SEC-01 completion, assigned human owners, qualified fixtures and confirmed M0-05 scope are required before implementation. AT-23 remains partial; M0-15 precedes operation.</p><p><b>recommendation</b> · Retain HOLD pending human review. Define citation coverage, DEV rejection and rollback-resistant freshness; specify race and restart tests. Extra verification costs time but limits replay and stale-evidence risks.</p><p><b>summary</b> · HOLD for draft retention: checkpoint freshness and rollback-resistant anchoring remain unspecified. Citation coverage and DEV acceptance boundaries also remain unresolved. Implementation is independently blocked.</p></section><section><h2>Sentinel review</h2><p><b>architecture</b> · Scenario S2 and trigger: A valid multi-candidate proposal requires citations. Evidence and safeguards: The model cannot receive keys, while proposals must cite them; seven report types may exceed the 32-key limit. Ledger validation rejects fabricated or stale keys. Likelihood: Unknown; report sharing and key issuance are unspecified. Impact: Moderate; legitimate planning may be impossible. Blast radius: Both consoles and proposal consumers. Detectability: Validation failures reveal symptoms, not necessarily the contract mismatch. Reversibility: Revise the draft and regenerate dependent contracts. Confidence: High for the unspecified mapping; capacity failure depends on report cardinality. Residual risk: Material until citation issuance and coverage are resolved. Improvement: S2 | Evidence: The proposal permits eight candidates and 32 keys, with seven required report types. | Action and benefit: Define safe key exposure or deterministic server mapping, cardinality and limits. | Owner: Proposed API lead, unassigned. | Feasibility and tradeoff: Feasible; larger bounds increase validation cost. | Verification procedure: Trace valid single- and eight-candidate proposals through citation validation. | Expected result: Valid coverage succeeds; missing, stale and fabricated citations fail.</p><p><b>coverage</b> · Scenario S3 and trigger: A units change races publication or withdrawal. Evidence and safeguards: Serialization and invalidation are proposed; product and restart evidence remain pending. Likelihood: Unknown; concurrency exposure is unmeasured. Impact: High if stale output is treated as current. Blast radius: Affected jobs, exports and recipients. Detectability: Journal and digest checks may reveal controlled-state mismatch; detached copies remain invisible. Reversibility: Freeze and reconcile controlled state; external copies cannot be recalled automatically. Confidence: Moderate; safeguards are design claims, not demonstrated behavior. Residual risk: Unknown pending implementation verification; not a demonstrated defect. Improvement: S3 | Evidence: The draft requires both race orders and restart checks; no product tests are reported. | Action and benefit: Specify independent race, restart and detached-copy regression coverage. | Owner: Proposed recovery lead, unassigned. | Feasibility and tradeoff: Feasible with isolated stores and fakes; adds test maintenance. | Verification procedure: Exercise both ordering cases and restart around publication. | Expected result: Stale publication is denied or frozen, and detached-copy limitations are recorded.</p><p><b>disposition</b> · HOLD</p><p><b>finding</b> · Advisory design review only. Evidence is limited to the supplied drafts; repository guidance and implementation were not inspected. Unresolved citation and DEV acceptance boundaries hold draft retention. The human decides disposition. Implementation remains independently blocked by unverified SUP-01, SEC-01 review, unassigned owners and missing qualified fixtures.</p><p><b>security</b> · Scenario S1 and trigger: A synthetic export is presented as acceptance evidence. Evidence and safeguards: DEV marking and no promotion route are proposed; the acceptance boundary and marking mechanism are unspecified. Likelihood: Unknown; acceptance workflow is unspecified. Impact: High if mistaken evidence informs later physical use. Blast radius: Operators and downstream recipients. Detectability: Unknown; detached copies escape controlled checks. Reversibility: Controlled access can be revoked; detached copies cannot. Confidence: Moderate; the boundary gap is explicit, exploitation is hypothetical. Residual risk: Material until the acceptance boundary is defined. Improvement: S1 | Evidence: DEV marking lacks a defined acceptance boundary. | Action and benefit: Define durable identification and an independent acceptance rejection rule. | Owner: Proposed release manager, unassigned. | Feasibility and tradeoff: Feasible; external recipients still require procedures. | Verification procedure: Submit synthetic output to the defined acceptance process. | Expected result: Rejection without treating the design review as acceptance.</p></section><section><h2>Six isolated requests</h2>Compass → Probe → Bastion → Atlas → Sentinel → Compass<p><b>Atlas</b> · After Probe and Bastion advise, review the design contracts and open decisions. Map changes to SHALL and AT identifiers. No implementation.</p><p><b>Bastion</b> · Independently assess the threat model, trust boundaries and safeguards against SEC-01. Identify evidence needed. No execution.</p><p><b>Probe</b> · Independently propose synthetic contract and boundary tests, with safe controls and observable evidence. No execution.</p><p><b>Sentinel</b> · After Atlas revises the proposal, independently review it and propose at least three evidence-backed improvements, including prevention where appropriate.</p><p><b>reason</b> · HOLD. Checkpoint freshness and rollback-resistant anchoring are unspecified. Coordinated replay could restore revoked state. SUP-01 owner verification and SEC-01 completion remain implementation prerequisites. The human owner decides.</p><p><b>Probe concern</b> · Five candidates may need 35 reports but allow 32 keys; clarify coverage. SUP-01 and SEC-01 block implementation. Proposed tests use isolated stores, recording fakes, redacted denial audits and zero device calls.</p><p><b>Bastion concern</b> · Artifact citations and DEV acceptance boundaries remain underspecified. Atlas: define them; Probe: propose tests; Sentinel: review residuals. SUP-01 and SEC-01 precede implementation. Later tests remain pending. Denials preserve protected state, redact audit and leave device spy empty.</p></section><section><details><summary>Read the proposed interfaces and errors</summary><pre># ForgeMind M0-02 · Interface proposal
+
+Development only. No production adapter. M0 design only. No promotion, production, device, print authority, slicer, transport or real credentials. SUP-01 isolation must be verified by owner before implementation. Scripted fakes for tests. Both terminal and loopback web share Core. Local model is unqualified and optional. No raw files or names to model. Proposal contains only candidate IDs and cited report keys. Measurements from Ledger. Export STL and checksum only, no overwrites or automatic transfers. Any change invalidates dependent evidence. UNKNOWN units block. Guardian always refuses device calls. AT-23 partial only.
+
+## MCP-04 response envelope
+
+requestId, revision, typed result or error, warnings and evidence IDs. At most 50 entries within the 100 cap. Denials use a fresh correlation ID, UNKNOWN revision and empty lists. A timeout is never success.
+
+## errors
+
+BLOCKED · Policy, UNKNOWN units, missing verification or a conflicting intent prohibits the operation.
+
+INVALID_INPUT · Malformed input or request ID reused with a different binding.
+
+LIMIT · An input, resource, pagination or planning bound was exceeded.
+
+NOT_AUTHORIZED · Scope or proof failure; redact details and return a fresh correlation ID.
+
+OFFLINE · A required dependency is unreachable before any possible effect.
+
+STALE · Revision or required evidence has been superseded.
+
+UNKNOWN_OUTCOME · A write may have occurred without proof; freeze conflicts and require scoped reconciliation.
+
+UNSUPPORTED · The requested capability is unknown or unavailable by design.
+
+## job
+
+id,operatorId:ID; intent:string&lt;=512; revision:positive-int64; createdAt,updatedAt:UTC-RFC3339; originalDigest:SHA-256; units:mm|inch|UNKNOWN. transforms,materialLots,machineSnapshot,profile,patch,slicerBuild,gcode,validatorVersion,findings,modelDigest,approvals,remoteIdentity,outcome:typed-SHA-256-reference|UNKNOWN.
+
+## machine
+
+id:ID|UNKNOWN; revision:positive-int64|UNKNOWN; identity,capability:SHA-256|UNKNOWN; dimensionsMm:three positive finite numbers or UNKNOWN per axis; state:DETACHED. Missing information yields UNKNOWN fit, never pass. Controller is fake-only.
+
+## openQuestions
+
+ADR-P proposed: resolve 35 reports versus 32 keys, model key exclusion versus citations, and DEV acceptance boundaries. SUP-01 verification, SEC-01 review, assigned owners and qualified fixtures remain implementation prerequisites.
+
+## operations
+
+Shared envelope: requestId,jobId,expectedRevision; trusted session identity. inspect(artifactId)-&gt;report; analyze(artifactId)-&gt;report; propose(reportKeys)-&gt;proposals; changeUnits(units)-&gt;revision; selectCandidate(candidateId)-&gt;outcome; reject(reviewId)-&gt;outcome; defer(reviewId)-&gt;outcome; export(candidateId)-&gt;receipt; reviewBlockedPrint(candidateId)-&gt;denial; history(cursor)-&gt;page; lookup(originalRequestId)-&gt;status; checkHandoff(exportId)-&gt;instant-verdict. K authorizes; no caller paths.
+
+## proposal
+
+Strict UTF-8 JSON, &lt;=4096 bytes, depth &lt;=2: exactly candidateIds and reportKeys; unique opaque strings, respectively 1-8 and 1-32. Reject duplicate fields, extras, coercion, stale or fabricated citations.
+
+## status
+
+HOLD
+
+## tradeoff
+
+Separate authority and independent verification reduce trust in dependencies but add processes, operational complexity and review cost. Simpler shared-process designs weaken isolation. No representative cost measurements exist.
+
+## trustFlows
+
+Consoles -&gt; K authority -&gt; confined Print workers and Ledger; Agent is untrusted. Guardian always refuses devices; privileged adapter absent. Loopback isolation is not a physical air gap. Exported copies escape control.
+
+## validation
+
+SEC-01: proposed abuse controls and negative tests; owners and evidence pending. MCP-02/MCP-04: authorization, replay, errors. DAT-01/DAT-02: records, invalidation. GEO-02: worker limits. NET-03: loopback. PLT-05: citations. ACT-07/HITL-05: reconciliation. AT-23: partial design only.</pre></details></section><section><details><summary>Inspect the design proposals</summary><pre># M0-02 · Proposed ADRs A–O · design only
+
+Each letter is a proposed decision record including design, downside or remaining risk, custodian and planned verification. Human engineering roles own the listed evidence. Agents advise only. Unverified controls disable use. No owner assignment, deployment, release or physical acceptance here. M0-01 permits design. SUP-01 and SEC-01 precede implementation. M0-15 precedes operation.
+
+## A · Storage lead · durable history
+
+Core means one shared logical service. All trusted operations below are performed by K&#x27;s independent authority process. Both consoles use requestId, jobId, expectedRevision and closed arguments. Reject paths, endpoints, caller identities and cross-job references. In one SQLite write transaction (BEGIN IMMEDIATE, FULL on verified internal storage) recheck actor, scope, revision, session, role, policy and dependencies. Unique actor/job/requestId binds operation, revision, policy and canonical input digest. Changed binding INVALID_INPUT. Freshly authorized exact replay returns historical outcome and staleness only. Append immutable revision, dependency links, invalidations, outcome and audit atomically. Repeat jobs start fresh. Never automatically resend or resume. Timeout requires scoped lookup or UNKNOWN_OUTCOME and freeze.
+Authority-only SHA-256 objects use staged exclusive creation, verified digest and length, flush and no-replace publication before database reference. Unreferenced orphans inaccessible. Rehash reads. Deny updates/deletes on history via triggers and fixed statements. Verify mutable indexes against history and independent authenticated checkpoints. Freeze on mismatch, rollback or uncertainty. Test orphan, corrupted read, concurrent replay and altered history. Privileged compromise requires independent recovery.
+
+## B · Storage lead · publication
+
+Use only existing M0-D4. External volume unqualified. Verify stable mount, effective ACL, exclusive ownership, directory identities, durability and no-replace support. No parent creation, fallback, links or overwrite. After E reserve names and exclusively stage oriented DEV synthetic STL then checksum manifest on same filesystem. Bind source/output digests, revision, units and transform. Reinspect under L/M. Flush pair and directories. Atomically move directory without replacement under E, flush parent and recheck before completion. A partial pair never qualifies. Test interrupted moves, swapped links and name races. No watcher or transfer.
+
+## C · Safety lead · boundaries
+
+No printer route, LAN, cloud fallback or production adapter. Tests use scripted fakes. Future qualified model requires pinned loopback identity, digest and endpoint. Only current opaque references and reviewed dimensions with units enter inference. No raw files, names, free text or keys. Log categories only. Embedded instructions inert. No command, shell, SQL, URL or tool execution. Guardian rejects print with non-executable review reference. Separate denied request audit from empty device spy. Test substitutions and hostile text.
+
+## D · API lead · shared closed contract
+
+Both consoles use A and exactly inspect(artifactId), analyze(artifactId), propose(reportKeys), changeUnits(units), selectCandidate(candidateId), reject(reviewId), defer(reviewId), export(candidateId), reviewBlockedPrint(candidateId), history(cursor), lookup(originalRequestId), checkHandoff(exportId). Authority resolves M0-D4 internally. Results respectively scoped reports, proposals, revisions, recorded outcomes, export receipt, print denial, history, historical status or instantaneous N verdict. No auto-selection. Recompute after corrections without model. Unknown units block adoption/export. Missing machine means UNKNOWN fit, never a pass.
+MCP-04 response always requestId, revision, typed result XOR error, warnings, evidenceIds. NOT_AUTHORIZED first on scope or proof failure. For denial of access redact with fresh correlation ID, UNKNOWN revision and empty lists. Preserve internal freeze. Possible write without proof gives UNKNOWN_OUTCOME before any retryable error. INVALID_INPUT malformed or mismatched reuse, STALE superseded evidence, UNSUPPORTED unknown capability, LIMIT exceeded bound, OFFLINE unreachable dependency before effect, BLOCKED policy prohibition. Timeout never success. Test each fault independently plus combinations with uncertainty. History max 50, immutable sequence, expiring opaque cursor bound to actor, session, scope, revision, policy, max and last sequence. Lookup read-only by original actor/job and request ID, no unfreeze.
+Proposal is strict UTF-8 JSON up to 4096 bytes depth two, exactly candidateIds (1–8) and reportKeys (1–32), each unique opaque strings. Reject duplicate fields before decoding, extras, coercion, ambiguous, wrong units, fabricated or stale links. Ledger binds each key to actor, job, revision, candidate, report type, algorithm, digest and units. Exact selected set coverage. Require current inspection, units, topology, transform, support, clearance and policy reports plus M for adoption. Source IDs from Ledger only. Test invented key, malformed model value and UNKNOWN units separately. Offline manual inspection. Eight calls, two replans or 120 seconds excluding human waits ends planning.
+
+## E · Recovery lead · serialization
+
+Single gate for edits, policy, sessions, revocation, final move and handoff. Commit unique pending intent reserving job, dependencies and destination before staging. Earlier edits stale export. Later conflicting mutations BLOCKED without queueing. Withdrawal proceeds via H. Under gate recheck intent, lease, authorization generation, session expiry, evidence, revision and permissions immediately before move. Prior withdrawal prevents publication. Later withdrawal denies future controlled checks only. Independent copies remain readable.
+After fencing prior writer only freshly authenticated local owner reconciles read-only observations with files, hashes and journal. Exact pair historical only. Proven incomplete or absent aborts and burns names with quarantine. Record conclusive resolution and clear reservation atomically once. Reject stale resolution. Uncertainty freezes indefinitely. Future uncertain device write requires comparison with observed state and fresh approval. Test both orders and restart on either side of move.
+
+## F · Data lead · bounded records
+
+Closed schemas. IDs case-sensitive ASCII letters, digits, underscores or hyphens, length 1–64. Job requires id, operatorId, intent (plain text up to 512 characters), positive 64-bit revision, createdAt/updatedAt UTC RFC3339, originalDigest, units (mm, inch or UNKNOWN) and immutable references to transforms, materialLots, machineSnapshot, profile, patch, slicerBuild, gcode, validatorVersion, findings, modelDigest, approvals, remoteIdentity and outcome. References typed SHA-256 (64 lowercase hex), including collection documents, or explicit tagged UNKNOWN if unavailable. Machine has id, revision, identity digest, dimensions mm (three positive finite values), capability digest and DETACHED state. Missing machine or values UNKNOWN. No implicit defaults.
+Audit authenticated actor, time, request, action, reviewed revision, exact evidence digest, policy and outcome. Human rationale is optional and preserved when supplied. Replay original bytes, omit each required field, alter digest, race duplicates and revoke before commit. No partial changes.
+
+## G · Operations lead · sole writer
+
+Supervisor verifies permissions and former process exit. Authority holds process-exclusive lease via nonblocking exclusive flock on permanent verified internal regular file, private parent, single link, no symlink, close-on-exec. No fork or rotation. Increment durable writer epoch before service, check on mutation, fence stale replies, preserve old intents. Test competing startup and replaced lock. Deny uncertain ownership. Advisory locks alone cannot exclude hostile processes.
+
+## H · Recovery lead · withdrawal journal
+
+In one transaction append withdrawal and audit, advance generation, invalidate dependent grants and handoffs and freeze pending intents. Bind job, revision, export ID, actor, policy, generations, evidence and pair digests. Acknowledge after commit only. On fault stop. Lost acknowledgment means uncertainty, stop use and require reconciliation. On restart or authority disconnect invalidate entire previous epoch including every pair even if no withdrawal committed. Historical completion never restores permission. Withdrawn pair permanently fails within ForgeMind. Require distinct fresh request. Test process exit before and after commit.
+
+## I · Identity lead · bootstrap
+
+Trusted local owner console provisions M0-D3 salted hash and KDF parameters only in internal owner file 0600, private parent 0700. Refuse missing or unsafe files. Provision loopback-only HTTPS certificate and key under authority identity. Independently compare certificate fingerprint in trusted terminal before pinning in dedicated client profile. No warning override. Refuse untrusted or expired certificate and wrong Host/Origin including port. No proxy trust. Recovery requires authenticated offline owner reprovision, rotation, fresh pin and invalidation of every session. Test wrong credentials, substituted cert, invalid pin and reset.
+Terminal verifies kernel peer on restricted Unix socket with approved mapping and connection binding. Rate-limit web login. Register fresh nonextractable in-memory P-256 client key by proof in authenticated login. Rotate random Secure HttpOnly SameSite=Strict host-only cookie. CSRF proof for writes. No rebinding via cookie. Every web operation requires ECDSA SHA-256 over canonical single-use random nonce challenge bound to session generation, origin, job, revision, operation, input digest and request ID. Limit outstanding challenges. Expire at 30 seconds. Verify current key, consume atomically and recheck at commit. Both interfaces expire after 15 idle minutes. Challenges never renew. Revoke on logout, role change, sleep or restart. Fail closed on uncertain time. Test replay and copied cookie. Compromised client remains a risk.
+
+## J · Worker lead · confinement
+
+Separate restricted identities and default-deny process policy before parsing. Empty environment. No inherited handles except bounded pipes. Deny network, credentials, protected mounts, audit and device access. Read-only stream. Ledger validates replies. Enforce 100 MiB, two million triangles, 2 GiB memory and 60 seconds. Terminate group on excess, discard partials, return LIMIT. No silent repair. Supervisor must verify all restrictions or deny launch. Test each threshold, positive bounded analysis and access denials.
+
+## K · Security lead · authority
+
+OS supervisor verifies separately anchored immutable image, permissions and inventory. Authority alone owns protected state, Ledger, policy, journal, sessions and publication under separate account. Pinned OS, SQLite, crypto and reviewed first-party code only. Confine to state, loopback UI, IPC and M0-D4. No dynamic plugins. Untrusted orchestrator and optional dependencies use J, no authority files, handles, keys or RPC. Authority initiates data pipes, checks proof directly and rejects stale, unsolicited or cross-job replies. Static digest-pinned console, CSP hashes, no dynamic markup, frames, remote loads, eval or service worker. Render filenames as text. Revoke on drift. Compromised writer or OS requires independent stop, isolation, preserved evidence and trusted offline rebuild.
+Release manager verifies signed manifest, locks, digests, dated advisories, static and secret scans, threat review and privilege diff. Block drift, critical and sensitive high findings. Record owned residuals. AT-23 independently denies missing review, critical issue and unsigned privilege expansion. Clean control needs maintainer review, rollback, new version, audit and invalidation. Test compromised package writes and forged records.
+
+## L · Geometry lead · verification
+
+Two confined implementations independently receive immutable STL directly, distinct nonces, parser dependencies, identities and channels. Bind results to verifier, source digest, epoch, transform and revision. Reject replay, wrong identity, mismatch, collusion via M, missing or incomplete checks. Authority compares typed facts without parsing mesh. No vote.
+Exact mm triple identity sorted lexicographically, normalize signed zero, never epsilon-weld. Binary32 exact, decimal bounded rational. Reject ambiguity, nonfinite values, malformed data or missing units for adoption. Inches multiply by 127/5. Bounds max minus min per axis. Identity and right-handed quarter turns X and Y only. Count faces, edge-connected components and directed occurrences per undirected edge. Flag zero cross product, open, nonmanifold or inconsistent edges and disconnected vertex fans. Report coverage of exact intersection tests including coplanar overlaps except shared boundaries. Incomplete or defective means UNKNOWN volume. Only for single closed oriented manifold with full checks use absolute sum of oriented triple products divided by six. Contact area and overhang heuristic only. Compare canonical triangle multisets preserving winding and exact transformed bounds after read-back. Lossy encoding blocks. Test AT-10 synthetic 20 mm cube and volume 8000 cubic mm within 0.1 percent. D08 physical tolerances undecided, no live use.
+
+## M · Verification lead · independent evidence
+
+Worker agreement insufficient. Require pre-reviewed offline signed golden fixture record under O with exact source, units, transform, expected metrics, topology and output digest derived independently from known construction. Authority checks both results and hashes actual output under gate. Reject one forged worker with valid references, two matching false answers, substituted output and missing reference separately. Require positive fixture control. No qualified inventory today. Other inputs unverified inspection only. Broader export requires reviewed design.
+
+## N · Storage lead · manual limit
+
+No automatic transfer or watcher. Both consoles invoke checkHandoff(exportId) under A and E. Rehash controlled pair, compare live Ledger, current actor, policy, epoch, units, authorization, inventory and receipt under gate. Deny withdrawal, offline, uncertainty, mismatch or missing proof. Redacted denial audit. Log successful checks with instant only, no reusable permission. After withdrawal warn that external copies still open and must be isolated by operator. No control of external applications. Test withdrawal either side of check and a detached copy. No printing.
+
+## O · Compromised fixture signer
+
+Release security lead owns stolen-key risk including unsafe parts. Separate offline signer and release custodian. Independently pin reference digest and active key ID under separate release root. Enforce monotonic version, expiry and revocation. Deny stale or uncertain state. On suspicion stop independently, invalidate grants, quarantine, revoke, require offline rotation, reviewed new image and fresh references. Never restore revoked keys. Test validly signed substitution, rollback, revoked reference and clean control. Dual-root compromise requires independent rebuild. Custodians unassigned, export disabled.
+
+Mac development experiments used synthetic SQLite child exits, temporary signatures and a restricted child denied fixture reads, writes and sockets alongside successful bounded arithmetic. No product tests or power-loss evidence implied.
+
+## SEC-01 review register
+Each named lead is the proposed human owner. No actual assignment or acceptance.
+
+
+Each line gives abuse and flow, control, remaining exposure and possible future physical harm, responsible role and required synthetic evidence. All evidence pending. No device access. For each denial require no unauthorized state change, redacted audit and empty device spy.
+
+- AI integration lead · injection · file author → parser → model. Suppress names and headers. Encoded instructions may bias orientation and weaken a print. Planner verifies hostile header and name never enter a request.
+- Data integrity lead · fabrication · model → Ledger. Require exact citations and independent checks. Common defects may hide wrong scale and cause collision. Ledger substitutes one invented value and expects refusal.
+- Web security lead · csrf · foreign site → web. Require CSRF token plus bound proof. Compromised browser may cause unintended motion later. Web rejects missing token and foreign origin.
+- Web security lead · host · rebinding site → loopback. Exact Host and Origin. Misconfiguration risks unsafe changes and injury. Web rejects rebound address and wrong Host independently.
+- Identity lead · session · thief → job. Require current key proof. Compromised client could alter work and cause burns. Identity rejects fixed ID, copied cookie and replay.
+- Console engineering lead · script · uploader → display. Text-only rendering with CSP. Browser flaw could spoof review and cause injury. Console verifies inert markup with no action.
+- Geometry lead · mesh · file author → worker. Reject ambiguous, malformed, oversized inputs under J. Parser defects may hide unsafe geometry. Print rejects NaN, truncation and excess independently.
+- Inference operations lead · endpoint · configuration → inference. Pin exact loopback service. Compromised local service may mislead placement and cause collision. Planner rejects LAN, redirect or cloud before sending.
+- Storage lead · export · caller → destination. Apply B. Copied stale files risk bad prints. Storage rejects traversal, links and overwrite independently with unchanged originals.
+- Data integrity lead · revision · competing user → authorization. E and H invalidate grants. Prior copies risk incorrect scale and collisions. Ledger races units change both ways and checks restart.
+- Release manager · promotion · operator → demo. Persistent DEV labels and no promotion route. Human confusion could cause unsafe use. Verify rejects demo as acceptance evidence.
+- Supply chain lead · dependency · supplier → service. K enforces isolation. Base compromise risks forged jobs and injury. Release tests AT-23 and unauthorized journal writes.
+- Network operations lead · lan · unknown client → web. Loopback bind and inbound denial. Routing errors could expose controls and cause injury. Operations verifies no remote session.
+- Device safety lead · controller · substituted device → adapter. Adapter absent. Future misidentification risks motion or heat. Guardian rejects fake controller and raw command before any device call.
+
+
+ADR register for the design. Sections A through O are proposed decisions, not approvals. All product evidence pending. For every risk require a synthetic denial and successful safe control, unchanged protected data on denial, a redacted audit entry and empty device spy. Independent engineering owners review artifacts. Probe proposes tests, Bastion safeguards, Atlas contracts and Sentinel review are advisory.
+</pre></details></section><section><details><summary>Inspect all 14 risks and proposed tests</summary><pre># ForgeMind M0-02 · SEC-01 · partial AT-23
+
+SUP-01 unverified. Implementation blocked.
+
+Proposed only. No tests executed or product decisions made.
+
+## Assets and trust boundaries
+
+Consoles -&gt; K authority -&gt; confined Print workers and Ledger; Agent is untrusted. Guardian always refuses devices; privileged adapter absent. Loopback isolation is not a physical air gap. Exported copies escape control.
+
+M0 design only. No promotion, production, device, print authority, slicer, transport or real credentials. SUP-01 isolation must be verified by owner before implementation. Scripted fakes for tests. Both terminal and loopback web share Core. Local model is unqualified and optional. No raw files or names to model. Proposal contains only candidate IDs and cited report keys. Measurements from Ledger. Export STL and checksum only, no overwrites or automatic transfers. Any change invalidates dependent evidence. UNKNOWN units block. Guardian always refuses device calls. AT-23 partial only.
+
+## Instructions in STL header or filename
+
+Boundary · File author supplies headers and names across parser and planner boundaries.
+
+Control · Exclude names and headers from inference. Test hostile text denial and a clean proposal.
+
+Owner · AI integration lead
+
+Residual · Model bias could weaken a future physical part.
+
+Proposed negative test · Independently embed instructions in a synthetic STL header and filename; expect neither in inference input. A clean fixture succeeds.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for injection. Pending.
+
+## Model invents a measurement or report key
+
+Boundary · Model proposals cross into Ledger-backed decisions.
+
+Control · Require current cited reports and independent checks. Test invented keys denied and valid citations accepted.
+
+Owner · Data integrity lead
+
+Residual · Common verification defects could cause future collisions.
+
+Proposed negative test · Separately reject invented measurements, invented keys, malformed schemas, UNKNOWN units, forged workers and colluding workers. A verified fixture passes.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for fabrication. Pending.
+
+## Cross-site request forgery
+
+Boundary · Foreign sites attempt authenticated web mutations.
+
+Control · Require CSRF protection and bound proof. Test missing token denied and authorized mutation accepted.
+
+Owner · Web security lead
+
+Residual · A compromised browser could trigger future unsafe actions.
+
+Proposed negative test · Submit a write without CSRF proof; expect denial and unchanged state. A valid local request succeeds.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for csrf. Pending.
+
+## DNS rebinding and invalid Host
+
+Boundary · Rebinding sites reach the loopback web interface.
+
+Control · Validate exact Host and Origin. Test each mismatch denied and approved values accepted.
+
+Owner · Web security lead
+
+Residual · Misconfiguration could expose controls and cause future injury.
+
+Proposed negative test · Independently submit a rebound address and wrong Host; expect denial. The configured loopback Host and Origin succeed.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for host. Pending.
+
+## Stolen or fixed login session
+
+Boundary · A thief presents a stolen or fixed session to Core.
+
+Control · Require fresh key-bound proof and expiry. Test copied cookies and replay denied; accept a current session.
+
+Owner · Identity lead
+
+Residual · Client compromise could alter work and cause future burns.
+
+Proposed negative test · Independently replay a challenge, copy a cookie and fix a session ID; expect denial. Fresh bound proof succeeds.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for session. Pending.
+
+## Script in displayed STL name
+
+Boundary · An uploader supplies an STL name rendered by the console.
+
+Control · Render text only under CSP. Test inert markup and a normal filename.
+
+Owner · Console engineering lead
+
+Residual · A browser flaw could spoof review and cause future injury.
+
+Proposed negative test · Display a synthetic filename containing script markup; expect inert text and no action. A plain filename renders normally.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for script. Pending.
+
+## Oversized or malformed STL
+
+Boundary · A file author supplies geometry to confined workers.
+
+Control · Enforce parser and resource limits. Test malformed and oversized inputs denied; accept bounded valid geometry.
+
+Owner · Geometry lead
+
+Residual · Parser defects could hide geometry hazards in future prints.
+
+Proposed negative test · Independently submit truncated, nonfinite and oversized STL data; expect rejection. A bounded valid fixture succeeds.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for mesh. Pending.
+
+## Non-loopback or cloud model endpoint
+
+Boundary · Configuration directs planner data to an inference endpoint.
+
+Control · Pin qualified loopback identity and digest. Test remote endpoints denied; accept a qualified local fake.
+
+Owner · Inference operations lead
+
+Residual · A compromised local service could mislead placement and cause future collisions.
+
+Proposed negative test · Configure a cloud endpoint; expect refusal before sending data. A verified synthetic loopback endpoint succeeds.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for endpoint. Pending.
+
+## Traversal, symlink or overwrite during export
+
+Boundary · A caller requests publication of controlled artifacts to M0-D4.
+
+Control · Use verified directories, exclusive staging and no-replace publication. Test traversal, links and overwrite denied; publish a safe pair.
+
+Owner · Storage lead
+
+Residual · Detached stale copies could cause future unsafe prints.
+
+Proposed negative test · Independently attempt traversal, symlink substitution and overwrite; expect refusal and unchanged originals. A valid synthetic export succeeds.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for export. Pending.
+
+## Stale decision after units change
+
+Boundary · A competing actor changes units after evidence or approval.
+
+Control · Invalidate dependencies and serialize publication. Test both race orders; accept freshly reviewed evidence.
+
+Owner · Recovery lead
+
+Residual · Previously copied files could cause future scale collisions.
+
+Proposed negative test · Change units after a synthetic approval; expect stale evidence and blocked adoption. Fresh evidence permits the safe control.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for revision. Pending.
+
+## Demo mistaken for acceptance
+
+Boundary · An operator might present synthetic demo output as acceptance evidence.
+
+Control · Define persistent DEV marking and an acceptance boundary. Test demo rejection and properly authorized evidence handling.
+
+Owner · Release manager
+
+Residual · Human confusion could lead to future unsafe operation.
+
+Proposed negative test · Submit synthetic demo evidence as acceptance; expect refusal. A design-review record remains advisory.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for promotion. Pending.
+
+## Compromised dependency
+
+Boundary · A supplier dependency attempts access to authority state.
+
+Control · Isolate dependencies and gate releases. Test forged writes and unsigned privilege expansion denied; accept reviewed clean changes.
+
+Owner · Security lead
+
+Residual · Authority or operating-system compromise could cause future injury.
+
+Proposed negative test · Attempt an unsigned privilege expansion; expect denial. A synthetic clean change with review and rollback records passes.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for dependency. Pending.
+
+## Unauthorized LAN client
+
+Boundary · An unauthorized network client attempts to reach the local interface.
+
+Control · Bind loopback and deny inbound access. Test remote connection denied and authenticated local access accepted.
+
+Owner · Network operations lead
+
+Residual · Routing or isolation failure could expose controls and cause future injury.
+
+Proposed negative test · Connect from a synthetic LAN client; expect no session. An authenticated loopback client succeeds.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for lan. Pending.
+
+## Substituted controller or attempt to send a command
+
+Boundary · A substituted controller or caller attempts a device command.
+
+Control · Keep adapters absent and Guardian refusal unconditional. Test fake commands denied and non-executable review accepted.
+
+Owner · Device safety lead
+
+Residual · Future controller substitution could cause motion, heat or injury.
+
+Proposed negative test · Submit a print command with a substituted controller; expect refusal and no calls. A synthetic inspection succeeds.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for controller. Pending.</pre></details></section><section><h2>Owner decision</h2>The controller has disabled all decision options on this run. No change to ForgeMind, release, device or requirement status. Stop if any issue needs investigation.<p>Evidence · 7eef71a59c98d099f2eb9896d3641e1075ef7fae57af222ee333d118b22c282e</p>No decision recorded.</section><section><h2>Run history · oldest first</h2>f4890c8f6cf9413cac28abfb17d4ccfe<br>a1fe9a8bdac0408e8d04a05fd54a1dfa<br>3fd0274b57e647809a8b5d245a97df11<br>8c0b1883c34c4c7fb07f5dbdd00217b5</section><section><h2>Options and residual risk</h2>
+<p><b>Preferred approach</b> · Reuse the SQLite journal and operating-system controls. A separate local authority process avoids a remote database but adds startup and access checks. The costs are a serialized writer, extra session checks and a platform-specific worker launcher. Keep publishing blocked until actual access, storage and isolation checks pass. Missing proof warrants deferral.</p>
+<p><b>Fallback</b> · Keep the workflow at inspection only. This costs less to maintain but delays manual export. A recorded completion alone can never authorize a handoff. Neither option grants printer authority.</p>
+<p>Before enabling export, independently test effective access to the configured destination, concurrent writers, a lost process, revocation and a crash on either side of publication. If any guarantee is missing, keep export blocked. A different destination needs an explicit change to M0-D4. No location was changed in this run.</p></section>
+<section><h2>Verification record</h2>
+<p>Disabled authorization and timeout stopped before Compass. Revocation stopped after one planning request. Zero specialists ran in the three drills. Disabled and lost signals were simulated, and the permission process actually timed out. No global settings changed.</p>
+<p>The 36 Python tests include a withdrawal and copy check, two reference and vertex checks, two supplemental publication and display checks, two arithmetic checks, three dependency and evidence checks, three ordering checks, two lock and record checks, two illustrative handoff cases, two process exits, a Mac worker experiment and 16 controller tests. The three design ordering tests reproduce the stale revision risk and check proposed serialization and restart behavior in an abstract model. The 16 controller tests and mock transport checks cover profile matching, role order, one-use grants, denial, prompt scope, output validation and the shared design baseline. A disposable end-to-end rehearsal rejected changed files and preserved pending work. A separate local form test rejected stale evidence, wrong codes, duplicate decisions and replay. The release and candidate ledgers were checked read-only. No approval was recorded. All 62 ForgeMind development tests passed. The 14 proposed security scenarios below are still unexecuted.</p>
+<details><summary>What changed before this run?</summary><p>Build 800 stopped on invalid Bastion output. The specific field was not retained. Build 801 stopped on Sentinel’s architecture field. Probe raised replay and uncertain outcomes, Bastion flagged export safety, and Atlas requested explicit decisions. Codex drafted proposals A through D and separated the implementation hold from review of this draft. Build 802 completed all six requests but held the design because revision and permission changes could race export publication. Its form was blocked. Build 803 adds a serialized publication point, reconciliation authority, bounded records and audit assertions. Build 803 also held. Probe and Bastion questioned writer isolation. Sentinel questioned candidate mapping and disclosure. Build 804 adds proposal G, an explicit mapping rule and optional rationale. Two additional disposable tests check contention between cooperating processes, recovery after lock release and optional text. They do not establish production permissions, power loss tolerance or real export safety. Build 804 held on withdrawal, identity and isolation. The revised package addresses those points in H, I and J and separates denial logging from device calls. Build 805 kept the hold because a dependency might inherit trusted access. Build 806 separates the orchestrator from the trusted writer in K and unifies export(candidateId). Build 806 held on trusted measurements. Proposal L now specifies independent comparison, exact rotations and synthetic cube checks. Physical tolerances remain an owner decision. Build 807 held because agreeing parsers could both be wrong and a withdrawn copy could outlive its permission. Build 808 adds per-risk ownership, exact vertex identity, an independent reference requirement and explicit manual limits. Build 808 held on withdrawal scope and signer compromise. Build 809 binds references to an independent release pin and limits withdrawal guarantees to ForgeMind. Build 809 stopped before reconciliation when its last input reached 50,723 bytes. Build 810 condensed the contract, clarified human responsibilities and specified the handoff procedure. Replaying inputs from builds 805–809 offline verified that they fit within the same 50,000 byte limit. Prior reviews remain intact.</p></details>
+<details><summary>How to reproduce</summary><p>Use the ForgeMind workspace on the trusted development Mac. Verify the build and run the offline tests in the operator guide. With no pending review, send @walkdesign checks in Local Ask with a named Copilot model and no attachments. Require three passes. Send @walkdesign M0-02 once, then match the route, evidence and findings. Do not rerun a hold. Live calls may consume credits. Reviewing the existing report costs no model calls.</p></details>
+<p>Evidence sources include ForgeMind tasks.md M0-02, spec.md SEC-01 and partial AT-23, ADR 0002 and the protected local journal under records/8c0b1883c34c4c7fb07f5dbdd00217b5.jsonl. Walk 2.1.7 is preserved separately. Keep the owner account, extension host and private storage trusted.</p></section><script>const roles=[...document.querySelectorAll('[data-note]')];let timer;function show(i){roles.forEach((x,j)=>x.classList.toggle('active',i===j));document.querySelector('output').textContent=roles[i].dataset.note}roles.forEach((x,i)=>x.onclick=()=>{clearInterval(timer);show(i)});document.querySelector('#play').onclick=()=>{clearInterval(timer);let i=0;show(i);timer=setInterval(()=>{show(++i);if(i===roles.length-1)clearInterval(timer)},2600)};let clock;
+function replay(revoked){
+ clearInterval(clock);
+ const steps=[...document.querySelectorAll('#steps b')];
+ steps[1].textContent=revoked?'2 · Revoke permission':'2 · No revocation';
+ const msg=['A file pair exists. No transfer occurred.',revoked?'The journal records withdrawal. Prior permission is invalid.':'No withdrawal is recorded. The next session still needs current authority.','Session state is gone. Handoff defaults to blocked.',revoked?'Files match. Historical completion is recorded. The withdrawal still blocks use.':'Files match. Historical completion alone is insufficient. Only fresh valid authority can enable use of a new export. The old epoch stays invalid.'];
+ let i=0;
+ function step(){steps.forEach((x,j)=>x.style.background=j===i?'#ffcf6f':'transparent');document.getElementById('trace').textContent=msg[i++];if(i===4)clearInterval(clock)}
+ step();clock=setInterval(step,1800)
+}
+document.getElementById('crash').onclick=()=>replay(true);
+document.getElementById('clean').onclick=()=>replay(false);
+</script></html>

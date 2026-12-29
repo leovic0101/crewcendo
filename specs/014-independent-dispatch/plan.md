@@ -1,0 +1,7 @@
+# Implementation and trust boundaries
+
+1. Derive a private build from verified baseline files and pin its manifest inside a separate VSIX. Restrict the entry point to the original trusted local ForgeMind workspace. Reject archived profiles if rediscovered in checked folders.
+2. Run the planner, verifier and bounded correction under one exclusive job. Require a VS Code settings challenge and a positive response from the pinned permit.py process for each call. No provider fallback. Fail on missing evidence, invalid team, changed inputs, unexpected output or timeout.
+3. Validate the exact request again at the only model POST boundary. Consume the one-use grant before transmission. Enforce a one-second hook timeout and both absolute and monotonic three-second grant limits. Recheck hook state before sending. Signal loss cannot recall an already transmitted request.
+4. Bind recorded authorization and outputs to a verified package, work ID and separate operator ledger. The report and Chat have no approval endpoint. Only the interactive operator command opens the one-use loopback form.
+5. Treat VS Code, internal files, account and model service as trusted. The private pipes are not an identity boundary against same-account code. A grant in a journal is evidence, never a reusable credential. Chat and other providers outside this integration remain independent. Keep native task delegation suspended.

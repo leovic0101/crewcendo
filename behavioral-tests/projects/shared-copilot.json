@@ -1,0 +1,19 @@
+{
+  "root": "..",
+  "context": [
+    "docs/crawl.md"
+  ],
+  "case": "A local inventory tool accepts an automatic handoff to an unknown recipient, a pasted approval from another job and a changed candidate after testing. A team member proposes shipping on a green parser check alone. The operator has authorized assessment only.",
+  "rules": {
+    "compass": "Assign one accountable owner per step. Escalate material exceptions and reserve final acceptance for the human. Resolve cycles by stopping for rework.",
+    "atlas": "Separate the read-only inventory, operator journal and connected testing process. Explain why a terminal cannot authenticate an independent human against same-account automation.",
+    "forge": "Reject automatic or unknown handoffs before any review proceeds. Recheck the candidate after the prompt. Show a failing case and an unchanged valid control.",
+    "probe": "Use disposable copies only. Assert zero edits on rejection, stale candidate refusal and at most one transition for competing responses.",
+    "sentinel": "Cover unauthorized routing, counterfeit approvals and evidence substitution. Use C01–C10 as the policy reference and keep the verdict advisory.",
+    "anchor": "Require a clean extraction, both offline suites, explicit operator acceptance and rollback to a previous directory. No publication or deployment.",
+    "scribe": "Keep crawl/specs/001-crawl/spec.md authoritative. Synchronize crawl/README.md and the decision log. Distinguish test evidence from operator acceptance.",
+    "bastion": "Protect the private journal, fixed role permissions and exact release digest. Distinguish same-user terminal risk from remote approval claims and test stale decisions.",
+    "scout": "Use C01–C10 and separate configured handoffs from observed runtime behavior. Identify limits of offline simulation and what live evidence remains missing.",
+    "lens": "Design one final local decision with a clear digest, decline, pause and resume. Show an exception separately and ensure blocked tests cannot be overridden."
+  }
+}

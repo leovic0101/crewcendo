@@ -1,0 +1,20 @@
+{
+  "files": {
+    "behavioral-tests/walk-2.1.2-guard/README.md": "f5b6d342360e2cccd97bf5a3fcbd7ffaaf454f7f3f79a64608c273a390d35475",
+    "behavioral-tests/walk-2.1.2-guard/audit_runs.py": "db1a00e17e2fb213e37f5278ff4f61521ba229b4b219ad8ef63ef740ddb5bdcd",
+    "behavioral-tests/walk-2.1.2-guard/build.py": "3549fb76e5ce899f183bc34381d0c48e098163bb2ad703e59f7d61854825bfbd",
+    "behavioral-tests/walk-2.1.2-guard/guard.py": "fa6685f047b5808e7bd4c4f1263c0a51250774e472a1518c057faae4d73ae946",
+    "behavioral-tests/walk-2.1.2-guard/test_audit.py": "01a00c1f905fef1e9ea819ea2ad19480250648041a1fea031a39a830b3949378",
+    "behavioral-tests/walk-2.1.2-guard/test_guard.py": "17d84cf49a934ab26962e92659c1e73fcb1d1ee4d6961fb5778aa33368a19f6e",
+    "docs/specs/walk-2.1.2-guard.md": "a372f8784966904c72332689ebe7bcdcc4227b44c8dd50dc3acd4e21c65b503f",
+    "docs/validation/VAL-0011_2026-12-26_walk-212-guard_v01.html": "593cea2012b3f6e1f2bc9ef8271f6a88ab939e61cad9b7220eed22b0f1b0c62b",
+    "docs/validation/VAL-0011_2026-12-26_walk-212-guard_v01.json": "841682d4fa4f8191dbffc00088c773068d5034ced1320c0aadd89a7e3354c8f4",
+    "specs/004-walk-212-guard/plan.md": "a1ebdec03dd37e43fab98a8a3d24895965e4afa9086331e4b9e6c7067ccea7e9",
+    "specs/004-walk-212-guard/spec.md": "6b9fe764aaa3fcd411e08d7c100b482a8d2904e6e0d900d5ffdb9856879d731b",
+    "specs/004-walk-212-guard/tasks.md": "46d3360f6f302de8a9843077aaef6c280e2f3581fe082640d7bc3ab42cfd5b16"
+  },
+  "inputs": "1663c6cc8cb6436a62a5552e3b08b16f708f04d08382a6a5be0df32b57e42c19",
+  "policy": "14767dbe1fb91f1c3e7464ee032bbb445d79884dc34a85f28b757e011f7aaee8",
+  "release": "ab82d4ab153fcee84257dd2ba7712803d96b0eb1f1175d31bc4ce87c7b1c0f4b",
+  "workspace": "edada569aad4f9534cfbdef3bea8874c659e2ff77720670bd04e3acac6185899"
+}

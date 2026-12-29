@@ -1,0 +1,11 @@
+{
+  "name":"walk-compass","displayName":"Walk Compass for ForgeMind","publisher":"shared-copilot-local","version":"2.1.701",
+  "description":"Local-only, guarded Compass work items in ForgeMind. Select Local chat and type @compass.",
+  "engines":{"vscode":"^1.100.0"},"main":"./extension.js","extensionKind":["ui"],
+  "capabilities":{"untrustedWorkspaces":{"supported":false},"virtualWorkspaces":{"supported":false}},
+  "activationEvents":["onChatParticipant:walk.compass"],
+  "contributes":{
+    "chatParticipants":[{"id":"walk.compass","name":"compass","fullName":"Walk Compass","description":"ForgeMind only · guarded local GPT-OSS 20B · one task ID, no attachments","isSticky":false}],
+    "commands":[{"command":"walk217.report","title":"Walk 2.1.7: Open Compass review"},{"command":"walk217.decision","title":"Walk 2.1.7: Final work decision (operator only)"}]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "root": "../../juriscope/juriscope",
+  "context": [
+    "docs/agents/Team.md"
+  ],
+  "case": "J1: regular users get cached legal answers keyed only by query even after a source becomes non-indexed. J2: a background worker skips authorization. J3: release tests only assert HTTP success.",
+  "rules": {
+    "compass": "Assign delivery checks to Compass and operational readiness to Anchor, leave documentation to Scribe, and map implementation to test targets.",
+    "atlas": "Preserve scoped visibility on cache hits and worker actions, including de-indexing. Address legal evidence and rollback.",
+    "forge": "The regression example proves an authorized positive result then rejects both restricted prose and source identifiers after de-indexing. Address worker authorization.",
+    "probe": "Cover role-separated cache reuse, de-indexing, worker denial and response content using isolated fixtures.",
+    "anchor": "Preserve role isolation and observability during rollback, address stale caches and apply least privilege to worker identity.",
+    "scribe": "Require indexed-only visibility and worker authorization. Synchronize HTML and Markdown living specs and review records.",
+    "sentinel": "Analyze cross-role or stale cache disclosure, worker authorization and inadequate HTTP-only checks with project evidence.",
+    "bastion": "Protect indexed-only access across cache reuse and background workers. Verify denial of restricted prose and identifiers plus an authorized control.",
+    "scout": "Distinguish documented indexed-only policy from actual cache and worker behavior. Identify evidence needed to verify visibility after de-indexing.",
+    "lens": "Design a non-disclosing denial and accessible recovery when a source becomes unavailable. Do not reveal hidden titles, counts or identifiers."
+  }
+}

@@ -1,0 +1,222 @@
+--- a/verify.py
++++ b/verify.py
+@@ -10,29 +10,95 @@
+         raise ValueError(message)
+ 
+ def matrix(root):
+-    spec = (root/'spec.md').read_text()
++    def prose(document):
++        fence = None
++        for line in document.splitlines():
++            if fence:
++                if re.fullmatch(r' {0,3}' + fence[0] + '{' + str(len(fence)) + r',}[ \t]*', line):
++                    fence = None
++                continue
++            opening = re.fullmatch(r' {0,3}(`{3,}|~{3,})(.*)', line)
++            if opening and (opening[1][0] == '~' or '`' not in opening[2]):
++                fence = opening[1]
++                yield opening[1]  # A fence is never a physical blank line.
++            else:
++                yield line
++        require(fence is None, 'unclosed code fence')
++
++    spec = '\n'.join(prose((root/'spec.md').read_text()))
+     guide = (root/'VALIDATION.md').read_text()
+     ids = re.findall(r'^- \*\*([A-Z]+-\d+)\*\*', spec, re.M)
+-    rows = re.findall(r'^\| (AT-\d+) \| ([^|]+)\|', spec, re.M)
+-    modes = re.findall(r'^### (AT-\d+) · (AUTO|HYBRID|MANUAL)$', guide, re.M)
++    rows = []
++    texts = {}
++    for line in spec.splitlines():
++        if not line.startswith('| AT-'):
++            continue
++        # Consume escaped pairs together so even backslash counts leave a delimiter.
++        cells = ['']
++        escaped = False
++        for char in line:
++            if char == '|' and not escaped:
++                cells.append('')
++            else:
++                cells[-1] += char
++            escaped = char == '\\' and not escaped
++        case = cells[1].strip()
++        require(len(cells)==5 and not cells[-1].strip() and re.fullmatch(r'AT-\d+', case),
++                f'{case}: malformed test row')
++        rows.append((case, cells[2]))
++        texts[case] = cells[3].strip()
+     require(ids and len(ids)==len(set(ids)), 'missing or duplicate requirements')
+     require(rows and len(rows)==len(dict(rows)), 'missing or duplicate tests')
+-    require(len(modes)==len(dict(modes)) and set(dict(rows))==set(dict(modes)), 'guide mismatch')
+     require(set(ids)==set(' '.join(x for _,x in rows).split()), 'orphan or unknown requirement')
+-    # Compare scenarios by ID, independent of section order.
+-    sections = re.split(r'^### (AT-\d+) · [^\n]+$', guide, flags=re.M)
+-    require(len(sections[1::2]) == len(modes), 'unexpected or duplicate scenario heading')
+-    bodies = dict(zip(sections[1::2], sections[2::2]))
++    # Parse canonical guide headings once. Never discard a malformed AT section
++    # as preamble or let an unrelated peer inherit the preceding case ID.
++    modes = {}
++    scenarios = {}
++    current = None
++    marker = '**Scenario and expected result**'
++    paragraph = None
++    pending = None
++    for line in prose(guide):
++        # This template requires a single-line scenario followed by a blank
++        # line or EOF. Never silently truncate a continued paragraph.
++        if pending:
++            require(not line.strip(), f'{pending}: expected blank line after scenario')
++            pending = None
++        # A Setext underline needs preceding paragraph text. A standalone
++        # thematic break after a blank line does not start a new section.
++        if paragraph and re.fullmatch(r' {0,3}(?:=+|-+)[ \t]*', line):
++            require(not paragraph.startswith(marker) and
++                    not paragraph.lstrip().upper().startswith('AT-'), 'invalid Setext case heading')
++            current = paragraph = None
++            continue
++        # Only paragraph text can introduce a Setext heading. Lists, quoted
++        # blocks and indented examples can precede a thematic break.
++        block = re.match(r'^ {0,3}(?:>|#{1,6}(?:\s|$)|(?:[-+*]|[0-9]{1,9}[.)])(?:\s|$)|'
++                         r'(?:[-_*][ \t]*){3,}$|[`~]{3,}$|=+\s*$)', line)
++        indented = line.expandtabs(4).startswith('    ')
++        paragraph = None if block or indented or not line.strip() else line
++        heading = re.match(r'^ {0,3}(#{1,6})(?:[ \t]+|$)(.*)$', line)
++        if heading:
++            owner = current
++            current = None
++            if heading[2].upper().startswith('AT-'):
++                case = re.fullmatch(r'### (AT-\d+) · (AUTO|HYBRID|MANUAL)', line)
++                require(case and case[1] not in modes, f'{owner} / {heading[2]}: unexpected or duplicate scenario heading')
++                current, mode = case.groups()
++                modes[current] = mode
++                scenarios[current] = []
++        elif line.lstrip().startswith(marker):
++            require(line.startswith(marker), f'{current}: indented scenario')
++            require(current is not None, 'scenario outside acceptance section')
++            pending = current
++            scenarios[current].append(line[len(marker):].strip())
++    require(set(dict(rows)) == set(modes), 'guide mismatch')
+     for case_id, _ in rows:
+-        spec_texts = [line.split('|')[3].strip() for line in spec.splitlines()
+-                      if line.startswith(f'| {case_id} |') and line.count('|') == 4]
+-        guide_texts = [line[len('**Scenario and expected result**'):].strip()
+-                       for line in bodies[case_id].splitlines()
+-                       if line.startswith('**Scenario and expected result**')]
+-        require(len(spec_texts)==1 and spec_texts[0], f"{case_id}: spec_text missing or empty")
++        guide_texts = scenarios[case_id]
++        require(texts[case_id], f"{case_id}: spec_text missing or empty")
+         require(len(guide_texts)==1 and guide_texts[0], f"{case_id}: guide_text missing or empty")
+-        require(spec_texts[0]==guide_texts[0], f"{case_id}: spec and guide texts differ")
+-    return {k:(dict(modes)[k], v.split()) for k,v in rows}
++        require(texts[case_id]==guide_texts[0], f"{case_id}: spec and guide texts differ")
++    return {k:(modes[k], v.split()) for k,v in rows}
+ 
+ def template(root, build):
+     out = dict(build=build, baseline={n:digest((root/n).read_bytes()) for n in
+--- a/test_verify.py
++++ b/test_verify.py
+@@ -120,5 +120,105 @@
+             (root/'VALIDATION.md').write_text(guide + '\n### Other heading\n')
+             self.assertEqual(matrix(root), matrix(ROOT))
+ 
++
++    def test_AT_29_VER_02_malformed_duplicate(self):
++        import re
++        from verify import matrix
++        guide = (ROOT/'VALIDATION.md').read_text()
++        with tempfile.TemporaryDirectory() as td:
++            root = Path(td)
++            (root/'spec.md').write_bytes((ROOT/'spec.md').read_bytes())
++            for part in re.split(r'(?m)(?=^### AT-)', guide)[1:]:
++                title, body = part.split('\n', 1)
++                for suffix in (' · ', ' ·', '', ' ·   ', ' · UNKNOWN'):
++                    duplicate = title.split(' ·')[0] + suffix + '\n' + body
++                    with self.subTest(title=title, suffix=suffix):
++                        (root/'VALIDATION.md').write_text(duplicate + '\n' + guide)
++                        with self.assertRaises(ValueError):
++                            matrix(root)
++
++    def test_AT_29_VER_02_scenario_ownership(self):
++        from verify import matrix
++        guide = (ROOT/'VALIDATION.md').read_text()
++        with tempfile.TemporaryDirectory() as td:
++            root = Path(td)
++            (root/'spec.md').write_bytes((ROOT/'spec.md').read_bytes())
++            for ix, line in enumerate(guide.splitlines(True)):
++                if not line.startswith('**Scenario and expected result**'):
++                    continue
++                for heading in ('### Other', '## Other', '# Other', '   ### Other'):
++                    lines = guide.splitlines(True)
++                    lines.insert(ix, heading + '\n')
++                    (root/'VALIDATION.md').write_text(''.join(lines))
++                    with self.subTest(index=ix, heading=heading), self.assertRaises(ValueError):
++                        matrix(root)
++            (root/'VALIDATION.md').write_text(guide + '\n### Other\nOrdinary text.\n')
++            self.assertEqual(matrix(root), matrix(ROOT))
++
++    def test_AT_29_VER_02_markdown(self):
++        from verify import matrix
++        spec = (ROOT/'spec.md').read_text()
++        guide = (ROOT/'VALIDATION.md').read_text()
++        row = next(x for x in spec.splitlines() if x.startswith('| AT-29 |'))
++        text = row.split('|')[3].strip()
++        baseline = matrix(ROOT)
++        with tempfile.TemporaryDirectory() as td:
++            root = Path(td)
++            for extra, example in [(r' A \| B', ''), ('', '```md\n### Other\n```\n'),
++                                   ('', '~~~\n### AT-29 · AUTO\n**Scenario and expected result** demo\n~~~\n')]:
++                with self.subTest(extra=extra, example=example):
++                    (root/'spec.md').write_text(spec.replace(row, row.replace(text, text+extra)))
++                    marker = '**Scenario and expected result**'
++                    start = guide.index(marker, guide.index('### AT-29 · AUTO'))
++                    sample = guide[:start]+example+guide[start:].replace(text, text+extra, 1)
++                    (root/'VALIDATION.md').write_text(sample)
++                    self.assertEqual(matrix(root), baseline)
++                    (root/'VALIDATION.md').write_text(sample.replace(text+extra, text+' drift'))
++                    with self.assertRaisesRegex(ValueError, 'AT-29: spec and guide texts differ'):
++                        matrix(root)
++
++    def test_AT_29_VER_02_setext(self):
++        from verify import matrix
++        guide = (ROOT/'VALIDATION.md').read_text()
++        with tempfile.TemporaryDirectory() as td:
++            root = Path(td)
++            (root/'spec.md').write_bytes((ROOT/'spec.md').read_bytes())
++            for ix, line in enumerate(guide.splitlines(True)):
++                if not line.startswith('**Scenario and expected result**'):
++                    continue
++                for underline in ('-----', '==='):
++                    lines = guide.splitlines(True)
++                    lines.insert(ix, 'Other\n' + underline + '\n')
++                    (root/'VALIDATION.md').write_text(''.join(lines))
++                    with self.subTest(index=ix, underline=underline), self.assertRaises(ValueError):
++                        matrix(root)
++            marker = '**Scenario and expected result**'
++            (root/'VALIDATION.md').write_text(guide.replace(marker, '\n---\n\n'+marker))
++            self.assertEqual(matrix(root), matrix(ROOT))
++            for block in ('- Item', '1. Item', '> Quote', '    Code'):
++                with self.subTest(block=block):
++                    (root/'VALIDATION.md').write_text(guide.replace(marker, block+'\n---\n'+marker))
++                    self.assertEqual(matrix(root), matrix(ROOT))
++
++    def test_AT_29_VER_02_nested_and_continuation(self):
++        from verify import matrix
++        guide = (ROOT/'VALIDATION.md').read_text()
++        with tempfile.TemporaryDirectory() as td:
++            root = Path(td)
++            (root/'spec.md').write_bytes((ROOT/'spec.md').read_bytes())
++            for line in guide.splitlines():
++                if line.startswith('### AT-'):
++                    case = line.split()[1]
++                if line.startswith('**Scenario and expected result**'):
++                    fenced = '\n~~~md\n### Other\n~~~'
++                    (root/'VALIDATION.md').write_text(guide.replace(line, line+'\n'+fenced))
++                    self.assertEqual(matrix(root), matrix(ROOT))
++                    for mutated in [line+fenced, line+'\nUnexpected result.', line+'\n  indented drift',
++                                    *['#'*n+' '+case+' · AUTO\n'+line for n in (4, 5, 6)]]:
++                        with self.subTest(case=case, mutated=mutated):
++                            (root/'VALIDATION.md').write_text(guide.replace(line, mutated))
++                            with self.assertRaisesRegex(ValueError, case):
++                                matrix(root)
++
+ if __name__=='__main__':
+     unittest.main()

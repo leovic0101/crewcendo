@@ -1,0 +1,28 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Walk • Recovery validation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#143739;font:17px/1.55 system-ui}main{max-width:970px;padding:5%;margin:auto}header,b{font:600 13px monospace;letter-spacing:.06em;text-transform:uppercase}h1,h2{font:normal clamp(32px,5vw,56px)/1.05 Georgia;letter-spacing:-.03em}h2{font-size:32px}section{padding:24px 0;border-bottom:1px solid #cad2ce}article{background:#103d3c;color:white;padding:24px;border-radius:16px}article strong{font:46px Georgia;color:#a1efcc}aside{background:#ffeacb;padding:20px;border-radius:10px}button{padding:12px;border:1px solid #196456;background:white;margin:3px;color:#10433c;border-radius:8px;font-size:15px;cursor:pointer}.path{display:flex;gap:16px;margin:14px 0;flex-wrap:wrap}.path span{flex:1;min-width:130px;border-radius:9px;background:#d9ebe3;padding:14px}code{overflow-wrap:anywhere}li{margin-bottom:10px}.go span{animation:flash 1s both}.go span:nth-child(2){animation-delay:1s}.go span:nth-child(3){animation-delay:2s}@keyframes flash{50%{background:#103d3c;color:white}}@media(prefers-reduced-motion:reduce){.go span{animation:none}}@media print{button{display:none}article,article strong{color:black}}
+</style>
+<main><header>Shared Copilot / Walk 2.0.2 &nbsp; · &nbsp; VAL-0001 &nbsp; · &nbsp; 25 Dec 2026</header>
+<h1>Can Walk recover a decision after an interruption?</h1>
+<article><strong>24 / 24 passed</strong><p>The Mac recovered the last committed state in both process interruption trials. A separate restore of the installed backup matched the recorded event history. DEC-0001 remains B, embedded SQLite.</p></article>
+<section><b>01 / Replay the observed outcomes</b><h2>Where the interruption happened matters</h2>
+<button onclick="show(0)">Before commit</button><button onclick="show(1)">After commit</button><button onclick="show(2)">Damaged database</button>
+<div class=path><span>Write pending</span><span>Process killed</span><span>Original state restored</span></div>
+<p id=note aria-live=polite>The fixture had an active rollback journal. Reopening returned the prior event count and hash.</p>
+<small>Illustration only. Replays never open or change your database.</small></section>
+<section><b>02 / Evidence</b><h2>What ran on your Mac</h2>
+<p>External USB • APFS • /Volumes/dev • Python 3.9.6 • SQLite 3.54.0</p>
+<ul><li><strong>12 workflow checks.</strong> Report binding, input handling, revisions, duplicate decisions, pause and terminal safeguards.</li>
+<li><strong>3 process checks.</strong> A forced exit before commit rolled back. A forced exit after commit preserved B. Two competing writers produced one decision.</li>
+<li><strong>6 storage checks.</strong> Backup restore, truncated backup rejection, edited workflow state detection, database corruption recovery, altered event detection and missing database refusal.</li>
+<li><strong>3 policy and rollback checks.</strong> All 41 routes exercised, invalid operations blocked and an exception rolled back.</li></ul>
+<p>All destructive trials used throwaway fixtures. The installed history was imported twice to check that retrying created no duplicate. The actual backup was restored to a fresh temporary directory. Record counts and the event hash matched.</p>
+<details open><summary>Installed backup fingerprint</summary><p>1 decision · 1 event · 0 messages<br>Backup file under .walk<br><code>backup-f022e32f1346ead2.sqlite3</code></p>
+Database SHA-256<br><code>ae6ddb8f487288fadae5588106eb13f0355757ba25d81f3d7a922a5010e7f331</code><p>Event head<br><code>af47dc08310839064119a631122ec50b8aa53cbbdd07fa2e8f0840d52ae65589</code></p></details></section>
+<section><b>03 / Limits</b><h2>What still needs protection</h2>
+<aside>Keep a protected backup on a separate device before relying on this store for irreplaceable history. The verified snapshot resides on the same disk. Sudden power loss and physical drive failure were not tested.</aside>
+<p>Ownership is disabled on this volume. Use only trusted local operators. The checks detect inconsistent records and cannot protect against a party replacing the database and all trusted evidence. The queue has no autonomous dispatch or independent agent authentication.</p>
+<p>To repeat the drill in Walk.code-workspace, run <strong>Walk · recovery drill</strong>. Expect 12 checks. Run <strong>Walk · test</strong> for the other 12. Use <strong>Walk · integrity</strong> to inspect current counts. Later activity legitimately changes the event head.</p></section></main>
+<script>
+function show(n){const a=[['Write pending','Process killed','Original state restored','The fixture had an active rollback journal. Reopening returned the prior event count and hash.'],['Commit complete','Process killed','Choice B retained','On restart the decision and its derived state agreed. Two fixture events survived.'],['Database damaged','Integrity check fails','Backup restored','Walk rejected a corrupt fixture. A fresh restore reproduced the original counts and event hash.']][n],p=document.querySelector('.path');p.classList.remove('go');void p.offsetWidth;p.querySelectorAll('span').forEach((el,i)=>el.textContent=a[i]);document.getElementById('note').textContent=a[3];p.classList.add('go')}
+</script></html>

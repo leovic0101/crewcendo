@@ -1,0 +1,36 @@
+{
+  "version": "2.1.7",
+  "status": "accepted local release",
+  "date": "2026-12-28",
+  "extension": "2.1.728",
+  "scope": "Supervised ForgeMind M0-03 Copilot exercise on this Mac",
+  "decision": "decisions/DEC-0011_2026-12-28_walk-217-release_v01.html",
+  "release_sha256": "fce31d15c7ad92fd3b85deadf00a952954fc118ac7509094faa866922f2b6463",
+  "vsix_sha256": "8acc96706b512396b18018b379e6277a713f75f87336ba08a3fd2efd7c9c0e3e",
+  "runtime_sha256": {
+    "guard.py": "9a7542afd4677ac058bf7e7850272888f24e30e89befad190ea7464efe867109",
+    "inputs.json": "18bc9c5e7e5d2150d050ca0dcc1c44ec85b2a9d97aad57c1f7f99b71cb904762",
+    "policy.json": "14767dbe1fb91f1c3e7464ee032bbb445d79884dc34a85f28b757e011f7aaee8",
+    "test_guard.py": "7b654a7f82d381a07ba4fec494a1dd6d0e16d1a9eadf6ad44763be6e024d3e62",
+    "planner.py": "1300dd245c565f7d08486335bc4bf25054d94c9619fcabfc415aa7cf0183ff05",
+    "source.py": "0e324a385e09793d5c213acee4fdd09b21f5f82d71ccfc911cef9b53268db52a",
+    "center.py": "48cbf8786c12bb3aab454f73309d368f8b86a4306026553ce47bae7b470078ed",
+    "flow.py": "2f3fc0eb7ce5d2e584d0b1dbaba0281b9b24ad2ff13e7f1693cc61aa0fcf5668",
+    "test_flow.py": "c3428a5f6d5a503914396b40262e736d353a22dd5c171a24e19bdb368dcc7fce",
+    "intake.py": "71cdfc0fba7beb86aac1e69c4d4a6771c5f093f906eb029523c5131159b8a53c",
+    "broker.py": "1986e35f31d4a99fb827416d7c5c17c76133da25c1c8f52c4fe328c9d2a21bc0",
+    "permit.py": "ebb94218b6769c21f9a9e4ee545fe2df63542eafcc9d68cee2a3e77af588a636"
+  },
+  "documents_sha256": {
+    "GDE-0003_2026-12-28_walk-2.1.7-forgemind-start_v01.html": "5d3f9ef7f2c0257ac67e61c4d97016cce7b34e8a7a3f956103ddcf303ffedbc8",
+    "MAN-0004_2026-12-28_walk-2.1.7-user-manual_v01.html": "f0b8a28b9bc118397aecd947b99896e7ab297ec8575a1be3f482168cb82d3f37",
+    "decisions/DEC-0011_2026-12-28_walk-217-release_v01.html": "60dd9ad8cfec0f2c5d08c2fcb934a40ec614c94f3bcddcae092f9ec09568e951",
+    "specs/walk-2.1.7-copilot.md": "4f2de01af863c7dca2282fdec03417ea90544148aaf076734606b67c40fcbc13",
+    "validation/VAL-0023_2026-12-28_walk-217-remediation_v01.html": "e7d20d3fa4979de398db30d3a598798abf74e1dcb84f4a5423f764cf98cae127"
+  },
+  "provider": "copilot/gpt-6.1-terra",
+  "work_id": "a192c65ad6464585abc7c893fb318f2c",
+  "work_decisions_at_release": 0,
+  "native_delegation": false,
+  "validation_sha256": "51c6af568e49c95bb3e85b0339804c8924687c54235306338a958cc7525947b4"
+}

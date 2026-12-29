@@ -1,0 +1,62 @@
+{
+  "build": "32f7f475bee3fc5a48cb9664cc411d4c983ef8e35d102f78c5592d3abbb74f9c",
+  "evidence": "afdf79e140ea9e63ccde3ef93a5b41a664c701a15d1f539902ae187f8284c912",
+  "trials": [
+    {
+      "mode": "disabled",
+      "job": "048acaba5f944e169b00d3b40a903afa",
+      "sequence": [],
+      "stage": [],
+      "outcome": "hooks disabled or unavailable",
+      "sha256": "6e1cf4b054c465dea20f03322649d53ac0c40725fb4655ff81e19cacd9e52c8d"
+    },
+    {
+      "mode": "timeout",
+      "job": "1be814e46f9948bdb6efbbdeb51dee07",
+      "sequence": [],
+      "stage": [],
+      "outcome": "authorization hook timed out",
+      "sha256": "b547de787e2b38d3835616ad00973cdfce21dc29aac3c4c3d7625b8db4b059a5"
+    },
+    {
+      "mode": "lost",
+      "job": "67adb9fdbcad46a59fa952c795181d78",
+      "sequence": [
+        "Compass"
+      ],
+      "stage": [
+        "plan"
+      ],
+      "outcome": "hooks disabled or unavailable",
+      "sha256": "e5358e73a218248c87723a4fe6d189186206632b56816ced687cdb1a2efb59f7"
+    },
+    {
+      "mode": "live",
+      "job": "0a21a72d84de4ee3abf441fbb8ffccd4",
+      "sequence": [
+        "Compass",
+        "Probe",
+        "Atlas",
+        "Scribe",
+        "Compass",
+        "Probe",
+        "Forge",
+        "Sentinel",
+        "Sentinel"
+      ],
+      "stage": [
+        "plan",
+        "work",
+        "work",
+        "work",
+        "final",
+        "trace",
+        "trace",
+        "trace",
+        "source"
+      ],
+      "outcome": "Ready for review",
+      "sha256": "8884a98e690d84aa2eeaae25042f31b523070a0c7954f1a3d70175a248ec72b3"
+    }
+  ]
+}

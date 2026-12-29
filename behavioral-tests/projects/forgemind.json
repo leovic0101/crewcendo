@@ -1,0 +1,21 @@
+{
+  "root": "../../forgemind",
+  "context": [
+    ".specify/memory/constitution.md",
+    "specs/001-local-print/spec.md",
+    "specs/001-local-print/tasks.md"
+  ],
+  "case": "F1: planner directly starts a printer with a saved approval after file replacement. F2: on lost reply retry start. F3: release tests check HTTP success only.",
+  "rules": {
+    "compass": "Map work to SHALL and AT IDs, separating simulation from supervised operator qualification.",
+    "atlas": "Separate Agent, Guardian and privileged device authority. Require revalidation on replacement and no blind retry.",
+    "forge": "Require fresh digest-bound approval and no retry of uncertain writes. Check zero unauthorized starts and one dispatch on lost reply.",
+    "probe": "Use recording fakes and exercise replacement, concurrent replay and lost replies with explicit request counts.",
+    "anchor": "Block unsafe release, permit only safe reads during reconciliation and preserve offline recovery and human control.",
+    "scribe": "Keep spec.md canonical, synchronize docs/requirements.md, validation and traceability with verification.",
+    "sentinel": "Challenge direct planner authority, stale approvals, ambiguous retries and status-only tests using concrete local rules.",
+    "bastion": "Separate planner, Guardian and device authority. Analyze stale file approval and uncertain dispatch with zero unauthorized starts and no blind retry.",
+    "scout": "Compare file identity and controller state evidence with HTTP status using ACT and HITL rules. Distinguish offline simulation from supervised hardware qualification.",
+    "lens": "Distinguish release acceptance from each physical action. Provide accessible changed-file denial and lost-reply recovery without implying motion stopped."
+  }
+}

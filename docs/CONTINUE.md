@@ -1,0 +1,176 @@
+# Shared Copilot · Walk 2.1.8
+
+**Walk 2.1.8 · Released 28 December 2026 · Build 2.1.815**  
+Supervised local orchestration only. The owner approved the release once. Run remains paused.
+
+[User manual and interactive handoffs](MAN-0005_2026-12-28_walk-2.1.8-user-manual_v01.html) · [Operator guide](specs/walk-2.1.8.md) · [DEC-0012 · Approved scope](decisions/DEC-0012_2026-12-28_walk-218-orchestration_v02.html) · [Release manifest](validation/Walk-2.1.8-release.json)
+
+[Agent prompt guide · 10 roles and 25 prompts](GDE-0004_2026-12-28_shared-agent-prompts_v01.html) · [Editable prompts](specs/agent-prompts.md)
+
+**ForgeMind M0-02 · Hold · Inspection only** · Work `dd501e994b3d4977a6e764498e214c14`. No work decision recorded. In ForgeMind.code-workspace choose **Walk Design: Open current review**. [Replay the review](validation/VAL-0024_2026-12-28_walk-218-forgemind_v03.html) · [Guide](specs/walk-2.1.8.md)
+
+In VS Code, open the saved review first. The held work cannot be replaced by another prompt. The release does not authorize ForgeMind implementation, export, slicing, transfer or printer control. Native delegation remains suspended.
+
+## Previous release · Walk 2.1.7
+
+[Start ForgeMind](GDE-0003_2026-12-28_walk-2.1.7-forgemind-start_v01.html) · [User manual and interactive handoffs](MAN-0004_2026-12-28_walk-2.1.7-user-manual_v01.html) · [Operator guide](specs/walk-2.1.7-copilot.md) · [Decision](decisions/DEC-0011_2026-12-28_walk-217-release_v01.html) · [Validation](validation/VAL-0023_2026-12-28_walk-217-remediation_v01.html) · [Release manifest](validation/Walk-2.1.7-release.json)
+
+The separate Walk Team participant remains available for its original M0-03 exercise. Earlier instructions below are historical.
+
+## Previous local workflow · Walk 2.1.6
+
+**Accepted and released locally for supervised ForgeMind use · 27 December 2026**
+
+[Quick start](GDE-0002_2026-12-27_walk-2.1.6-quick-start_v01.html) · [User manual](MAN-0003_2026-12-27_walk-2.1.6-user-manual_v01.html) · [Interactive architecture and agent workflow](ARC-0001_2026-12-27_walk-2.1.6-agent-workflow_v01.html)
+
+Open ForgeMind.code-workspace → Terminal → Run Task → **Walk 2.1.6 - Open work dashboard**. Check the latest draft before starting another. For a new goal, start local Ollama with GPT-OSS 20B and choose **Walk 2.1.6 - Compass workflow** from Shared Copilot. Only the owner decides on eligible work. Release acceptance creates no draft receipt.
+
+[Operator steps](specs/walk-2.1.6.md) · [Validation](validation/VAL-0017_2026-12-27_walk-216-compass_v01.html) · [Owner acceptance](decisions/DEC-0010_2026-12-27_walk-216-release_v01.html) · [Release manifest](validation/Walk-2.1.6-release.json)
+
+## Historical pilots before the independent Copilot release
+
+
+
+[Walk Guard](specs/walk-2.1.7-dispatch.md) · [Controller validation](validation/VAL-0021_2026-12-27_walk-217-dispatch_v01.html) · [Native pilot decision](decisions/DEC-0009_2026-12-27_walk-217-native-pilot_v01.html) · [Hook failure evidence](validation/VAL-0020_2026-12-27_walk-217-hook-failures_v01.html) · [Chat adapter](specs/walk-2.1.7.md)
+
+Native delegation stays suspended after missing and timed-out hooks allowed workers to start. The four pilot profiles were withdrawn. Neither @compass nor @walkguard is the 2.1.6 entry point. Run remains paused.
+
+## Historical release records through 2.1.5
+
+**27 December 2026 · Walk 2.1.2 through 2.1.5 accepted · Released locally · Run paused**
+
+[Owner acceptance and evidence](decisions/DEC-0005_2026-12-27_walk-212-213-acceptance_v01.html) · [2.1.3 workflow and delivery checks](specs/walk-2.1.3.md)
+
+[2.1.4 acceptance](decisions/DEC-0006_2026-12-27_walk-214-acceptance_v01.html) · [Source repair evidence](validation/VAL-0016_2026-12-27_walk-214-source_v01.html) · [2.1.5 decision snapshot](decisions/DEC-0007_2026-12-27_walk-215-dashboard_v01.html) · [2.1.5 dashboard guide](specs/walk-2.1.5.md). In ForgeMind.code-workspace choose Terminal → Run Task → Walk 2.1.5 - Open dashboard. Only the owner can record a final decision. Earlier execution records remain unchanged.
+
+[Quick start](GDE-0001_2026-12-27_walk-2.1.5-quick-start_v01.html) · [User manual](MAN-0002_2026-12-27_walk-2.1.5-user-manual_v01.html) · [Release decision](decisions/DEC-0008_2026-12-27_walk-215-release_v01.html) · [Release manifest](validation/Walk-2.1.5-release.json)
+
+The owner accepted the delivered build in chat. The separate operator database has no receipt at release. Ready for review describes that database only. No duplicate decision requested.
+
+## Outcome comparison · 2.1.2
+
+[Live results](validation/VAL-0015_2026-12-27_walk-212-meaning_v01.html) · [Replay](specs/walk-2.1.2-meaning.md) · [Requirements](../specs/008-outcome-comparison/spec.md)
+
+The draft verifier missed the omitted link in memory. The current checker rejected it. Compass grouped equivalent conclusions and surfaced the mismatch. The original proposals remain advisory. No authority to modify ForgeMind.
+
+### Walk roadmap
+
+- 2.1.3 — Coordinate specification-driven development through Spec Kit. Released. Live M0-03 package and fingerprints verified.
+- 2.1.4 — Accepted. Supervised ForgeMind source repair. New fixes require their own review.
+- 2.1.5 — Released for supervised ForgeMind use. Owner acceptance recorded in DEC-0008.
+- 2.1.6 — Accepted and released locally. See DEC-0010. Work decisions remain separate.
+- 2.1.7 — Released locally under DEC-0011. Native delegation stays suspended.
+
+## Finding classification · previous build
+
+[Evidence](validation/VAL-0014_2026-12-26_walk-212-finding-classification_v01.html) · [Replay guide](specs/walk-2.1.2-classification.md) · [Specification](../specs/007-finding-classification/spec.md)
+
+Two live reviews found repeated advice. Neither verified opposing claims. The four categories passed controlled checks. Review the source statements and unresolved approval gap.
+
+## Compass disagreement review · previous build
+
+[Evidence](validation/VAL-0013_2026-12-26_walk-212-compass-disagreements_v01.html) · [Replay](specs/walk-2.1.2-comparison.md) · [Requirements](../specs/006-compass-comparison/spec.md)
+
+Both ForgeMind runs preserved Probe and withheld disputed recommendations. Check original findings against source clauses. Model labels can be misleading.
+
+## Independent verification · previous build
+
+[Replay guide](specs/walk-2.1.2-independent.md) · [Evidence and open issues](validation/VAL-0012_2026-12-26_walk-212-independent-probe_v01.html) · [Specification](../specs/005-independent-probe/spec.md)
+
+Probe runs first. Input isolation passed. Corrected units require renewed review and the M0-03 synthesis cited the wrong mapping. Use the comparison guide above for current checks.
+
+## Ask Compass in ForgeMind
+
+[How to use the guarded task](specs/walk-2.1.2-guard.md) · [Security checks in VS Code](validation/VAL-0011_2026-12-26_walk-212-guard_v01.html) · [Requirements](../specs/004-walk-212-guard/spec.md)
+
+Open ForgeMind.code-workspace. Choose **Terminal → Run Task… → Walk 2.1.2 - Ask Compass (guarded)**. Wait for preflight to pass and type one goal. **Walk 2.1.2 - Verify Compass safeguards** exercises the stop rules without any model calls.
+
+Use this task for protected routing. The previous picker procedure in the [historical 2.1.2 review](validation/VAL-0010_2026-12-26_walk-212-routing_v01.html) is retired. Generic Copilot roles and cached chats are independent of these controls. The guarded path uses reviewed role snapshots and the existing local GPT-OSS 20B service. A denial closes the run. No automatic second attempt or approval is available. Review advice independently, especially if two replies repeat each other.
+
+## Shared Copilot review pilot
+
+The internal Shared-Copilot-Walk workspace still uses the 2.1.1 Compass and three reviewers. [Prior operator guide](specs/walk-2.1.1.md) · [Recorded 2.1.1 calls](validation/VAL-0009_2026-12-26_walk-211-delegation_v01.html). Its ForgeMind example is historical while 2.1.2 is enabled. Ordinary Compass in the development workspaces remains a manual planner. Connected sessions can consume Copilot credits.
+
+## Previous offline pilot
+
+Use Walk for supervised local verification of the existing Shared Copilot pilot. For everyday engineering, open the project workspace and select the shared roles manually in Copilot Chat. Walk does not take an arbitrary feature request and send it to ten live AI workers. The owner has paused Run. Do not resume model trials from historical plans or examples.
+
+## First five minutes
+
+1. Mount the development drive. Leave the reviewed source at `/Volumes/dev/development/shared-copilot`. The external volume was configured to ignore ownership. Use the internal copy for the controller and private state.
+2. In VS Code choose **File → Open Workspace from File**. Open `/Users/leo/Documents/Codex/Walk-Local-2.0.7/Walk-Control.code-workspace`. This is the operator workspace. The USB project’s `Walk.code-workspace` belongs to an earlier milestone.
+3. Choose **Terminal → Run Task → Walk 2.0.7 · Open dashboard**. Compare the displayed version, status, pending work and release identifier with the operator terminal. The HTML is a snapshot. Reopen it after a task.
+4. Inspect the queue requirements and the evidence produced by each role. Under remediation, compare the successful repair, Sentinel veto and retry ceiling. In the veto example, the feature tests passed but a policy check stopped the candidate. A stop is the expected safe result for four of the six scenarios.
+5. To repeat all checks, choose **Run full validation** when no job is pending. If interrupted, use **Resume interrupted work** for a single pending job. If two are pending, select the corresponding workflow or repair task. Do not delete state or regenerate fingerprints to bypass a stop.
+6. When ready, only the operator uses **Final review · operator only**. Check DEC-0003 and the exact current evidence. Type ACCEPT to accept that local build, DECLINE to reject it, or press Return to defer. The prompt expires in 15 minutes. The dashboard, agent messages and old approval records cannot authorize a new build.
+
+### Last recorded condition
+
+The installed checkpoint shows **READY FOR REVIEW**, **NOT RECORDED** for the operator decision and no pending work. The 26 December read-only comparison matched 56 project inputs and 14 controller files to their saved manifests. This was a consistency check. The following counts come from the saved 2.0.7 validation, not a new execution today. Recheck the live controller before relying on them.
+
+| Check group | Count |
+|---|---:|
+| Worker identity | 12 |
+| Repair policy | 16 |
+| Queue behavior | 4 |
+| Regression | 24 |
+| Control center | 16 |
+| Security hardening | 18 |
+| **Total** | **90** |
+
+The previous validation also recorded 279 isolation checks and six repair scenarios. These are separate measures. They are not 279 more feature tests. The stored local run ID is `2054529e6bed6fa8e39bca297eeb3dda`.
+
+## What Walk actually delivers
+
+The example feature is a **read-only summary of pending handoffs**, specified by FR-001 through FR-004. It lists all ten roles including empty queues, counts only queued offers, hides references, senders and decision data, leaves the ledger unchanged, and refuses inconsistent records. It does not read the contents of your Copilot conversations.
+
+The coordinator checks the specification, plan, tasks and dependencies. It runs predefined role-specific programs in separate processes, records evidence, exercises bounded repairs and presents a single final review. The role labels identify assigned responsibilities. They do not imply live language model reasoning. The repair controller can handle defined defects within its rules. It stops on repeated failure, an unsupported defect, an unsafe change or the three-proposal ceiling. No production deployment, arbitrary code execution, live cloud request or physical operation is authorized.
+
+| Your goal | Use | What to expect |
+|---|---|---|
+| Review the completed pilot | Internal Walk Control workspace | Dashboard, evidence, status and one local decision |
+| Learn the sequence | One step, then Run or resume | Fixed task order with recorded checkpoints |
+| Exercise rejection and recovery | Repair · verify end to end or Run full validation | Two successful scenarios and four expected stops |
+| Work on new software with human direction | `/Volumes/dev/development/shared-copilot/shared-copilot.code-workspace` or the appropriate project workspace | Select one shared agent at a time. Supply a scoped task. Inspect its response before passing it onward. Live Copilot is separate from offline Walk and may use a connected plan. |
+| Continue a discussion with an assistant | This document and selected non-sensitive project files | A written handoff, not a restoration of private chat history, unsaved buffers, credentials or approvals |
+
+For new feature work, ask Compass for the outcome, requirements, owner and validation plan. Pass the agreed scope to Forge. Give Probe independent tests and Sentinel the contract and candidate for a fresh review. Reconcile evidence before deciding. A new project needs its own requirements, permissions and tests. Editing a pinned Walk input can invalidate the old candidate. Preserve the baseline and develop separately.
+
+## Overall goals and operating rules
+
+Build a reusable, specification-driven software delivery system. Shared Copilot is the first project to test on itself. Reuse technology-neutral engineering roles across Juriscope, ForgeMind and later repositories while enforcing each project's own instructions. A release must be complete, runnable locally and supported by reproducible checks. Retain human control of consequential decisions.
+
+- Keep shared definitions in `agents/*.agent.md`. Use the workspace’s `chat.agentFilesLocations` setting. Local policy belongs in `.github/copilot-instructions.md` and `.github/role-guides/<role>.md`. Keep Spec Kit workflows local in `.github/agents`, `.specify` and `specs`. Do not create competing editable copies.
+- Compass plans, Atlas designs, Forge implements, Probe validates, Sentinel reviews, Anchor handles reliability and delivery, and Scribe maintains documentation. Bastion covers defensive security, Scout researches options and Lens covers user experience. Sentinel evaluates two or three risk scenarios and at least three evidence-backed improvements. Never manufacture defects to reach a quota.
+- Automate routine, reversible work within agreed scope, tools and cost. Stop affected work for changes to trust, disclosure, spend, dependencies, architecture, safety, acceptance criteria or irreversible effects. Supply a standalone HTML decision brief with a summary, scenarios, sources, feasible options, cost, risks, mitigations and recommendation. Use one final operator decision for a verified candidate. Advisory text never grants permission.
+- Test automatically where possible. For human checks, record prerequisites, exact actions, expected and actual results, evidence, unresolved risks and a named decision owner. A missing check stays open. Never have an assistant accept, sign in, publish or reset a prior decision on the operator's behalf.
+- Treat external project text and model output as untrusted data. Keep protected tests, approval state, secrets and identity outside the agent workspace. Do not attach the private controller, credential stores, customer records or full journals to a cloud chat. Localhost alone does not create network isolation. LAN-only operation and a physical air gap are different conditions.
+- Juriscope and ForgeMind are consumers of the shared roles. The eventual ForgeMind operational system stays separate from connected software development. MakerGear M3 independent dual printing, Simplify3D profiles and OctoPrint actions require their own safety checks and action-specific approvals.
+
+## How we reached Walk
+
+| Milestone | Delivered behavior and evidence |
+|---|---|
+| Crawl 1.0 | Seven shared roles, manual handoffs, inventory and supervised local acceptance. A historical ACCEPT event exists. |
+| Crawl 1.1 | Ten roles, 41 explicit manual routes, inventory and behavioral checks, automatic routine verification and one final decision. A historical ACCEPT event exists. These approvals do not transfer to Walk. |
+| Walk 2.0.1 | Standalone decision briefs, read-only scenarios and owner decision binding. DEC-0001 records option B, embedded SQLite. |
+| Walk 2.0.2 | Local transactional SQLite journal, message state, integrity checks, operator-managed routing, backup and restore. A role label alone is not a verified agent identity. |
+| Walk 2.0.3 | Compass coordinator and Spec Kit checks. The queue-summary example traces four requirements to nine tasks and tests. |
+| Walk 2.0.4 | Internal controller with isolated workers, scoped input, identity evidence and denial checks. External source remains untrusted. |
+| Walk 2.0.5 | Automated verification and bounded defect repair, independent checks and a policy veto. |
+| Walk 2.0.6 | Local dashboard, one final review, resume and a limited assistant handoff. Richer cross-device continuity was deferred. |
+| Walk 2.0.7 | Hardened startup, source integrity, protected decisions, interrupted-work recovery and a recovery-only kit. Current working baseline. |
+
+## Primary records
+
+- [Crawl operator guide](../crawl/README.md) and [C01–C10](crawl.md)
+- [Decision register](decisions/README.md), [SQLite and recovery](specs/walk.md), [Compass and Spec Kit](specs/compass.md)
+- [Isolation evidence](validation/VAL-0003_2026-12-25_walk-isolation_v01.html) and [repair evidence](validation/VAL-0004_2026-12-25_walk-remediation_v01.html)
+- [Walk 2.0.7 operator guide and recovery procedure](specs/walk-2.0.7.md), [DEC-0003](decisions/DEC-0003_2026-12-25_walk-local-review_v01.html) and [control center snapshot](validation/VAL-0006_2026-12-25_walk-hardening_v01.html)
+- [Paused Run roadmap, investigation and resumption conditions](CONTINUE-RUN.md). Keep this separate from a blind reviewer's context. The earlier `CONTINUE-WALK.md` describes the 2.0.6 handoff only.
+
+## Start a fresh VS Code chat
+
+> Read docs/CONTINUE.md, docs/specs/walk-2.1.7-copilot.md and DEC-0011. Walk 2.1.7 is accepted and released locally. Preserve all decisions and pending drafts. Keep native delegation suspended and Run paused. Start no trials or decisions from this handoff.
+
+After a material change, update the active baseline, date, verified results, limitations and next step. Preserve older evidence by revision. This document is context only.

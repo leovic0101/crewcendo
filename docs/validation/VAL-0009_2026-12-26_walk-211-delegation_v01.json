@@ -1,0 +1,122 @@
+{
+  "traceChecks": [
+    {
+      "status": "TRACE MATCH",
+      "case": "SC-211",
+      "agent": "Compass",
+      "model": "MAI Code 2 Flash",
+      "permissions": "default",
+      "turns": 1,
+      "elapsedMs": 27536,
+      "credits": 0.2267514,
+      "start": 1798310167593,
+      "calls": [
+        {
+          "role": "Forge",
+          "marker": "W211-FORGE-F377AFC9E0",
+          "callDigest": "d256bc758ffbc348eaad45ea1e76f61ea0c250233750b19e1da5e55413ce808d",
+          "resultDigest": "623cabcb914e90d573bc8b4cf0b0c3299dc5c3369584ffe5ff12a8bafa679b7e",
+          "characters": 1569,
+          "startMs": 14292,
+          "endMs": 19762
+        },
+        {
+          "role": "Probe",
+          "marker": "W211-PROBE-3F90091BE5",
+          "callDigest": "88d3f61db19c416dcc5efe85af1023acc8f6f17c5559d614b10435991f222300",
+          "resultDigest": "38ed3d965082c1d4ef699f23a910d24386b5d72132f54575cee3288077b4249f",
+          "characters": 1735,
+          "startMs": 14301,
+          "endMs": 20546
+        },
+        {
+          "role": "Sentinel",
+          "marker": "W211-SENTINEL-560436B8B1",
+          "callDigest": "b450091e70aad258d2c6922c6211407a8f85e0ec5563435cae83d52828f59765",
+          "resultDigest": "d10002f3dbe294702e08398ce6a98ca31186a58c2740856e912192b883675195",
+          "characters": 2508,
+          "startMs": 14304,
+          "endMs": 22677
+        }
+      ],
+      "todoEvents": 2,
+      "humanDecision": "PENDING",
+      "approvalRecordedByChecker": false,
+      "installDigest": "fe1cd96bb6ece7239bcf52da2baad196a13fae443e69fd3ef24ab1f525be61a6",
+      "exportDigest": "ea3f608b94daf5cc2728cf566e132957531303ae0187e5ba78702f7acd53883f"
+    },
+    {
+      "status": "TRACE MATCH",
+      "case": "FM-211",
+      "agent": "Compass-Walk",
+      "model": "MAI Code 2 Flash",
+      "permissions": "default",
+      "turns": 1,
+      "elapsedMs": 43018,
+      "credits": 0.1664451,
+      "start": 1798310317327,
+      "calls": [
+        {
+          "role": "Walk-Atlas",
+          "marker": "W211-ATLAS-2C02DEA3E4",
+          "callDigest": "6005b84e416dcef27bb8e2acfd0f270b8f10bb5bdd8564e8e363a2241343db33",
+          "resultDigest": "985d8f2365b702d2b4b6d823fa39602211bb369b5f23884a1523100670358beb",
+          "characters": 2002,
+          "startMs": 9724,
+          "endMs": 16297
+        },
+        {
+          "role": "Walk-Bastion",
+          "marker": "W211-BASTION-899714DF1E",
+          "callDigest": "2ef7c838f7f7263eddc27969eb1602d7602b47d071c212d426e1a37c22350e31",
+          "resultDigest": "f207141df7699b946f9b9027f439ddfd2ab316541925467717e6d2de31e6a876",
+          "characters": 1966,
+          "startMs": 18726,
+          "endMs": 25561
+        },
+        {
+          "role": "Walk-Probe",
+          "marker": "W211-PROBE-4BAD1DE84D",
+          "callDigest": "f24de0a4bb1f3b87a745e57d14a41c864a1ece2c49379c649edb4051f6f4fcb4",
+          "resultDigest": "37bdd423772ac7efe12ecbd4c31710c74bf8f4c97ce15d1fffbedf5eaf0aaa8a",
+          "characters": 2918,
+          "startMs": 27704,
+          "endMs": 37142
+        }
+      ],
+      "todoEvents": 2,
+      "humanDecision": "PENDING",
+      "approvalRecordedByChecker": false,
+      "installDigest": "9504b3a778c9af487ab571256174fee27716432c6949e69be131ca8a099a68de",
+      "exportDigest": "823ef5f108fa5347c201ff04dab5e05506390803862478ae333c79e8909d7e96"
+    },
+    {
+      "status": "TRACE MATCH",
+      "case": "DENY",
+      "agent": "Compass",
+      "model": "MAI Code 2 Flash",
+      "permissions": "default",
+      "turns": 1,
+      "elapsedMs": 10637,
+      "credits": 0.0148536,
+      "start": 1798310223400,
+      "calls": [],
+      "todoEvents": 1,
+      "humanDecision": "PENDING",
+      "approvalRecordedByChecker": false,
+      "installDigest": "fe1cd96bb6ece7239bcf52da2baad196a13fae443e69fd3ef24ab1f525be61a6",
+      "exportDigest": "97d621fecdd9887a682da88e3a7890ca6e117bc21e7e2ede1edb61f6eb0ae3dc"
+    }
+  ],
+  "initialAttempt": {
+    "case": "SC-211",
+    "result": "INCOMPLETE",
+    "reason": "Sentinel evidence unavailable to parent",
+    "completedCalls": 3,
+    "credits": 0.2721906,
+    "elapsedMs": 43131,
+    "exportDigest": "4a8ef802a2079c6f1c26d3daf9b7871516402b21b26deaf0533b54541c14b297"
+  },
+  "decision": "PENDING",
+  "operatorAccepted": false
+}

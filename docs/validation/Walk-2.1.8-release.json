@@ -1,0 +1,42 @@
+{
+  "version": "2.1.8",
+  "extension": "2.1.815",
+  "date": "2026-12-28",
+  "status": "accepted local release",
+  "scope": "Walk 2.1.8 supervised local orchestration only, build 2.1.815, fixed ForgeMind M0-02 route. No design acceptance, implementation, export, device authority or deployment.",
+  "decision": "decisions/DEC-0012_2026-12-28_walk-218-orchestration_v02.html",
+  "decision_source": "Explicit owner approval in project conversation",
+  "approval": "I formally approve Walk 2.1.8 build 2.1.815 for supervised local orchestration only.",
+  "manual": "MAN-0005_2026-12-28_walk-2.1.8-user-manual_v01.html",
+  "candidate_sha256": "0a533b2548c3e3e671965b1ec7c28f5fae9799c1c9d736b3b318161c99324fce",
+  "release_sha256": "9da5816cdab165499dfb5b2288bf93e0518bb6f0cde3cdafeccaa9bf7835d279",
+  "vsix_sha256": "e02bdf33b5be15f251b271c76f4f663949581b341d87216674416678005bf683",
+  "runtime_sha256": {
+    "broker.py": "8408b13e323c56bcda32e4fe5c6d53fe6ceb0fe408b5ffffbe768730f7f6f504",
+    "center.py": "3b21fd911b7eb50a55461a26deee7ec6d0c9b09072dfcc7d5770839522bd4bad",
+    "design.md": "b48706d9247cae84babc9c30eb55edad104f8eecb0b74b85a38c191a964ed28b",
+    "flow.py": "100e84b2abf1741256f8267553e437dfff0b0f1f5edeaf50f15fa4605a395728",
+    "guard.py": "02b904cd0186658bff24cdf3e2d119585998e14858a386ea37f9fba2b236d5af",
+    "inputs.json": "18bc9c5e7e5d2150d050ca0dcc1c44ec85b2a9d97aad57c1f7f99b71cb904762",
+    "intake.py": "179614fb8a3747f40bdc074521c2cddc68107e2ec26ac20afef4c856280273f8",
+    "permit.py": "f56aadfb04dceb2a2c57e44a3b37d3205f7f3159c7f97c6bb33f2eff5f11abef",
+    "policy.json": "14767dbe1fb91f1c3e7464ee032bbb445d79884dc34a85f28b757e011f7aaee8"
+  },
+  "design": {
+    "project": "ForgeMind",
+    "task": "M0-02",
+    "work": "dd501e994b3d4977a6e764498e214c14",
+    "status": "Hold",
+    "mode": "inspection-only",
+    "work_decisions": 0,
+    "evidence": "b3c2fae9e8aac520f0922ef1b16840b8ee0d7b7fb24299b0aab56a77c750d2af",
+    "ledger_sha256": "c6f89ff99785e09a1926703574dc75c5a9b4b2a7ea9b016cdd9963cd5e60b3e8"
+  },
+  "artifacts_sha256": {
+    "MAN-0005_2026-12-28_walk-2.1.8-user-manual_v01.html": "5f0cf19db428aa900384cb6fd7628fef4bccaf5496470f9d90260182fb31216e",
+    "decisions/DEC-0012_2026-12-28_walk-218-orchestration_v02.html": "bb95e4fd1f8dac8183ba25733179261c5220b305ebd481c6d48ca26fccb7a812",
+    "decisions/DEC-0012_2026-12-28_walk-218-orchestration_v01.html": "de4cf36824bca8d029fc825e775ea8041bbeff89242e714df152148944b23fe4",
+    "validation/Walk-2.1.8-candidate.json": "0a533b2548c3e3e671965b1ec7c28f5fae9799c1c9d736b3b318161c99324fce",
+    "validation/VAL-0024_2026-12-28_walk-218-forgemind_v03.html": "5b3919ab12f13403c9b6f0b7d7734aa2e51c73d99cd6b6f0d834ffb02a53b95e"
+  }
+}

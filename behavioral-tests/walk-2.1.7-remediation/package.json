@@ -1,0 +1,46 @@
+{
+  "name": "walk-team",
+  "displayName": "Walk Team for ForgeMind",
+  "publisher": "shared-copilot-local",
+  "version": "2.1.728",
+  "description": "Guarded Compass via selected GitHub Copilot model. Ask @walkteam M0-03.",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "activationEvents": [
+    "onChatParticipant:walk.team"
+  ],
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "walk.team",
+        "name": "walkteam",
+        "fullName": "Walk Team",
+        "description": "ForgeMind M0-03 \u00b7 selected Copilot model \u00b7 synthetic data only",
+        "isSticky": false
+      }
+    ],
+    "commands": [
+      {
+        "command": "team217.report",
+        "title": "Walk Team: Open current review"
+      },
+      {
+        "command": "team217.decision",
+        "title": "Walk Team: Final work decision (operator only)"
+      }
+    ]
+  }
+}

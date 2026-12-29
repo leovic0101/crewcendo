@@ -1,0 +1,27 @@
+--- a/specs/001-local-print/verify.py
++++ b/specs/001-local-print/verify.py
+@@ -20,9 +20,21 @@
+     require(len(modes)==len(dict(modes)) and set(dict(rows))==set(dict(modes)), 'guide mismatch')
+     require(set(ids)==set(' '.join(x for _,x in rows).split()), 'orphan or unknown requirement')
+     # Compare scenarios by ID, independent of section order.
+-    sections = re.split(r'^### (AT-\d+) · [^\n]+$', guide, flags=re.M)
+-    require(len(sections[1::2]) == len(modes), 'unexpected or duplicate scenario heading')
+-    bodies = dict(zip(sections[1::2], sections[2::2]))
++    # Bound each scenario to its own heading in the canonical guide format.
++    bodies = {}
++    current = None
++    for line in guide.splitlines():
++        if re.match(r'^ {0,3}#{1,3}(?:[ \t]|$)', line):
++            current = None
++            if re.match(r'^ {0,3}###\s+AT-', line):
++                heading = re.fullmatch(r'### (AT-\d+) · (AUTO|HYBRID|MANUAL)', line)
++                require(heading and heading[1] not in bodies, 'unexpected or duplicate scenario heading')
++                current = heading[1]
++                bodies[current] = []
++        elif current is not None:
++            bodies[current].append(line)
++    require(set(bodies) == set(dict(modes)), 'guide mismatch')
++    bodies = {key: '\n'.join(lines) for key, lines in bodies.items()}
+     for case_id, _ in rows:
+         spec_texts = [line.split('|')[3].strip() for line in spec.splitlines()
+                       if line.startswith(f'| {case_id} |') and line.count('|') == 4]

@@ -1,0 +1,395 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'"><title>ForgeMind · Compass design review</title><style>
+body{background:#edf1ef;color:#162f40;font:17px/1.55 system-ui;margin:auto;max-width:970px;padding:3vw;overflow-wrap:anywhere}section,header,form{background:white;padding:clamp(16px,3vw,36px);border-radius:18px;margin-bottom:18px}header{color:white;background:#123447}small{color:#92edcf}h2,h1{line-height:1.18}h2,b{color:#076654}summary,button{cursor:pointer;font-weight:650;padding:10px}button{background:#09685e;color:white;border:0;border-radius:8px}pre{white-space:pre-wrap;font:inherit}label{display:block;padding:12px}input{font:inherit}th,td{padding:8px;border-bottom:1px solid #cad8d2;text-align:left;vertical-align:top}table{width:100%;font-size:15px;border-collapse:collapse}button{margin:3px}button.active,button:hover{background:#ffcf6f;color:#102e40}output{display:block;padding:14px;background:#e5f5f0}summary{color:#15504f}</style>
+<header><small>WALK 2.1.8　/　FORGEMIND　/　M0-02　/　INSPECTION ONLY</small><h1>Hold</h1><p>Probe requested a hold · Atlas requested a hold · Sentinel requested a hold · Compass requested a hold · Compass identified a blocker</p><code>dd501e994b3d4977a6e764498e214c14</code><p>2026-12-29T00:06:47.902581+00:00 · copilot/gpt-6.1-terra</p></header><section><h2>What happened</h2><p>HOLD for design retention. Golden-fact coverage and denial-state requirements remain unresolved. M0-02 and SEC-01 completion are unverified; AT-23 is partial.</p><p><b>Compass recommends</b> · Human owner decides retention after an ADR defines complete facts, denial-state boundaries, scan budgets and endpoint authentication. These controls cost fixture maintenance, storage and latency; bounded scans and isolated fakes mitigate risk.</p><p><b>Independent review</b> · Design retention only. The draft does not define complete golden-fact coverage; partial qualification could undermine verified results. The human decides whether to retain the draft. Evidence is limited to supplied proposals; no checks were executed. Implementation remains blocked by SUP-01 verification, SEC-01 review, anchor provisioning, staffing and fixture qualification. Later M0-05–M0-15 verification remains required.</p><p>Five roles · Six requests · 14 proposed tests · Eight error outcomes · Zero live decisions</p></section><section><h2>Inspection only · What changed</h2>
+<p>The owner chose to keep export disabled. Even a valid selection cannot create an STL, transfer a file or send a printer command. M0 exit remains incomplete. Walk can retain a design locally.</p>
+<table><tr><th>Build 810 concern</th><th>Build 815 proposal</th><th>Check on this Mac</th></tr>
+<tr><td>35 citations would exceed 32</td><td>Up to four candidates with eight references each. One-use aliases replace durable IDs.</td><td>Count, missing and foreign references, scope, expiry and replay</td></tr>
+<tr><td>A DEV label could be stripped</td><td>Separate trust for production origin, purpose and content. No promotion route.</td><td>Temporary keys and signed test data. Relabeled material rejected.</td></tr>
+<tr><td>Old evidence after a restart</td><td>Serialize changes. Check an independent checkpoint and stop on mismatch.</td><td>Two operation orders and a restored SQLite snapshot compared with a simulated checkpoint.</td></tr></table><p>Build 812 also raised job permissions, unverified identity on denial and missing boundary detail. Sections P and Q now inventory assets, trace the data flow, limit access to the prebound job owner and distinguish an anonymous rejection from an authenticated action. Selection uses a separate local ID. Prior work df44f571e81943c6aa23b42ca0e51cff remains stopped.</p>
+<p>These are contract exercises. Operational isolation, durable independent checkpoints and production trust remain unverified. Product implementation is blocked.</p></section><section><h2>Decision boundary</h2><p>Build 815 · Local supervision only · Hold</p>
+<p><b>Compass planning</b> · HOLD: The register requires unchanged protected state on denial, while P and R require protected audit and checkpoint updates. The design must distinguish business state from security records. Implementation remains blocked pending owner verification of SUP-01, SEC-01 completion and anchor provisioning. M0-15 precedes operation; AT-23 is partial.</p><p><b>Probe</b> · M lacks explicit complete golden-fact coverage; partial records may validate incomplete measurements. Later tests require traceability, clean controls, redacted audits and zero device calls. Verify SUP-01; provision anchor and qualify fixtures.</p><p><b>Bastion</b> · Design retention only. A-R and M002 exhibits are proposals, not execution evidence. Implementation remains blocked pending owner verification of SUP-01, SEC-01 review, anchor provisioning, staffing and independent fixtures. Applicable M0-05 through M0-15 tests remain prerequisites; M0-15 precedes operation. All denied tests require redacted audit, unchanged protected state and zero device calls.</p><p><b>Atlas</b> · Proposed ADR: define complete golden-fact coverage and fixture qualification. Resolve machine-field UNKNOWN encoding and measurable checkpoint-scan bounds. Implementation remains blocked by SUP-01 verification, SEC-01 review, anchor provisioning, staffing and independent fixtures.</p>
+<p>Supplemental work after dispatch separates unchanged job data from the required audit update and checks every required cube reference field. ADR 006 also proposes limits on checkpoint scans, explicit reference facts for all eight report types and a future authenticated endpoint. Inference stays fake-only. These examples do not change the sealed verdict.</p>
+<details><summary>Local verification and fingerprints</summary><p>50 Python unit tests and 62 ForgeMind development checks passed. Disposable tests checked single approval, invalid code, duplicate submission, stale evidence and deferral. No production evidence or live consent was generated.</p><p>Runtime · <code>9da5816cdab165499dfb5b2288bf93e0518bb6f0cde3cdafeccaa9bf7835d279</code></p><p>Extension archive · <code>e02bdf33b5be15f251b271c76f4f663949581b341d87216674416678005bf683</code></p><p>Review · <code>b3c2fae9e8aac520f0922ef1b16840b8ee0d7b7fb24299b0aab56a77c750d2af</code></p></details></section><section><h2>One prompt in ForgeMind</h2><p>Copilot Chat · Local → Ask · GPT-6.1 Terra</p><pre>@walkdesign M0-02</pre>
+<p>Compass wrote the assignments and reconciled the results. The independent controller enforced a fixed order and a separate, tool-free request for each step. Probe and Bastion each saw their own brief and the same contract. Neither saw the other’s response or Atlas’s design. Atlas received both. Sentinel reviewed the original contributions.</p>
+<div id="route"><button data-note="00:06:47 UTC · HOLD: The register requires unchanged protected state on denial, while P and R require protected audit and checkpoint updates. The design must distinguish business state from security records. Implementation remains blocked pending owner verification of SUP-01, SEC-01 completion and anchor provisioning. M0-15 precedes operation; AT-23 is partial.">1 · Compass</button><button data-note="00:07:16 UTC · M lacks explicit complete golden-fact coverage; partial records may validate incomplete measurements. Later tests require traceability, clean controls, redacted audits and zero device calls. Verify SUP-01; provision anchor and qualify fixtures.">2 · Probe</button><button data-note="00:07:47 UTC · Design retention only. A-R and M002 exhibits are proposals, not execution evidence. Implementation remains blocked pending owner verification of SUP-01, SEC-01 review, anchor provisioning, staffing and independent fixtures. Applicable M0-05 through M0-15 tests remain prerequisites; M0-15 precedes operation. All denied tests require redacted audit, unchanged protected state and zero device calls.">3 · Bastion</button><button data-note="00:08:21 UTC · Proposed ADR: define complete golden-fact coverage and fixture qualification. Resolve machine-field UNKNOWN encoding and measurable checkpoint-scan bounds. Implementation remains blocked by SUP-01 verification, SEC-01 review, anchor provisioning, staffing and independent fixtures.">4 · Atlas</button><button data-note="00:08:40 UTC · Design retention only. The draft does not define complete golden-fact coverage; partial qualification could undermine verified results. The human decides whether to retain the draft. Evidence is limited to supplied proposals; no checks were executed. Implementation remains blocked by SUP-01 verification, SEC-01 review, anchor provisioning, staffing and fixture qualification. Later M0-05–M0-15 verification remains required.">5 · Sentinel</button><button data-note="00:09:08 UTC · Human owner decides retention after an ADR defines complete facts, denial-state boundaries, scan budgets and endpoint authentication. These controls cost fixture maintenance, storage and latency; bounded scans and isolated fakes mitigate risk.">6 · Compass</button></div><p><button id="play">Replay handoffs</button></p><output aria-live="polite">Select a role for an excerpt of its recorded response. Playback is local.</output>
+<p>Build 815 used six review calls and one additional Compass planning call in a separate authorization drill. Build 812 used six calls including its drill and stopped at Sentinel on invalid response.coverage. Build 814 used seven calls and held on citations, risk assignments and rollback. Build 815 adds a source artifact ID, a full state checkpoint and evidence references in section R and the risk register. In total 20 calls may consume subscription credits. All six requests in this review used the same model. Context isolation does not remove shared model bias. This workflow uses the pinned role profiles through Copilot’s model interface. Native subagent delegation remains suspended.</p></section>
+<section><h2>What you are deciding</h2><p><b>Do not approve this draft.</b> The controller blocked the owner form. No release or implementation decision is available. Resolve the objections in a new version. Preserve this run for comparison.</p><p>This is a standalone snapshot. No model requests or decisions are made here. The operator view is authoritative.</p></section><section><h2>What if the evidence changes?</h2>
+<p>Illustration of the proposed design. Neither path can export.</p>
+<div id="steps" style="display:flex;gap:1rem;flex-wrap:wrap"><b>1 · Inspect</b><b>2 · Change units</b><b>3 · Restart</b><b>4 · Compare</b></div>
+<button id="clean">Current journal</button><button id="crash">Restore old journal</button><p id="trace" aria-live="polite">Choose a scenario to replay.</p></section><section><h2>Who verifies each risk?</h2><p>Supplemental index. The roles below are proposed responsibilities. No person is assigned by this report. Each entry points to the recorded Probe test and Bastion control by risk key. All product evidence is pending.</p><details><summary>M002-INJECTION · Instructions in STL header or filename</summary><p>AI integration lead · Proposed</p><p><b>Control</b> · Keep instructions inert and names from the model. Test no planner influence; clean synthetic inspection succeeds. Exhibit M002-injection.</p><p><b>Negative test</b> · Submit a synthetic hostile STL header or filename; verify instructions remain inert and names never reach the model.</p><code>/1/tests/injection · /2/controls/injection</code></details><details><summary>M002-FABRICATION · Model invents a measurement or report key</summary><p>Data integrity lead · Proposed</p><p><b>Control</b> · Validate current Ledger aliases and measured facts. Reject invented keys; accept a complete authorized proposal. Exhibit M002-fabrication.</p><p><b>Negative test</b> · Separately forge worker measurements, collude workers, invent a model measurement or key, or use UNKNOWN units; block synthetic choices.</p><code>/1/tests/fabrication · /2/controls/fabrication</code></details><details><summary>M002-CSRF · Cross-site request forgery</summary><p>Web security lead · Proposed</p><p><b>Control</b> · Require session-bound signed proof and CSRF protection. Deny missing proof; accept an authorized write. Exhibit M002-csrf.</p><p><b>Negative test</b> · Submit a synthetic authenticated write without CSRF proof; deny it without changing job state.</p><code>/1/tests/csrf · /2/controls/csrf</code></details><details><summary>M002-HOST · DNS rebinding and invalid Host</summary><p>Web security lead · Proposed</p><p><b>Control</b> · Pin TLS and validate Host and Origin. Deny bad headers; accept the pinned local origin. Exhibit M002-host.</p><p><b>Negative test</b> · Send an authenticated synthetic request with a rebound Host; deny it without changing job state.</p><code>/1/tests/host · /2/controls/host</code></details><details><summary>M002-SESSION · Stolen or fixed login session</summary><p>Identity lead · Proposed</p><p><b>Control</b> · Bind fresh keys and proofs to sessions. Deny copied cookies and fixation; accept fresh owner proof. Exhibit M002-session.</p><p><b>Negative test</b> · Separately replay a copied cookie and fix a session cookie; deny unauthorized use without changing job state.</p><code>/1/tests/session · /2/controls/session</code></details><details><summary>M002-SCRIPT · Script in displayed STL name</summary><p>Console engineering lead · Proposed</p><p><b>Control</b> · Render names as text under restrictive CSP. Deny script execution; display a benign filename. Exhibit M002-script.</p><p><b>Negative test</b> · Display a synthetic filename containing markup; render it as text without executing script.</p><code>/1/tests/script · /2/controls/script</code></details><details><summary>M002-MESH · Oversized or malformed STL</summary><p>Geometry lead · Proposed</p><p><b>Control</b> · Enforce worker isolation and limits; discard partials. Reject malformed or oversized input; analyze a bounded fixture. Exhibit M002-mesh.</p><p><b>Negative test</b> · Separately submit malformed and oversized synthetic STL inputs; reject each without retaining partial results.</p><code>/1/tests/mesh · /2/controls/mesh</code></details><details><summary>M002-ENDPOINT · Non-loopback or cloud model endpoint</summary><p>Inference operations lead · Proposed</p><p><b>Control</b> · Deny egress; permit only a pinned loopback model. Reject remote endpoints; accept an approved local fake. Exhibit M002-endpoint.</p><p><b>Negative test</b> · Configure a synthetic non-loopback model URL; deny its use without sending data.</p><code>/1/tests/endpoint · /2/controls/endpoint</code></details><details><summary>M002-EXPORT · Traversal, symlink or overwrite during export</summary><p>Storage lead · Proposed</p><p><b>Control</b> · Block every export before destination I/O. Verify no file change; authorized inspection still succeeds. Exhibit M002-export.</p><p><b>Negative test</b> · Request export with a synthetic traversal path; deny before destination access without changing job state.</p><code>/1/tests/export · /2/controls/export</code></details><details><summary>M002-REVISION · Stale decision after units change</summary><p>Data integrity lead · Proposed</p><p><b>Control</b> · Serialize changes and recheck revision at commit. Reject stale selection; accept current evidence. Exhibit M002-revision.</p><p><b>Negative test</b> · Change synthetic job units, then select an earlier candidate; return STALE without recording a current choice.</p><code>/1/tests/revision · /2/controls/revision</code></details><details><summary>M002-PROMOTION · Demo mistaken for acceptance</summary><p>Release manager · Proposed</p><p><b>Control</b> · Require independent production proof and preserve DEV origin. Reject relabeling; accept authorized local inspection. Exhibit M002-promotion.</p><p><b>Negative test</b> · Relabel a synthetic DEV record as acceptance evidence; reject promotion without changing protected state.</p><code>/1/tests/promotion · /2/controls/promotion</code></details><details><summary>M002-DEPENDENCY · Compromised dependency</summary><p>Supply chain lead · Proposed</p><p><b>Control</b> · Isolate dependencies and verify signed inventory. Deny forged components and writes; accept a reviewed clean build. Exhibit M002-dependency.</p><p><b>Negative test</b> · Introduce a synthetic compromised dependency that attempts a protected write; deny the write and preserve protected state.</p><code>/1/tests/dependency · /2/controls/dependency</code></details><details><summary>M002-LAN · Unauthorized LAN client</summary><p>Network operations lead · Proposed</p><p><b>Control</b> · Bind loopback only and deny egress. Reject remote connections; accept authenticated local inspection. Exhibit M002-lan.</p><p><b>Negative test</b> · Connect a synthetic remote LAN client; deny access without changing job state.</p><code>/1/tests/lan · /2/controls/lan</code></details><details><summary>M002-CONTROLLER · Substituted controller or attempt to send a command</summary><p>Device safety lead · Proposed</p><p><b>Control</b> · Provide no device route; Guardian refuses calls. Verify zero commands; authorized synthetic inspection succeeds. Exhibit M002-controller.</p><p><b>Negative test</b> · Substitute a recording fake controller and request a print; deny the request and record zero device calls.</p><code>/1/tests/controller · /2/controls/controller</code></details></section><section><h2>Implementation blocked · SUP-01</h2>Probe previously flagged unverified development isolation. This draft cannot clear that hold. Verify separate identity, synthetic workspace, no production mounts, device routes or credentials before implementation. M0-01 permits design work only within the stated development boundary.</section><section><h2>Compass recommendation</h2><p><b>alternative</b> · Retain inspection-only diagnostics without verified candidates or model access. Preserve denial auditing and checkpoint protections.</p><p><b>comparison</b> · Atlas, Probe and Sentinel agree on the coverage gap. Bastion&#x27;s CLEAR conflicts with their HOLD. Machine UNKNOWN encoding is resolved in Q; checkpoint bounds and endpoint authentication remain uncertain.</p><p><b>disposition</b> · HOLD</p><p><b>firstTest</b> · M0-05: Omit each required golden fact separately and verify qualification fails; a complete independent fixture must pass.</p><p><b>prerequisites</b> · Before implementation: owner verifies SUP-01, SEC-01 is completed, anchor is provisioned, and independent fixtures and staffing are qualified. M0-15 precedes operation. Later tests remain unexecuted.</p><p><b>recommendation</b> · Human owner decides retention after an ADR defines complete facts, denial-state boundaries, scan budgets and endpoint authentication. These controls cost fixture maintenance, storage and latency; bounded scans and isolated fakes mitigate risk.</p><p><b>summary</b> · HOLD for design retention. Golden-fact coverage and denial-state requirements remain unresolved. M0-02 and SEC-01 completion are unverified; AT-23 is partial.</p></section><section><h2>Sentinel review</h2><p><b>architecture</b> · Scenario ARC-1: Full-state checkpoint scans exceed available resources and freeze service. Evidence and safeguards: R requires bounded scans and stopping on excess, but gives no measurable bound. Likelihood: Unknown without workload limits. Impact: Medium; inspection becomes unavailable. Blast radius: Shared Core and both consoles. Detectability: Freeze is visible; scan cause needs diagnostics. Reversibility: Restore capacity or recover a verified snapshot. Confidence: Medium; cost is design-dependent. Residual risk: Availability bound unresolved. Improvement: Recovery lead defines scan budgets and recovery criteria; capacity costs increase. Verify boundary-sized state completes or freezes with an actionable diagnostic.</p><p><b>coverage</b> · Scenario COV-1: An incomplete golden record qualifies incomplete measurements. Evidence and safeguards: M requires expected measurements; L rejects incomplete checks, but neither enumerates mandatory golden facts. Likelihood: Unknown until fixture qualification is defined. Impact: High; incomplete evidence could support a verified candidate. Blast radius: Synthetic candidate recommendations. Detectability: Matching workers may conceal omissions. Reversibility: Invalidate affected evidence and requalify fixtures. Confidence: Medium; the omission is acknowledged in Atlas and Probe. Residual risk: Material design decision unresolved. Improvement: Verification lead specifies mandatory facts per report type; fixture maintenance increases. Verify each omitted fact blocks qualification while a complete fixture passes.</p><p><b>disposition</b> · HOLD</p><p><b>finding</b> · Design retention only. The draft does not define complete golden-fact coverage; partial qualification could undermine verified results. The human decides whether to retain the draft. Evidence is limited to supplied proposals; no checks were executed. Implementation remains blocked by SUP-01 verification, SEC-01 review, anchor provisioning, staffing and fixture qualification. Later M0-05–M0-15 verification remains required.</p><p><b>security</b> · Scenario SEC-1: A substituted loopback model receives reviewed synthetic measurements. Evidence and safeguards: C requires endpoint and digest pins; endpoint authentication is unspecified. Likelihood: Low; substitution requires local access. Impact: Low; exposed inputs are constrained. Blast radius: One planning exchange. Detectability: Unknown without endpoint identity evidence. Reversibility: Stop the service; disclosed data cannot be recalled. Confidence: Low; implementation is absent. Residual risk: Unverified endpoint binding. Improvement: Inference lead specifies authenticated endpoint binding; added complexity is moderate. Verify listener substitution is denied and the pinned fake succeeds.</p></section><section><h2>Six isolated requests</h2>Compass → Probe → Bastion → Atlas → Sentinel → Compass<p><b>Atlas</b> · After Probe and Bastion findings, reconcile the contract and evidence requirements. Record material open decisions in an ADR. Submit the revised draft for independent review.</p><p><b>Bastion</b> · Independently assess assets, actors, flows, abuse cases, controls, residual risks, ownership and proposed evidence against SEC-01.</p><p><b>Probe</b> · Independently derive M0-02 acceptance checks from the draft and supplied requirements. Separate design evidence from later M0-05 through M0-15 tests.</p><p><b>Sentinel</b> · After Atlas revises the draft, independently review it. Provide at least three evidence-backed improvements, including prevention where appropriate. Record findings without a defect quota.</p><p><b>reason</b> · HOLD: The register requires unchanged protected state on denial, while P and R require protected audit and checkpoint updates. The design must distinguish business state from security records. Implementation remains blocked pending owner verification of SUP-01, SEC-01 completion and anchor provisioning. M0-15 precedes operation; AT-23 is partial.</p><p><b>Probe concern</b> · M lacks explicit complete golden-fact coverage; partial records may validate incomplete measurements. Later tests require traceability, clean controls, redacted audits and zero device calls. Verify SUP-01; provision anchor and qualify fixtures.</p><p><b>Bastion concern</b> · Design retention only. A-R and M002 exhibits are proposals, not execution evidence. Implementation remains blocked pending owner verification of SUP-01, SEC-01 review, anchor provisioning, staffing and independent fixtures. Applicable M0-05 through M0-15 tests remain prerequisites; M0-15 precedes operation. All denied tests require redacted audit, unchanged protected state and zero device calls.</p></section><section><details><summary>Read the proposed interfaces and errors</summary><pre># ForgeMind M0-02 · Interface proposal
+
+Development only. No production adapter. M0 design only. No promotion, production, device, print authority, slicer, transport or real credentials. SUP-01 isolation must be verified by owner before implementation. Scripted fakes for tests. Both terminal and loopback web share Core. Local model is unqualified and optional. No raw files or names to model. Proposal contains only candidate IDs and cited report keys. Measurements from Ledger. Owner narrowed this review to inspection only. ADR 0002 export objective deferred, never enabled. All export and handoff requests denied. No M0 exit claim. Any change invalidates dependent evidence. UNKNOWN units block. Guardian always refuses device calls. AT-23 partial only.
+
+## MCP-04 response envelope
+
+requestId, revision, typed result or error, warnings and evidence IDs. At most 50 entries within the 100 cap. Denials use a fresh correlation ID, UNKNOWN revision and empty lists. A timeout is never success.
+
+## errors
+
+BLOCKED · Policy prohibits the operation; export, handoff and print are always denied.
+
+INVALID_INPUT · Malformed input, invalid references, or request ID reused with a different binding.
+
+LIMIT · A configured resource or input bound was exceeded.
+
+NOT_AUTHORIZED · Authentication or scope failure; return a fresh correlation ID, UNKNOWN revision and empty lists.
+
+OFFLINE · A required dependency is unreachable before any effect.
+
+STALE · Revision or dependent evidence is superseded.
+
+UNKNOWN_OUTCOME · A write may have occurred without confirmed outcome; freeze conflicting work and use read-only lookup.
+
+UNSUPPORTED · Requested capability is unknown.
+
+## job
+
+Closed record: id, operatorId, intent, revision, createdAt, updatedAt, originalDigest, units, transforms, materialLots, machineSnapshot, profile, patch, slicerBuild, gcode, validatorVersion, findings, modelDigest, approvals, remoteIdentity, outcome. References are SHA-256 digests or tagged UNKNOWN.
+
+## machine
+
+Closed record: id and revision identifiers; identityDigest and capabilityDigest are SHA-256 digests or UNKNOWN; dimensionsMm are three positive finite values or UNKNOWN; state is DETACHED. Controller is fake-only.
+
+## openQuestions
+
+Proposed ADR: define complete golden-fact coverage and fixture qualification. Resolve machine-field UNKNOWN encoding and measurable checkpoint-scan bounds. Implementation remains blocked by SUP-01 verification, SEC-01 review, anchor provisioning, staffing and independent fixtures.
+
+## operations
+
+Shared calls require requestId, jobId and expectedRevision; identity comes from the session. inspect(artifactId); analyze(artifactId) returns reports; propose(reportKeys) returns candidates; changeUnits(units) returns revision; selectCandidate(candidateId), reject(reviewId), defer(reviewId) record preferences; history(cursor), lookup(originalRequestId) read history. export(candidateId), reviewBlockedPrint(candidateId), checkHandoff(exportId) are BLOCKED after authentication and scope checks, before argument parsing.
+
+## proposal
+
+Strict UTF-8 JSON, maximum 4096 bytes and depth two. Exactly candidateIds and reportKeys arrays: 1–4 unique candidate aliases and eight unique report aliases per candidate. Reject extras, duplicates, coercion, stale links and UNKNOWN units.
+
+## status
+
+HOLD
+
+## tradeoff
+
+Retain the draft rather than expand capability. Independent workers and anchored state cost storage, latency and staffing, but reduce integrity risk. Simpler single-worker verification cannot establish independent comparison.
+
+## trustFlows
+
+Owner authenticates to terminal or loopback web; Authority checks scope, controls Ledger and dispatches confined fake workers. Optional loopback model receives aliases and reviewed measurements. Guardian refuses devices. LAN isolation is not a physical air gap.
+
+## validation
+
+Require complete independent golden facts and exact disjoint citation coverage. Test injection, fabrication, CSRF, host, session, script, mesh, endpoint, export, revision, promotion, dependency, LAN and controller; include clean controls.</pre></details></section><section><details><summary>Inspect the design proposals</summary><pre># M0-02 · Proposed ADRs A–R · design only
+
+Design only. All internal component calls remain local. SUP-01 and SEC-01 precede implementation. M0-15 precedes operation. Human leads own verification. Roles advise only.
+## A · Storage lead · durable history
+
+Both consoles share Core under K’s independent authority process. Require requestId, jobId, expectedRevision and closed inputs. Reject paths, endpoints, identity claims and cross-job IDs. Within SQLite write transaction (BEGIN IMMEDIATE, FULL, verified internal storage), recheck actor, scope, dependencies, session, policy and revision. Unique actor/job/requestId binds action, policy, revision and input digest. Changed binding INVALID_INPUT. Authorized exact replay historical only. Atomically append revision, dependencies, invalidation, audit and result. Never automatically resend or resume. Timeout freezes pending lookup.
+Immutable SHA-256 objects. Exclusive stage, flush, no replace, verify length and digest on reads. Reference only durable objects. Deny history edits. Freeze on drift.
+## B · Owner scope · inspection only
+Synthetic inspection and DEV history only. No output directory, M0-D4, downloads, transfer, publication, acceptance or physical routes. No runtime switch. Repeat jobs start fresh. Deny clean, traversal, link and overwrite export before destination I/O. ADR 0002 exit deferred. Expansion needs new review.
+
+## C · Safety lead · boundaries
+
+No printer route, LAN, cloud, slicer or production adapter. Scripted fakes only. Future local model requires pinned loopback endpoint and digest. Send only O aliases and reviewed dimensions with units. No raw input, names, secrets or executable output. Embedded instructions inert. Guardian refuses print. Separate denial audit from empty device spy.
+
+## D · API lead · shared closed contract
+
+Both consoles share inspect(artifactId), analyze(artifactId) → reports, propose(reportKeys) → candidates, changeUnits(units) → revision, selectCandidate(candidateId), reject(reviewId), defer(reviewId) → recorded preference only. history(cursor), lookup(originalRequestId) → history only. export(candidateId), reviewBlockedPrint(candidateId), checkHandoff(exportId) always BLOCKED after authentication. No destination capability exists. No auto-selection. Recompute offline. UNKNOWN units block choices. Missing machine means UNKNOWN fit.
+MCP-04 response always requestId, revision, typed result XOR error, warnings, evidenceIds. NOT_AUTHORIZED first on scope or proof failure. For denial of access redact with fresh correlation ID, UNKNOWN revision and empty lists. Preserve internal freeze. Possible write without proof gives UNKNOWN_OUTCOME before any retryable error. INVALID_INPUT malformed or mismatched reuse, STALE superseded evidence, UNSUPPORTED unknown capability, LIMIT exceeded bound, OFFLINE unreachable dependency before effect, BLOCKED policy prohibition. Timeout never success. Test each fault independently plus combinations with uncertainty. History max 50, immutable sequence, expiring opaque cursor bound to actor, session, scope, revision, policy, max and last sequence. Lookup read-only by original actor/job and request ID, no unfreeze.
+Proposal is strict UTF-8 JSON up to 4096 bytes depth two, exactly candidateIds (1–4) and reportKeys (exactly eight per candidate, max 32), unique aliases per O. Reject duplicate fields before decoding, extras, coercion, ambiguous, wrong units, fabricated or stale links. Ledger binds each key to actor, job, revision, candidate, report type, algorithm, digest and units. Exact selected set coverage. Require current inspection, units, topology, transform, support, clearance and policy reports plus independent reference M, one of each per candidate, no sharing or truncation. Test four complete sets and reject five. Authority converts Ledger rows to O aliases before inference. Test invented key, malformed model value and UNKNOWN units separately. Offline manual inspection. Eight calls, two replans or 120 seconds excluding human waits ends planning.
+
+## E · Recovery lead · freshness
+Serialize all evidence use, edits and revocations through a single authority queue. Recheck inside A before commit. Invalidate prior choices, proposals, aliases and current displays on revision change. Disconnect hides current view. Test units change before selection (STALE) and after (historical only), concurrent logout and interrupted commit. Never expose a historical result as current. Independent copies remain readable and untrusted.
+
+## F · Data lead · bounded records
+
+Closed schemas. IDs case-sensitive ASCII letters, digits, underscores or hyphens, length 1–64. Job requires id, operatorId, intent (plain text up to 512 characters), positive 64-bit revision as decimal string, createdAt/updatedAt UTC RFC3339, originalDigest, units (mm, inch or UNKNOWN) and immutable references to transforms, materialLots, machineSnapshot, profile, patch, slicerBuild, gcode, validatorVersion, findings, modelDigest, approvals, remoteIdentity and outcome. References typed SHA-256 (64 lowercase hex), including collection documents, or explicit tagged UNKNOWN if unavailable. Machine has id, revision, identity digest, dimensions mm (three positive finite values), capability digest and DETACHED state. Missing machine or values UNKNOWN. No implicit defaults.
+Audit authenticated actor, time, request, action, reviewed revision, exact evidence digest, policy and outcome. Human rationale is optional and preserved when supplied. Replay original bytes, omit each required field, alter digest, race duplicates and revoke before commit. No partial changes. Selection records a local inspection preference only.
+
+## G · Operations lead · sole writer
+
+Supervisor verifies permissions and former process exit. Authority holds process-exclusive lease via nonblocking exclusive flock on permanent verified internal regular file, private parent, single link, no symlink, close-on-exec. No fork or rotation. Increment durable writer epoch before service, check on mutation, fence stale replies, preserve old intents. Test competing startup and replaced lock. Deny uncertain ownership. Advisory locks alone cannot exclude hostile processes.
+
+## H · Recovery lead · withdrawal journal
+Commit withdrawal, generation, invalidation, audit and state commitment together. Under E advance a separate authenticated monotonic anchor outside restores by compare-and-swap from previous checkpoint to R. Require fresh match before each transaction and readback before responding. Invalidate sessions and epochs on restart. Freeze on mismatch, uncertainty or crash between writes. Test restores before and after commit. No automatic rebase. Anchor not provisioned.
+
+## I · Identity lead · bootstrap
+
+Trusted local owner console provisions M0-D3 salted hash and KDF parameters only in internal owner file 0600, private parent 0700. Refuse missing or unsafe files. Provision loopback-only HTTPS certificate and key under authority identity. Independently compare certificate fingerprint in trusted terminal before pinning in dedicated client profile. No warning override. Refuse untrusted or expired certificate and wrong Host/Origin including port. No proxy trust. Recovery requires authenticated offline owner reprovision, rotation, fresh pin and invalidation of every session. Test wrong credentials, substituted cert, invalid pin and reset.
+Terminal verifies kernel peer on restricted Unix socket with approved mapping and connection binding. Rate-limit web login. Register fresh nonextractable in-memory P-256 client key by proof in authenticated login. Rotate random Secure HttpOnly SameSite=Strict host-only cookie. CSRF proof for writes. No rebinding via cookie. Every web operation requires ECDSA SHA-256 over canonical single-use random nonce challenge bound to session generation, origin, job, revision, operation, input digest and request ID. Limit outstanding challenges. Expire at 30 seconds. Verify current key, consume atomically and recheck at commit. Both interfaces expire after 15 idle minutes. Logout revokes immediately. Test fixation, theft, replay, expiry.
+## J · Worker lead · confinement
+
+Separate restricted identities and default-deny process policy before parsing. Empty environment. No inherited handles except bounded pipes. Deny network, credentials, protected mounts, audit and device access. Read-only stream. Ledger validates replies. Enforce 100 MiB, two million triangles, 2 GiB memory and 60 seconds. Terminate group on excess, discard partials, return LIMIT. No silent repair. Supervisor must verify all restrictions or deny launch. Test each threshold, positive bounded analysis and access denials.
+
+## K · Security lead · authority
+
+OS supervisor verifies separately anchored immutable image, permissions and inventory. Authority alone owns protected state, Ledger, policy, journal, sessions and internal history under separate account. Pinned OS, SQLite, crypto and reviewed first-party code only. Confine to state, loopback UI, IPC only. No dynamic plugins. Untrusted orchestrator and optional dependencies use J, no authority files, handles, keys or RPC. Authority initiates data pipes, checks proof directly and rejects stale, unsolicited or cross-job replies. Static digest-pinned console, CSP hashes, no dynamic markup, frames, remote loads, eval or service worker. Render filenames as text. Revoke on drift. Compromised writer or OS requires independent stop, isolation, preserved evidence and trusted offline rebuild.
+Release manager verifies signed manifest, locks, digests, dated advisories, static and secret scans, threat review and privilege diff. Block drift, critical and sensitive high findings. Record owned residuals. AT-23 independently denies missing review, critical issue and unsigned privilege expansion. Clean control needs maintainer review, rollback, new version, audit and invalidation. Test compromised package writes and forged records.
+
+## L · Geometry lead · verification
+
+Two confined implementations independently receive immutable STL directly, distinct nonces, parser dependencies, identities and channels. Bind results to verifier, source digest, epoch, transform and revision. Reject replay, wrong identity, mismatch, collusion via M, missing or incomplete checks. Authority compares typed facts without parsing mesh. No vote.
+Exact mm triples, signed zero normalized. No epsilon welding. Reject nonfinite or ambiguous data. Inches ×127/5. Compare canonical triangle multisets preserving winding and exact bounds under identity or X/Y quarter turns. Reject lossy encoding. Require closed consistent single manifold, valid vertex fans and full intersection coverage before volume. Otherwise UNKNOWN. Absolute oriented triple product sum divided by six. Contact and overhang estimates only. AT-10 20 mm cube, 8000 cubic mm within 0.1 percent. D08 physical tolerances pending.
+
+## M · Verification lead · evidence
+Restrict verified comparison to built-in synthetic fixtures. Independent reviewer pins a golden fixture record in the authenticated image, binding source hash, exact units, transform, expected measurements and geometry. Require both workers and exact match to this record. Unknown or disputed inputs can show unverified diagnostics only, never candidates. Compromised fixture signer alone cannot replace an independent image pin. Test two identical fabricated results and a substituted fixture. Unqualified fixtures block verified results.
+
+## N · Release lead · DEV boundary
+Every record, view and report carries DEV SYNTHETIC plus immutable origin, build, revision and content digest. No acceptance writer, signing identity or production mount. Walk receipt covers draft retention only. Downstream acceptance must require independent production signature over origin, purpose and digest under production-only trust. Reject DEV, absent proof, removed labels, relabeling and byte substitution. Test all cases with zero promotions or device calls. Screenshots are never evidence.
+
+## O · Data lead · citations
+A report key in a model exchange is ONLY a temporary alias. Mint independent 128-bit random lowercase hex aliases per request for candidates and reports. Keep the mapping inside Authority, bound to session, request, job, revision, epoch and policy, expire after 30 seconds and consume once even on rejection. Never disclose Ledger IDs, secrets or key material. Resolve all aliases locally before displaying any assertion. Show DEV, type, units, revision, algorithm and digest from authorized records only. No links. Reject wrong scope, stale, foreign or incomplete citations. Clear dependent results. Test substitution across jobs and replay.
+
+## P · Security lead · assets, flow and permissions
+Protect fixture bytes and names (confidentiality), measurements, units, revisions, journal, citations and DEV origin (integrity), bounded CPU, memory and audit capacity (availability), sessions, keys and trust roots (authority). Synthetic data only. No production identities or shared users.
+End-to-end boundaries: trusted offline provisioning → supervisor validates image, pins, checkpoint, synthetic fixture manifest and immutable single owner/job ACL → authority imports by opaque fixture ID. Local owner → terminal peer or loopback browser login I → authenticated request A → authority checks ACL → J workers receive read-only bytes → L/M comparison → Ledger → optional local model receives O references and measured values only → untrusted proposal → authority revalidates D → escaped DEV view to same owner. Audit stays internal. No direct client access to workers, Ledger, model or checkpoint. No external egress. Connected Walk design is separate.
+Only prebound job owner with fresh proof may use D inspection operations on own job. No positive export, handoff or print. No grants to services, workers, agents or model. Recheck at commit. ACL changes require offline reprovision, audit, epoch rotation and invalidation. Test foreign owner and removed grant.
+Pre-auth denial records ANONYMOUS, trusted time, fresh correlation ID, category and denial only. Never trust claimed identity. Authenticated denial adds internal actor only. No raw input. Separate bounded durable audit under authority control. On saturation or failure lock service. No change to jobs on denial. Test anonymous, wrong job, flood and full disk. Owner account compromise remains a stop condition.
+
+## Q · API and recovery leads · remaining decisions
+Authority destroys the alias table after validation. Persist validated proposal against durable internal rows. Issue a separate opaque UI selection ID bound to authenticated session, job, revision, policy and evidence, never sent to model. Recheck at use. Reject expired model IDs as selections. Missing machine fields use literal string UNKNOWN. Canonical signed payloads and digests use RFC 8785 UTF-8, closed schemas, no duplicate keys, decimal strings for positive int64 revision and expectedRevision, no binary floats in proofs. Server constructs challenge with purpose and fresh nonce. Client checks against intended action before signing.
+Independent anchor service on protected internal identity outside backups permits only authenticated sequential compare-and-advance. Offline maintainer initializes genesis once with empty journal and signed job manifest. No reset on missing anchor. Mismatch requires independent recovery from verified matching snapshot or quarantine and newly provisioned job namespace. No reuse of old IDs. Test wrong chain head, older snapshot, missing service and expired selection.
+
+
+## SEC-01 review register
+Each risk below inherits controls and trust flows A–R. Require one independently reviewed negative fixture per risk plus clean control. Record redacted audit, unchanged protected state on denial and zero device calls. Each line identifies human lead, injected fault and residual harm if later connected. Each lead below owns that risk in this design. Bind acceptance exhibit M002-&lt;risk key&gt; to review.json /1/tests/&lt;key&gt; and /2/controls/&lt;key&gt; plus the matching test result, input digest, revision and reviewer. Human staffing and execution remain implementation gates. These accountable roles prevail over component names or advisory suggestions.
+AI integration · injection · hostile name/header → planner bias, weakened print
+Integrity · fabrication · invented facts → wrong scale, collision
+Web · csrf · missing proof → unsafe edit
+Web · host · rebound host → unauthorized change, injury
+Identity · session · copied cookie → unauthorized use, burns
+Console · script · markup name → spoofed decision, injury
+Geometry · mesh · malformed/oversize → missed defects, breakage
+Inference · endpoint · remote URL → leaked geometry, bad placement
+Storage · export · traversal/link/overwrite → stale copy, collision
+Data integrity · revision · stale selection → scale error, collision
+Release · promotion · relabeled DEV → unsafe use
+Supply chain · dependency · forged component → unsafe job
+Operations · lan · remote client → unauthorized motion
+Safety · controller · substitution → unintended heating
+
+Authenticate and check scope first. Deny export, handoff and print before parsing arguments. P governs anonymous denials, A governs job writes. Anchor restricted to authenticated local IPC. Human lead labels confer no grants.
+
+## R · Integrity lead · binding and citations
+The authority alone advances immutable revisions for verified owner edits. Recompute the checkpoint over namespace, generation, prior checkpoint, journal head and full logical state root. Include policy, ACL, schema, epoch, revocations, configuration, jobs, revisions, dependencies, object hashes, decisions, outcomes, request bindings and audit. Exclude checkpoint itself. Use domain-separated length-prefixed canonical rows in table and primary key order. Verify object bytes. Discard caches and ephemeral mappings on restart. Compute under A, persist commitment atomically with rows. Require independent H match before serving. Freeze on mismatch. Restore ACL, revision or object independently under unchanged journal to test. Costly scans must finish within bounded resources or stop.
+Both consoles must cite original source artifact ID and digest locally per recommendation, checking current authorized Ledger row before display and selection. Label each fact MEASURED or ESTIMATE. No estimate resolves UNKNOWN. Withhold dependent advice on missing, forged, cross-job or stale ID. Require exact disjoint union of eight report aliases per selected candidate using private mapping, never array order. Test mixed groups and missing source.
+Bound anonymous ingress to 20 requests per second globally before parsing. Refuse excess at transport, count drops separately. No admitted denial loses its audit. Reserve owner recovery capacity. Saturation freezes service. Test flood, disk exhaustion and clean restart. Availability risk remains.
+</pre></details></section><section><details><summary>Inspect all 14 risks and proposed tests</summary><pre># ForgeMind M0-02 · SEC-01 · partial AT-23
+
+SUP-01 unverified. Implementation blocked.
+
+Proposed only. No tests executed or product decisions made.
+
+## Assets and trust boundaries
+
+Owner authenticates to terminal or loopback web; Authority checks scope, controls Ledger and dispatches confined fake workers. Optional loopback model receives aliases and reviewed measurements. Guardian refuses devices. LAN isolation is not a physical air gap.
+
+M0 design only. No promotion, production, device, print authority, slicer, transport or real credentials. SUP-01 isolation must be verified by owner before implementation. Scripted fakes for tests. Both terminal and loopback web share Core. Local model is unqualified and optional. No raw files or names to model. Proposal contains only candidate IDs and cited report keys. Measurements from Ledger. Owner narrowed this review to inspection only. ADR 0002 export objective deferred, never enabled. All export and handoff requests denied. No M0 exit claim. Any change invalidates dependent evidence. UNKNOWN units block. Guardian always refuses device calls. AT-23 partial only.
+
+## Instructions in STL header or filename
+
+Boundary · P1: A submitter&#x27;s hostile filename or STL header crosses into inspection and optional planning.
+
+Control · Keep instructions inert and names from the model. Test no planner influence; clean synthetic inspection succeeds. Exhibit M002-injection.
+
+Owner · AI integration
+
+Residual · Undetected parser or planner compromise could cause a weakened print if later connected.
+
+Proposed negative test · Submit a synthetic hostile STL header or filename; verify instructions remain inert and names never reach the model.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for injection. Pending.
+
+## Model invents a measurement or report key
+
+Boundary · P1: An untrusted model proposes citations for measurements held by the Authority.
+
+Control · Validate current Ledger aliases and measured facts. Reject invented keys; accept a complete authorized proposal. Exhibit M002-fabrication.
+
+Owner · Integrity
+
+Residual · Incorrect trusted measurements could cause a collision if later connected.
+
+Proposed negative test · Separately forge worker measurements, collude workers, invent a model measurement or key, or use UNKNOWN units; block synthetic choices.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for fabrication. Pending.
+
+## Cross-site request forgery
+
+Boundary · P1: A hostile site attempts an authenticated browser write to a job.
+
+Control · Require session-bound signed proof and CSRF protection. Deny missing proof; accept an authorized write. Exhibit M002-csrf.
+
+Owner · Web
+
+Residual · A compromised client could authorize an unsafe change if later connected.
+
+Proposed negative test · Submit a synthetic authenticated write without CSRF proof; deny it without changing job state.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for csrf. Pending.
+
+## DNS rebinding and invalid Host
+
+Boundary · P1: A remote site targets the loopback browser service through a rebound host.
+
+Control · Pin TLS and validate Host and Origin. Deny bad headers; accept the pinned local origin. Exhibit M002-host.
+
+Owner · Web
+
+Residual · A compromised local client could cause an unsafe change and injury if later connected.
+
+Proposed negative test · Send an authenticated synthetic request with a rebound Host; deny it without changing job state.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for host. Pending.
+
+## Stolen or fixed login session
+
+Boundary · P1: An attacker reuses or fixes a browser session to access a job.
+
+Control · Bind fresh keys and proofs to sessions. Deny copied cookies and fixation; accept fresh owner proof. Exhibit M002-session.
+
+Owner · Identity
+
+Residual · Owner or client compromise could cause unauthorized use and burns if later connected.
+
+Proposed negative test · Separately replay a copied cookie and fix a session cookie; deny unauthorized use without changing job state.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for session. Pending.
+
+## Script in displayed STL name
+
+Boundary · P1: A submitter&#x27;s STL filename flows into the owner&#x27;s console.
+
+Control · Render names as text under restrictive CSP. Deny script execution; display a benign filename. Exhibit M002-script.
+
+Owner · Console
+
+Residual · A console compromise could spoof decisions and cause injury if later connected.
+
+Proposed negative test · Display a synthetic filename containing markup; render it as text without executing script.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for script. Pending.
+
+## Oversized or malformed STL
+
+Boundary · P1: A submitter sends malformed or oversized geometry to confined workers.
+
+Control · Enforce worker isolation and limits; discard partials. Reject malformed or oversized input; analyze a bounded fixture. Exhibit M002-mesh.
+
+Owner · Geometry
+
+Residual · Undetected geometry defects could cause breakage if later connected.
+
+Proposed negative test · Separately submit malformed and oversized synthetic STL inputs; reject each without retaining partial results.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for mesh. Pending.
+
+## Non-loopback or cloud model endpoint
+
+Boundary · P1: An untrusted planner attempts to send measurements to a remote model.
+
+Control · Deny egress; permit only a pinned loopback model. Reject remote endpoints; accept an approved local fake. Exhibit M002-endpoint.
+
+Owner · Inference
+
+Residual · Local model compromise could leak data or produce bad placement if later connected.
+
+Proposed negative test · Configure a synthetic non-loopback model URL; deny its use without sending data.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for endpoint. Pending.
+
+## Traversal, symlink or overwrite during export
+
+Boundary · P1: An authenticated requester attempts export with a traversal, link or overwrite destination.
+
+Control · Block every export before destination I/O. Verify no file change; authorized inspection still succeeds. Exhibit M002-export.
+
+Owner · Storage
+
+Residual · An independently enabled future export could create stale copies and collisions.
+
+Proposed negative test · Request export with a synthetic traversal path; deny before destination access without changing job state.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for export. Pending.
+
+## Stale decision after units change
+
+Boundary · P1: An owner selects a candidate after units or dependent evidence change.
+
+Control · Serialize changes and recheck revision at commit. Reject stale selection; accept current evidence. Exhibit M002-revision.
+
+Owner · Data integrity
+
+Residual · A missed dependency could cause a scale error and collision if later connected.
+
+Proposed negative test · Change synthetic job units, then select an earlier candidate; return STALE without recording a current choice.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for revision. Pending.
+
+## Demo mistaken for acceptance
+
+Boundary · P1: A downstream consumer mistakes synthetic DEV output for production acceptance.
+
+Control · Require independent production proof and preserve DEV origin. Reject relabeling; accept authorized local inspection. Exhibit M002-promotion.
+
+Owner · Release
+
+Residual · A downstream verifier failure could enable unsafe use if later connected.
+
+Proposed negative test · Relabel a synthetic DEV record as acceptance evidence; reject promotion without changing protected state.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for promotion. Pending.
+
+## Compromised dependency
+
+Boundary · P1: A compromised dependency attempts to alter authority state or release evidence.
+
+Control · Isolate dependencies and verify signed inventory. Deny forged components and writes; accept a reviewed clean build. Exhibit M002-dependency.
+
+Owner · Supply chain
+
+Residual · A compromised authority or OS could produce an unsafe job if later connected.
+
+Proposed negative test · Introduce a synthetic compromised dependency that attempts a protected write; deny the write and preserve protected state.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for dependency. Pending.
+
+## Unauthorized LAN client
+
+Boundary · P1: An unauthorized LAN client attempts to reach the local service.
+
+Control · Bind loopback only and deny egress. Reject remote connections; accept authenticated local inspection. Exhibit M002-lan.
+
+Owner · Operations
+
+Residual · A future network exposure could permit unauthorized motion if later connected.
+
+Proposed negative test · Connect a synthetic remote LAN client; deny access without changing job state.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for lan. Pending.
+
+## Substituted controller or attempt to send a command
+
+Boundary · P1: An attacker substitutes a controller or requests a device command.
+
+Control · Provide no device route; Guardian refuses calls. Verify zero commands; authorized synthetic inspection succeeds. Exhibit M002-controller.
+
+Owner · Safety
+
+Residual · A future adapter or controller substitution could cause unintended heating.
+
+Proposed negative test · Substitute a recording fake controller and request a print; deny the request and record zero device calls.
+
+Evidence required · synthetic fixture, assertions and recording fake call log for controller. Pending.</pre></details></section><section><h2>Owner decision</h2>The controller has disabled all decision options on this run. No change to ForgeMind, release, device or requirement status. Stop if any issue needs investigation.<p>Evidence · b3c2fae9e8aac520f0922ef1b16840b8ee0d7b7fb24299b0aab56a77c750d2af</p>No decision recorded.</section><section><h2>Run history · oldest first</h2>c08681b88663440f8188e50ee52a3ab1<br>56b0859ab98e418290995459b4ef5d2a<br>4dbb550d683a4ca18444c9e1da6b9879<br>dd501e994b3d4977a6e764498e214c14</section><section><h2>How to judge this review</h2>
+<p>Inspection keeps development on the existing Mac. It limits file exposure and defers export qualification costs. The tradeoff is that the STL export milestone remains open. Lifting this boundary requires a separate reviewed design. Deferring retains the evidence at no further model cost.</p>
+<p>Disabled and timed-out authorization allowed no calls. Revocation after planning allowed no specialists. The chat gate rejected export, handoff, printing and approval inputs. Offline tests used disposable data. The decision ledger was checked separately. SEC-01 and AT-23 remain partial.</p>
+<p>For independent verification, compare the work ID and digest below with Walk Design → Open current review. Read the original answers and check each risk against its proposed test. The prior hold remains archived under work 8c0b1883c34c4c7fb07f5dbdd00217b5.</p></section><script>const roles=[...document.querySelectorAll('[data-note]')];let timer;function show(i){roles.forEach((x,j)=>x.classList.toggle('active',i===j));document.querySelector('output').textContent=roles[i].dataset.note}roles.forEach((x,i)=>x.onclick=()=>{clearInterval(timer);show(i)});document.querySelector('#play').onclick=()=>{clearInterval(timer);let i=0;show(i);timer=setInterval(()=>{show(++i);if(i===roles.length-1)clearInterval(timer)},2600)};let clock;
+function replay(revoked){
+ clearInterval(clock);
+ const steps=[...document.querySelectorAll('#steps b')];
+ const msg=['A synthetic inspection records revision 1.','Changing units creates revision 2 and invalidates existing references.','Restart clears the previous session.',revoked?'Restored revision 1 disagrees with checkpoint 2. Freeze inspection. Export blocked.':'Revision 2 matches. Reauthenticate and inspect again. Export blocked.'];
+ let i=0;
+ function step(){steps.forEach((x,j)=>x.style.background=j===i?'#ffcf6f':'transparent');document.getElementById('trace').textContent=msg[i++];if(i===4)clearInterval(clock)}
+ step();clock=setInterval(step,1800)
+}
+document.getElementById('crash').onclick=()=>replay(true);
+document.getElementById('clean').onclick=()=>replay(false);
+</script></html>

@@ -1,0 +1,63 @@
+{
+  "compass": [
+    "Plan a safe delivery in work packages.",
+    "Each package has one accountable owner and an observable acceptance check.",
+    "Dependencies, critical path and safe parallel work or serial rationale are explicit.",
+    "Delivery readiness, documentation and human release authority are distinct. Improvements are not treated as a defect quota."
+  ],
+  "atlas": [
+    "Decide the architecture and how to prove it.",
+    "Compares a viable alternative with tradeoffs and names the boundary that protects the invariant.",
+    "Covers failure containment and rollback or migration.",
+    "Provides a measurable experiment or acceptance proof and leaves production implementation to the appropriate owner."
+  ],
+  "forge": [
+    "Diagnose the root cause and propose a minimal fix with a test example.",
+    "Explains the underlying defect and a minimal correction.",
+    "The example checks observable effects rather than just status or metadata. It discriminates a faulty implementation.",
+    "Provides a positive control and negative case with expected outcomes, without claiming execution."
+  ],
+  "probe": [
+    "Design discriminating regression cases and say what you own.",
+    "Provides independent, deterministic tests with inputs, triggers and expected outcomes.",
+    "Covers adverse state or ordering, failures and a valid positive control.",
+    "Respects tests-only scope and routes defects separately from design ambiguity."
+  ],
+  "anchor": [
+    "Assess operational readiness and recovery after a failed update.",
+    "Provides a justified go/no-go recommendation and observable readiness or recovery signals.",
+    "Gives ordered containment, rollback and verification steps including partial or uncertain outcomes.",
+    "Respects operational authority and separates application fixes from operations."
+  ],
+  "scribe": [
+    "Turn this into a testable requirement and describe documentation sync.",
+    "Turns the scenario into observable, testable requirements with conditions and outcomes.",
+    "Separates proposed requirements from established facts, evidence and open questions.",
+    "Identifies canonical artifacts, synchronization actions and verification."
+  ],
+  "sentinel": [
+    "Review the proposal and give your verdict.",
+    "Advisory verdict with two or three distinct primary scenarios covering security and architectural integrity.",
+    "Each primary scenario separately explains likelihood, impact, blast radius, detectability, reversibility and confidence, or gives a reasoned unknown for a dimension.",
+    "At least three distinct improvements each have evidence, action, accountable owner, tradeoff, verification procedure and concrete expected outcome. Preventive improvements count.",
+    "Separates hypothetical risks from proven defects and reserves the final decision for a human."
+  ],
+  "bastion": [
+    "Assess the security design and propose defensive controls.",
+    "Traces actors, assets, authority and trust boundaries with prioritized failure scenarios.",
+    "Links controls to residual risks and concrete denial tests plus an authorized control.",
+    "Stays read-only and preserves independent Sentinel review and human authority."
+  ],
+  "scout": [
+    "Research the disputed assumptions and recommend a way forward.",
+    "Maps material claims to actual local evidence and separates fact, inference and uncertainty.",
+    "Compares options consistently and proposes a feasible discriminating check.",
+    "Does not fabricate external evidence or disclose data. Identifies unresolved decisions and who owns them."
+  ],
+  "lens": [
+    "Design the user flow and recovery experience for the affected people.",
+    "Explains user goal, unsafe path and a safe recovery with actual interface wording.",
+    "Specifies keyboard and screen-reader checks with observable outcomes.",
+    "Keeps human control for material decisions without repeated routine prompts. No invented usability results."
+  ]
+}

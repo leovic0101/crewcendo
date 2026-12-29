@@ -1,0 +1,2 @@
+# Delivery plan
+Reuse the reviewed 2.1.5 guard, model adapter, Spec Kit renderer, trace check, replay and loopback decision service. Build a private sibling installation and add folder tasks without changing released workspace bytes. Sequence work under the records lock. Persist each event and atomically publish one package. Bind the decision to its journal and file hashes. Use synthetic decision tests and a live M0-03 request. Keep Run paused.

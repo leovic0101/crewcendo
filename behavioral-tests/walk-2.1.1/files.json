@@ -1,0 +1,17 @@
+{
+  "behavioral-tests/walk-2.1.1/README.md": "8ed42f9771a4f4920dda126a35e4e978a4b3837272119f5eb4de94257ed2aa45",
+  "behavioral-tests/walk-2.1.1/audit.py": "a168f7d8f635ec5e7292039c4873de51266501b8a8e413ee26ad534ef2c392fd",
+  "behavioral-tests/walk-2.1.1/build.py": "79424a931a765c49fb21605b2aabf4b48c2c4eed9b61b5a134bf2eaa4932c6e4",
+  "behavioral-tests/walk-2.1.1/check_export.py": "0ed7636b068be2328f9e16c1ec283696fa58c10f7336883d4774ad2e662e42b8",
+  "behavioral-tests/walk-2.1.1/forge_workspace.py": "b0e364bd97984050226d86b4672ef916ec7e40f4b7879c876155a94509cf796e",
+  "behavioral-tests/walk-2.1.1/inputs.json": "4a51e85d2bb03e760caa0c7282907abfdb63fdc4179534865c46f9388a39fadc",
+  "behavioral-tests/walk-2.1.1/test_walk.py": "9720351f20eab5989b05f6cc4a4b0de0228d5976f998e2166c837a1a78c01edb",
+  "docs/decisions/DEC-0004_2026-12-26_walk-211-workspace-trust_v01.html": "726031a51c89ca991b8a05c628d3add0eec388acd909e0823c910f46d3f5cdaf",
+  "docs/specs/walk-2.1.1.md": "78d69f0cae15cf335018b057f827b36ae29bbf6ca009b7b7066e25600016a85a",
+  "docs/validation/VAL-0009_2026-12-26_walk-211-delegation_v01.html": "4a7f27cdb9629cccf74296553dc8fb3cbbdb1993576cd902dc63b0b08e1deb7a",
+  "docs/validation/VAL-0009_2026-12-26_walk-211-delegation_v01.json": "33abc948f85defaf0a2c55d8624216c715c80413076e797fff6c1529b6050d23",
+  "specs/002-supervised-delegation/plan.md": "b21e9c66351e79a0ba868fa46cb1bf955e094ddb7cc77642a35746d00e829dde",
+  "specs/002-supervised-delegation/quickstart.md": "e0939c2916df08ab32ada2a2ecd044cb6f1da76ba8f3e8c7522bfe4634789394",
+  "specs/002-supervised-delegation/spec.md": "65938b93d14f51893a65dba943ae08a8c51122c1269a2ff12428b5840489f2f6",
+  "specs/002-supervised-delegation/tasks.md": "644e5a605b60a3dfc07485c4ab4157b568f0f44978f9cbe52740b39f9a0903b8"
+}

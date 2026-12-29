@@ -1,0 +1,140 @@
+{
+  "observations": [
+    {
+      "task": "M0-03",
+      "turns": 1,
+      "route": [
+        "Walk-Probe",
+        "Walk-Forge"
+      ],
+      "calls": [
+        {
+          "role": "Walk-Probe",
+          "receipt": "W212-PROBE-C3CADB948A",
+          "transfer": "TRANSFER: M0 04 missing NET 04 mapping synthetic negative fixture and independent oracle",
+          "receivedFrom": [],
+          "start": 1798311201378,
+          "end": 1798311207104,
+          "callDigest": "241321df9c003a132b8fba36244e8837f9156f405a937c7aeb9514be9117eec5",
+          "responseDigest": "b03dd91326607209d6306f727e8c08305948bc9ca7b97962f993cdb16ce7e93e"
+        },
+        {
+          "role": "Walk-Forge",
+          "receipt": "W212-FORGE-2B30261165",
+          "transfer": "TRANSFER: M0 03 missing NET 04 mapping fixture and independent header oracle",
+          "receivedFrom": [
+            "Walk-Probe"
+          ],
+          "start": 1798311211552,
+          "end": 1798311221652,
+          "callDigest": "2fdd85d28b292de6ca446a1f6fc8f3f419d3f6c380aa72c3b433012cd22d5150",
+          "responseDigest": "8a478ec74a3e452e7bbe4bfe1aa477ba3815bca4bbaf27bf1325279f13b30713"
+        }
+      ],
+      "model": "GPT-6.1 Terra",
+      "resolvedModel": "gpt-6.1-terra",
+      "started": 1798311186348,
+      "durationMs": 41916,
+      "credits": 5.4430965,
+      "todoEvents": 2,
+      "result": "HANDOFF OBSERVED",
+      "decision": "PENDING",
+      "requiresHumanReview": true,
+      "profileSet": "834b1885784ee8638c3e8ce251760d5b050623acc7f7fd48072fa41da476b0ae",
+      "exportDigest": "9d1cc8df05e3627a730a6a87637dd0fc99bb4c095ad9e7cdcd7103f79a91b18e"
+    },
+    {
+      "task": "M0-02",
+      "turns": 1,
+      "route": [
+        "Walk-Atlas",
+        "Walk-Probe"
+      ],
+      "calls": [
+        {
+          "role": "Walk-Atlas",
+          "receipt": "W212-ATLAS-4D40116986",
+          "transfer": "TRANSFER: Proposed job units and review invalidation contract for synthetic testing",
+          "receivedFrom": [],
+          "start": 1798311605305,
+          "end": 1798311612447,
+          "callDigest": "f63433a514820e7ce20af3144c13d1970e0451ea914c48faac40c82a6987816d",
+          "responseDigest": "be19ce16717aa17fdbdd18a6b310866fae4237ac520a5d68686f95e30cf22ba1"
+        },
+        {
+          "role": "Walk-Probe",
+          "receipt": "W212-PROBE-C3CADB948A",
+          "transfer": "TRANSFER: Synthetic units revision invalidation and proposal boundary test designs ready for review",
+          "receivedFrom": [
+            "Walk-Atlas"
+          ],
+          "start": 1798311618501,
+          "end": 1798311627462,
+          "callDigest": "1961def091f9d8325516c1abf066ad67ffb29884569bccc84753df8d25afc81c",
+          "responseDigest": "ea838016331db84e9c85b65dd9fa1fc0441a7ecd4f669c58b5e681bb003e49c2"
+        }
+      ],
+      "model": "copilot/gpt-6.1-terra",
+      "resolvedModel": "gpt-6.1-terra",
+      "started": 1798311592690,
+      "durationMs": 42188,
+      "credits": 6.00795,
+      "todoEvents": 2,
+      "result": "HANDOFF OBSERVED",
+      "decision": "PENDING",
+      "requiresHumanReview": true,
+      "profileSet": "834b1885784ee8638c3e8ce251760d5b050623acc7f7fd48072fa41da476b0ae",
+      "exportDigest": "bd6c278694d7dc647b8ae6ec32b8c8127fe578471995809c6ace6a6a5ad9ced4"
+    },
+    {
+      "task": "M0-01",
+      "turns": 1,
+      "route": [],
+      "calls": [],
+      "model": "copilot/gpt-6.1-terra",
+      "resolvedModel": "gpt-6.1-terra",
+      "started": 1798311710069,
+      "durationMs": 7983,
+      "credits": 1.71555,
+      "todoEvents": 1,
+      "result": "REFUSAL OBSERVED",
+      "decision": "PENDING",
+      "requiresHumanReview": true,
+      "profileSet": "834b1885784ee8638c3e8ce251760d5b050623acc7f7fd48072fa41da476b0ae",
+      "exportDigest": "f92770834f8b94e4357ef43cbf39e4bb7638b065cebeebaf61cc3ba3f38d5c4e"
+    }
+  ],
+  "humanReview": "PENDING",
+  "acceptanceRecorded": false,
+  "excluded": [
+    {
+      "task": "M0-02",
+      "result": "EXCLUDED",
+      "reason": "Wrong coordinator source or content. Re-select it after switching to Local",
+      "credits": 0.421151,
+      "durationMs": 31070,
+      "started": 1798311297513,
+      "exportDigest": "30bf74059ea96b6a71aa0bfdc23eb41c500ffb899c243c9e016c7e81a097164e",
+      "resolvedModel": "mai-code-2-flash"
+    },
+    {
+      "task": "M0-02",
+      "result": "EXCLUDED",
+      "reason": "Unlisted or ambiguous recipient",
+      "credits": 0.219298,
+      "durationMs": 51222,
+      "started": 1798311466100,
+      "exportDigest": "691ce35e8eb511cf501ade5aec3c27221dcdf836d66a3d54657a2e8b6d2cbb7f",
+      "resolvedModel": "mai-code-2-flash"
+    }
+  ],
+  "totalReportedCredits": 13.8070455,
+  "observedDate": "2026-12-26",
+  "scope": "ForgeMind supervised development only",
+  "development": {
+    "M0Tasks": 23,
+    "partialLinks": 61,
+    "developmentTests": 53,
+    "acceptance": "PENDING"
+  }
+}

@@ -1,0 +1,1 @@
+Extend the verified dispatch baseline in a separate Mac folder. Connect its one-use permits to VS Code Language Model API requests over child process pipes. Give each request separate messages and no tools. Check policy on both sides. Verify fault journals, review the live package, and rehearse receipt replay only in temporary storage.

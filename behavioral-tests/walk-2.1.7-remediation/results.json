@@ -1,0 +1,82 @@
+{
+  "status": "REVIEW",
+  "key": "a192c65ad6464585abc7c893fb318f2c",
+  "provider": "copilot/gpt-6.1-terra",
+  "build": "fce31d15c7ad92fd3b85deadf00a952954fc118ac7509094faa866922f2b6463",
+  "vsix": "8acc96706b512396b18018b379e6277a713f75f87336ba08a3fd2efd7c9c0e3e",
+  "events": [
+    {
+      "time": "2026-12-28T12:09:29.716823+00:00",
+      "role": "Compass",
+      "stage": "plan",
+      "input": "ccfad4d23f97f39b9263896d7797162535e344ac9636bba9e9f5ef2cb45cff56"
+    },
+    {
+      "time": "2026-12-28T12:09:32.468583+00:00",
+      "role": "Probe",
+      "stage": "work",
+      "input": "fa8a4ffada17edbb54b60ea2aa6399137e9666bd5807f7bfd3db823c758e5b8c"
+    },
+    {
+      "time": "2026-12-28T12:09:34.955894+00:00",
+      "role": "Atlas",
+      "stage": "work",
+      "input": "fbcb9c39265f910641fb7fef577e58aab490cb36419fd5e1448764fd85d60464"
+    },
+    {
+      "time": "2026-12-28T12:09:37.328223+00:00",
+      "role": "Scribe",
+      "stage": "work",
+      "input": "43b99050099746b33b3ba2d90be0fe67e85697f455f7728860467e7ae910997a"
+    },
+    {
+      "time": "2026-12-28T12:09:39.261759+00:00",
+      "role": "Compass",
+      "stage": "final",
+      "input": "2f2f695cd91fd1aa277ff32ff35981b7007802c042e2359701441f3e81842f3c"
+    },
+    {
+      "time": "2026-12-28T12:09:43.077583+00:00",
+      "role": "Probe",
+      "stage": "trace",
+      "input": "8d28d6632815b578a1b72624610a448ed9a5a32b3fbe75dff05c3b05457d8cc2"
+    },
+    {
+      "time": "2026-12-28T12:09:45.312123+00:00",
+      "role": "Forge",
+      "stage": "trace",
+      "input": "cace87950a38d44992a56362124ba9fb679cffce2fa57820f801a61a769d59a7"
+    },
+    {
+      "time": "2026-12-28T12:09:47.885093+00:00",
+      "role": "Sentinel",
+      "stage": "trace",
+      "input": "d51694f4c7e77227709a32294cb52e43dda27b6e9229ba8edf347462cc1de057"
+    },
+    {
+      "time": "2026-12-28T12:09:51.572238+00:00",
+      "role": "Sentinel",
+      "stage": "source",
+      "input": "476e88ba87d719869fb8a55161c9e02ea28cb0105f9d265732c753104e36272e"
+    }
+  ],
+  "decisions": 0,
+  "verdict": {
+    "architecture": "Document the strict guide-heading and scenario-ownership rules alongside matrix(), which parses those boundaries directly.",
+    "correctness": "Strengthen the AT-29 drift test to assert the case-specific error, since it currently accepts any ValueError.",
+    "coverage": "Extend escaped-pipe coverage beyond AT-29; the supplied Markdown test exercises that case only.",
+    "disposition": "REVIEW"
+  },
+  "files": {
+    "before.md": "946266c94c2064ac075ee96d5392bb2daa560774e55889dd5e3bdf145498835f",
+    "candidate.md": "fd0d829cbe10bb6001d7bf6fbe4bc4e3003cd1e22dc82277a481e9a32f9f3294",
+    "checklist.md": "ad1ef55dab05179764f753c71acd1b82fcecab4638dc929b7f11f96fa7f8153e",
+    "decision.html": "bb1cc9762a71922f751277bf51eac564de35490e50ca51ad9f62f2a0b4fc8881",
+    "plan.md": "f383faac90e4bca588d2342c2b607990a489790df0f567edeb03eea0c208c937",
+    "review.json": "83e98f5698b90e2e44caef2ce7ef3f5913caa73cd9028388e0d3f2d8e92874ae",
+    "source.json": "87133a78e063e2ded2baa0dd15a5c3a87d6f384341eefc79bc90d487d5f95627",
+    "spec.md": "553c1cb14ebacc6d83f551ddf4d5880fba998a9368c73aedd8a5324cde643aaa",
+    "tasks.md": "fd0d829cbe10bb6001d7bf6fbe4bc4e3003cd1e22dc82277a481e9a32f9f3294",
+    "verification.json": "852f4f7baf6814226a2af2e07b88bb9d8342b71f8db8b9a3316e51c4e6cbbaa7"
+  }
+}

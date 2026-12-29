@@ -1,0 +1,6 @@
+# Walk 2.1.7 · ForgeMind independent dispatch
+D1. VS Code SHALL receive a single synthetic M0-03 request. Exclude chat history and attachments, require trusted local roots, reviewed inputs, local model and no native pilot profiles.
+D2. A controller SHALL exclusively own generation. Require positive VS Code hook availability and a successful independent preToolUse authorization before each request. Default deny including disabled, missing, malformed, timed out, stale, repeated or mismatched grants. Bind role, job, sequence, stage, request hash, release, expiry and nonce. Halt on any failure.
+D3. Only validated routes SHALL run. Probe first, no prior specialist advice. One bounded restoration, independent verification and Sentinel review. No model tools, execution of generated code or product writes.
+D4. Only the latest verified item SHALL permit one evidence-bound decision via a private human session. Failures cannot initiate approval. No native task tool, native profile, automatic retry or operator receipt in Chat.
+D5. Validate live denials and a healthy control from the same installation on the Mac. Distinguish fault injection, controller evidence and native behavior. Keep release held until owner acceptance.

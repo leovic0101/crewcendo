@@ -1,0 +1,67 @@
+
+class MatrixAgreement(unittest.TestCase):
+    """M0-03, VER-01/02, AT-29. Only the offline lint preflight."""
+    def test_AT_29_VER_02_acceptance_text_drift(self):
+        from verify import matrix
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / 'VALIDATION.md').write_bytes((ROOT / 'VALIDATION.md').read_bytes())
+            spec = (ROOT / 'spec.md').read_text()
+            row = next(line for line in spec.splitlines() if line.startswith('| AT-29 |'))
+            (root / 'spec.md').write_text(spec)
+            self.assertIn('AT-29', matrix(root))
+            changed = '| AT-29 | VER-01 VER-02 | **Modified acceptance text** |'
+            (root / 'spec.md').write_text(spec.replace(row, changed))
+            with self.assertRaises(ValueError):
+                matrix(root)
+
+    def test_AT_29_VER_02_scenario_guide_variants(self):
+        from verify import matrix
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root/'spec.md').write_bytes((ROOT/'spec.md').read_bytes())
+            guide = (ROOT/'VALIDATION.md').read_text()
+            text = guide.split('### AT-29 · AUTO')[1].split('### AT-30')[0]
+            scenario = next(x for x in text.splitlines() if x.startswith('**Scenario and expected result**'))
+            for replacement in ['', scenario+'\n'+scenario, scenario+' changed']:
+                with self.subTest(replacement=replacement):
+                    (root/'VALIDATION.md').write_text(guide.replace(scenario, replacement))
+                    with self.assertRaises(ValueError):
+                        matrix(root)
+
+    def test_AT_29_VER_02_all_scenario_rows(self):
+        from verify import matrix
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root/'VALIDATION.md').write_bytes((ROOT/'VALIDATION.md').read_bytes())
+            spec = (ROOT/'spec.md').read_text()
+            baseline = matrix(ROOT)
+            for case in baseline:
+                row = next(line for line in spec.splitlines() if line.startswith(f'| {case} |'))
+                cells = row.split('|')
+                for modified, reject in [('   ' + cells[3] + '   ', False),
+                                         (' **' + cells[3].strip() + '** ', True),
+                                         ('   ', True)]:
+                    with self.subTest(case=case, modified=modified):
+                        changed = '|'.join(cells[:3] + [modified, ''])
+                        (root/'spec.md').write_text(spec.replace(row, changed))
+                        if reject:
+                            with self.assertRaisesRegex(ValueError, case):
+                                matrix(root)
+                        else:
+                            self.assertEqual(matrix(root), baseline)
+
+    def test_AT_29_VER_02_repeated_headers(self):
+        from verify import matrix
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root/'spec.md').write_bytes((ROOT/'spec.md').read_bytes())
+            guide = (ROOT/'VALIDATION.md').read_text()
+            body = guide.split('### AT-29 · AUTO')[1].split('### AT-30')[0]
+            for mode in ('AUTO', 'Unexpected'):
+                (root/'VALIDATION.md').write_text(guide + '\n### AT-29 · ' + mode + body)
+                with self.subTest(mode=mode), self.assertRaises(ValueError):
+                    matrix(root)
+            (root/'VALIDATION.md').write_text(guide + '\n### Other heading\n')
+            self.assertEqual(matrix(root), matrix(ROOT))
+

@@ -1,0 +1,1 @@
+Reproduce both defects in temporary fixtures. Compare 31 scenarios in both valid and altered guides. Install only reviewed changes with explicit prior hashes. Bind the Copilot and local workflows to new evidence, with independent journals. Run denial controls before the live scenario, then validate the decision path against disposable SQLite. Keep the earlier hold for comparison.

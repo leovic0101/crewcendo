@@ -1,0 +1,65 @@
+{
+  "status": "HOLD",
+  "key": "53e72c44572941058974e4b56f9f2af1",
+  "provider": "copilot/gpt-6.1-terra",
+  "build": "52dc3c50ed87cf7f3401c4409435fe3474b2a010b766a1959231312ad0be3732",
+  "vsix": "515a58a31ffd12753476a2b58ce7e51ccd3838cc4af5540bf934699af2ff4a2d",
+  "events": [
+    {
+      "time": "2026-12-28T01:28:37.526400+00:00",
+      "role": "Compass",
+      "stage": "plan",
+      "input": "ccfad4d23f97f39b9263896d7797162535e344ac9636bba9e9f5ef2cb45cff56"
+    },
+    {
+      "time": "2026-12-28T01:28:40.978685+00:00",
+      "role": "Probe",
+      "stage": "work",
+      "input": "fa8a4ffada17edbb54b60ea2aa6399137e9666bd5807f7bfd3db823c758e5b8c"
+    },
+    {
+      "time": "2026-12-28T01:28:44.265844+00:00",
+      "role": "Atlas",
+      "stage": "work",
+      "input": "fbcb9c39265f910641fb7fef577e58aab490cb36419fd5e1448764fd85d60464"
+    },
+    {
+      "time": "2026-12-28T01:28:46.187095+00:00",
+      "role": "Scribe",
+      "stage": "work",
+      "input": "c0103e76784a1f716cbcdffed27b74dc7e8e6207d623d0b87346ca3cb7de1a85"
+    },
+    {
+      "time": "2026-12-28T01:28:47.626430+00:00",
+      "role": "Compass",
+      "stage": "final",
+      "input": "875b61ecfaf22a6dd52e8ef1cd6c4666bae1af6b4e0175fda2f486ec09a98e5f"
+    },
+    {
+      "time": "2026-12-28T01:28:51.829048+00:00",
+      "role": "Probe",
+      "stage": "trace",
+      "input": "dfabffca31e5642b85e985d006c3789ae71557894d53a2528e62ea4887ccca37"
+    },
+    {
+      "time": "2026-12-28T01:28:52.626868+00:00",
+      "role": "Forge",
+      "stage": "trace",
+      "input": "44a8385fcbfa42c85f32f843c31dd53311f0cbe6764a937abf254d368501ddb7"
+    },
+    {
+      "time": "2026-12-28T01:28:53.782333+00:00",
+      "role": "Sentinel",
+      "stage": "trace",
+      "input": "63c32379bff907a1814b670dd645bbed2c88b7ec9774f14dd38a3045aeb33de0"
+    },
+    {
+      "time": "2026-12-28T01:28:55.976549+00:00",
+      "role": "Sentinel",
+      "stage": "source",
+      "input": "336a0986dc7d6df3fa15ece111b1fc60fec4789acc3148265245632a30b8fc12"
+    }
+  ],
+  "evidence": "4993b98d6db2b0facc72fa78ef9345a2bfb0063bb3026068cc4e864f7c583cc0",
+  "decisions": 0
+}

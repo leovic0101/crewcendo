@@ -1,0 +1,42 @@
+{
+  "folders": [
+    {
+      "name": "Shared Copilot",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "chat.agentFilesLocations": {
+      "agents": true
+    },
+    "files.exclude": {
+      "behavioral-tests/.state": true,
+      "behavioral-tests/node_modules": true
+    },
+    "search.exclude": {
+      "behavioral-tests/.state/**": true,
+      "behavioral-tests/node_modules/**": true,
+      "behavioral-tests/runs/**": true,
+      ".crawl-runs/**": true
+    },
+    "files.watcherExclude": {
+      "**/behavioral-tests/.state/**": true,
+      "**/behavioral-tests/node_modules/**": true
+    },
+    "python.testing.unittestEnabled": true,
+    "python.testing.pytestEnabled": false,
+    "python.testing.unittestArgs": [
+      "-s",
+      "behavioral-tests",
+      "-p",
+      "test_*.py",
+      "-v"
+    ]
+  },
+  "extensions": {
+    "recommendations": [
+      "github.copilot-chat",
+      "ms-python.python"
+    ]
+  }
+}

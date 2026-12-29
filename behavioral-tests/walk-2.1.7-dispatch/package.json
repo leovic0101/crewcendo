@@ -1,0 +1,50 @@
+{
+  "name": "walk-dispatch",
+  "displayName": "Walk Guard for ForgeMind",
+  "publisher": "shared-copilot-local",
+  "version": "2.1.711",
+  "description": "Independent local ForgeMind dispatcher. Local chat, Ask, @walkguard.",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "activationEvents": [
+    "onChatParticipant:walk.guard"
+  ],
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "walk.guard",
+        "name": "walkguard",
+        "fullName": "Walk Guard",
+        "description": "ForgeMind M0-03 \u00b7 independent controller on this Mac",
+        "isSticky": false
+      }
+    ],
+    "commands": [
+      {
+        "command": "dispatch217.report",
+        "title": "Walk Guard: Open current review"
+      },
+      {
+        "command": "dispatch217.decision",
+        "title": "Walk Guard: Final work decision (operator only)"
+      },
+      {
+        "command": "dispatch217.verify",
+        "title": "Walk Guard: Test disabled hooks and timeout"
+      }
+    ]
+  }
+}

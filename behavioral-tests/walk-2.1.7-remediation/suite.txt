@@ -1,0 +1,14 @@
+test_AT_29_VER_02_acceptance_text_drift (__main__.MatrixAgreement) ... ok
+test_AT_29_VER_02_all_scenario_rows (__main__.MatrixAgreement) ... ok
+test_AT_29_VER_02_malformed_duplicate (__main__.MatrixAgreement) ... ok
+test_AT_29_VER_02_markdown (__main__.MatrixAgreement) ... ok
+test_AT_29_VER_02_nested_and_continuation (__main__.MatrixAgreement) ... ok
+test_AT_29_VER_02_repeated_headers (__main__.MatrixAgreement) ... ok
+test_AT_29_VER_02_scenario_guide_variants (__main__.MatrixAgreement) ... ok
+test_AT_29_VER_02_scenario_ownership (__main__.MatrixAgreement) ... ok
+test_AT_29_VER_02_setext (__main__.MatrixAgreement) ... ok
+Ran 17 tests in 1.126s
+OK
+Ran 45 tests in 0.013s
+OK
+ForgeMind development checks passed. Product acceptance pending.

@@ -1,0 +1,275 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Crawl — 01 · Check inventory",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-I",
+        "-B",
+        "crawl/main.py",
+        "check"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "Crawl — 02 · Test offline",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "crawl",
+        "-v"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "Crawl — 03 · Verify and accept locally",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-I",
+        "-B",
+        "crawl/main.py",
+        "review"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "Crawl — 04 · Resume local acceptance",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-I",
+        "-B",
+        "crawl/main.py",
+        "review",
+        "${input:reviewID}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "Crawl — 05 · Show review status",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-I",
+        "-B",
+        "crawl/main.py",
+        "status",
+        "${input:reviewID}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    },
+    {
+      "label": "Crawl — All offline checks",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Crawl — 01 · Check inventory",
+        "Crawl — 02 · Test offline",
+        "Behavioral Tests — Offline self-test"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Behavioral Tests — Offline self-test",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-B",
+        "test_runner.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/behavioral-tests"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Behavioral Tests — Preview affected cases",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-B",
+        "run.py",
+        "plan",
+        "--changed"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/behavioral-tests"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Behavioral Tests — Live affected cases (uses credits)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-B",
+        "run.py",
+        "live",
+        "--changed"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/behavioral-tests"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Behavioral Tests — Live full matrix (uses credits)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-B",
+        "run.py",
+        "live"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/behavioral-tests"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Behavioral Tests — Live single project (uses credits)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-B",
+        "run.py",
+        "live",
+        "--project",
+        "${input:project}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/behavioral-tests"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Behavioral Tests — Preview full matrix",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-B",
+        "run.py",
+        "plan"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/behavioral-tests"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Behavioral Tests — Live single role across projects (uses credits)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-B",
+        "run.py",
+        "live",
+        "--role",
+        "${input:role}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/behavioral-tests"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Behavioral Tests — Live single case (uses credits)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-B",
+        "run.py",
+        "live",
+        "--project",
+        "${input:project}",
+        "--role",
+        "${input:role}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/behavioral-tests"
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "project",
+      "type": "promptString",
+      "description": "Project profile name",
+      "default": "shared-copilot"
+    },
+    {
+      "id": "role",
+      "type": "pickString",
+      "description": "Shared role",
+      "options": [
+        "anchor",
+        "atlas",
+        "bastion",
+        "compass",
+        "forge",
+        "lens",
+        "probe",
+        "scout",
+        "scribe",
+        "sentinel"
+      ]
+    },
+    {
+      "id": "reviewID",
+      "type": "promptString",
+      "description": "Paste the 24-character Crawl run ID"
+    }
+  ]
+}

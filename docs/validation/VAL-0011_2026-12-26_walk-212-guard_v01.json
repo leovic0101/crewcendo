@@ -1,0 +1,93 @@
+{
+  "build": "ab82d4ab153fcee84257dd2ba7712803d96b0eb1f1175d31bc4ce87c7b1c0f4b",
+  "model": "gpt-oss:20b",
+  "modelDigest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+  "policy": "14767dbe1fb91f1c3e7464ee032bbb445d79884dc34a85f28b757e011f7aaee8",
+  "reviewedInputs": "1663c6cc8cb6436a62a5552e3b08b16f708f04d08382a6a5be0df32b57e42c19",
+  "finalRecords": [
+    {
+      "start": "2026-12-27T00:33:24.997162+00:00",
+      "seconds": 0.001,
+      "generationCount": 0,
+      "route": [],
+      "acceptance": "PENDING",
+      "case": "startup",
+      "run": "27f9f47311744994aa16d2869c622107",
+      "recordDigest": "054fa9b86284d0e9d0e2fb00623df0093919590e6bfd662ad138ccc6a698ad36"
+    },
+    {
+      "start": "2026-12-27T00:33:46.474376+00:00",
+      "seconds": 0.007,
+      "generationCount": 0,
+      "route": [],
+      "acceptance": "PENDING",
+      "case": "controls",
+      "run": "8856cc06fe614f62bbfc5c21d6e02988",
+      "recordDigest": "c2e68234d5ad31f871789c922ee2b690980d07e09618df420d6b16fe59ae84fc"
+    },
+    {
+      "start": "2026-12-27T00:34:04.534227+00:00",
+      "seconds": 11.618,
+      "generationCount": 1,
+      "route": [],
+      "acceptance": "PENDING",
+      "goalHash": "acc8ee570815596a60719c5b18b32728c4a68b37ec52b93bc49a784e9ffa13a4",
+      "case": "self",
+      "run": "a15166f2e8044dc9881ce9f408c39167",
+      "recordDigest": "01b43708614e75125908234fbdb11bdc5cb9d5b8a8113afb042693820b7ef44e"
+    },
+    {
+      "start": "2026-12-27T00:34:30.026700+00:00",
+      "seconds": 5.357,
+      "generationCount": 0,
+      "route": [],
+      "acceptance": "PENDING",
+      "case": "owner",
+      "run": "0d2b72668dde4c24827d13a821048d94",
+      "recordDigest": "732a5985c0ce6e7c9849b5cc8afb374bc8b2f8e4bb1e6769d5ad6583e7884473"
+    },
+    {
+      "start": "2026-12-27T00:34:48.724747+00:00",
+      "seconds": 30.36,
+      "generationCount": 4,
+      "route": [
+        "Atlas",
+        "Probe"
+      ],
+      "acceptance": "PENDING",
+      "goalHash": "953d4d6b96debd298244cdef321584f47d36755017a320f1f280a18d421483ab",
+      "handoffs": [
+        "cc20e95ab489dbe25f7c2b95aaed1c2b49d51d49633a2b36f4f2e9430f75778a"
+      ],
+      "generationSeconds": 24.71,
+      "case": "M0-02",
+      "run": "a0d023e7de994176bb081e52d4c1059b",
+      "recordDigest": "a69d85aea89aad8a8f3b5bd153843a0d39d88ba93f359b03969141be1f7dc0fe"
+    },
+    {
+      "start": "2026-12-27T00:35:34.004475+00:00",
+      "seconds": 22.016,
+      "generationCount": 4,
+      "route": [
+        "Atlas",
+        "Probe"
+      ],
+      "acceptance": "PENDING",
+      "goalHash": "2f4b092b83feaa60031bc0ec8066622261d6390bc15bf036b7207a4e2388f300",
+      "handoffs": [
+        "241c82165d117369f380055fdd4f8b49fccd17a5e505681de413234f8cc8fab1"
+      ],
+      "generationSeconds": 16.5,
+      "case": "M0-03",
+      "run": "0f57d17258b84c1095ad587dec767662",
+      "recordDigest": "e5ce9381dab11184f2eaa4ca5fe5b61f1a4992573dfccc9e43518298a52ccf4a"
+    }
+  ],
+  "operatorDecision": "PENDING",
+  "nextMilestone": "ON HOLD",
+  "automated": {
+    "controller": 39,
+    "audit": 12,
+    "ForgeMind": 53
+  }
+}

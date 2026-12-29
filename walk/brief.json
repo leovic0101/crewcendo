@@ -1,0 +1,31 @@
+{
+"id":"DEC-0001","date":"2026-12-25","slug":"walk-decision-history","revision":1,
+"project":"Shared Copilot","owner":"Local operator","title":"Where should Walk keep its decision history?",
+"summary":"Keep one local writer on the Mac. Walk needs to save a decision and its workflow state together, even if the process stops midway. A separate database service would add maintenance before we need concurrent writers.",
+"recommend":"B","why":"Adopt embedded SQLite for the next orchestration milestone. Keep human-readable HTML alongside it and export the history as JSON. This avoids a separate service while reducing the amount of recovery code we own.",
+"scope":"Select the storage design for the next local build only. No migration, network access, installation or release approval follows from this choice.",
+"revisit":"Reopen if a second computer needs direct write access, write queues miss an agreed latency target, or the storage volume cannot guarantee local locking. Keep Crawl journals intact.",
+"unknown":"The development volume’s locking and power-loss behavior, sustained write load and restore time remain unverified. Before migration, run a restore drill on the target disk and test competing writers. No labor rates or vendor quotes were supplied.",
+"options":[
+["A","Keep JSON journals","Lowest change today","Low setup · more custom recovery","Reuse Crawl’s readable records. Separate files need a recovery protocol when one operation touches multiple records. Sensible if each decision stays independent.","1,2"],
+["B","Embedded SQLite","Best fit for one Mac","Moderate setup · low ongoing work","Group decision and state in one transaction. Python on this Mac already imports SQLite. Requires schema changes, a backup procedure and a single write queue.","2,3,4"],
+["C","Database service","For concurrent writers","Highest operating effort","A separate service can coordinate many writers. It also needs access control, patching, monitoring and backups. Consider it if multiple hosts must write concurrently.","2"]
+],
+"cost":"Compare three years of setup, support, backups and recovery. The model below uses editable planning assumptions in staff hours, not measured estimates. It excludes hosting, hardware and outage impact. SQLite remains preferable while its extra setup is smaller than the maintenance it saves.",
+"hours":[[4,2],[12,1],[24,3]],
+"risks":[
+["High","A decision survives but the workflow does not","Write both in one transaction. Probe should interrupt the process before and after commit and verify both records agree.","Recovery still depends on reliable disk behavior.","3"],
+["High","Another process rewrites local evidence","Restrict file access, bind each choice to the exact report and store independent backups. Bastion should test altered reports.","An attacker controlling the same account can replace both data and checks.","1,3"],
+["Medium","Writers queue behind each other","Anchor should measure wait time and use short writes through one coordinator. Revisit the service option under sustained contention.","A long transaction can still delay other work.","2"]
+],
+"scenarios":[
+["Normal save",["Review","Choose B","Commit both","Resume"],"The operator selects a design. Decision and workflow state become durable together. This simulation records nothing."],
+["Stop before commit",["Review","Choose B","Process stops","Still pending"],"Restart finds no committed choice. The operator can resume the pending review. No task runs on a half-written decision."],
+["Report changed",["Review","Edit detected","Block choice","New revision"],"The saved digest differs from the reviewed report. Stop before writing a decision and create a fresh review."]
+],
+"sources":[
+["Local inspection · Crawl 1.1","Run 038509bdaf3c07eac09369c8 recorded local acceptance. Crawl stores individual JSON journals. This demonstrates existing behavior, not multi-file crash safety.","local"],
+["SQLite · Appropriate uses","SQLite permits one writer at a time. Its authors recommend considering a server for concurrent writers or direct access from many computers.","https://www.sqlite.org/whentouse.html"],
+["SQLite · Atomic commit","Crash tests exercise all-or-nothing transactions. Correctness depends on the storage stack and journaling configuration.","https://www.sqlite.org/atomiccommit.html"],
+["Python · sqlite3","Python exposes transactions and online backups. The local Python runtime reported SQLite 3.54.0. Availability alone does not validate disk behavior.","https://docs.python.org/3/library/sqlite3.html"]
+]}

@@ -1,0 +1,27 @@
+{
+  "checkDigest": "6a7dba2b6fa0c9991639f9ab187faa03aa79b8be5bb4ab7326fc8f8eeff4d943",
+  "forgeMind": {
+    "specs/001-local-print/contracts/m0-scope.json": "cce2499a3a130f17504f952feaa089e0d7a8664ca25414b728b47b47e46c44bc",
+    "tests/test_m0_scope.py": "5af96f6733b74cb3b34cf3c57ab559e4ce2b5ec04659a56ac3fa24842c0e587e"
+  },
+  "profileDigest": "834b1885784ee8638c3e8ce251760d5b050623acc7f7fd48072fa41da476b0ae",
+  "scope": "Development advisory only",
+  "sharedCopilot": {
+    "behavioral-tests/walk-2.1.2/audit.py": "37c0c8d3cb213b2599dfd86db863b696ac49abdaa4dab5ead027d257cfc4dc35",
+    "behavioral-tests/walk-2.1.2/campaign.py": "a45cedfa280e646eaaf42d07e844516ac58a16129e9bdf96651026c6dad8178a",
+    "behavioral-tests/walk-2.1.2/check.py": "c8543850487ec68f10c681be6e59cd8e8b991a0c2062441689f3dda42de706c0",
+    "behavioral-tests/walk-2.1.2/inputs.json": "95bdaa4901347058184339c22705bc78e32734138b7fd5b632b25a0c0a5b0a3e",
+    "behavioral-tests/walk-2.1.2/test_install.py": "a062ad1bb31be1732716f2eb25c28e76d5e155d2daf707fcdbecac843784269b",
+    "behavioral-tests/walk-2.1.2/test_trace.py": "cfc54934c174cf2826b4e0b3e89804bd2f33ce766c576699b83b83a85b9d4be2",
+    "behavioral-tests/walk-2.1.2/walk.py": "6adc9750466efbd5cb2c30c097ae1e1fcded6ed33775621d352dc7f42d64506c",
+    "docs/specs/walk-2.1.2.md": "8d9fbde9e9269415a9d16cc61355a979ea5dfcf5c1f4b3d837a2e9d2b2f16198",
+    "docs/validation/VAL-0010_2026-12-26_walk-212-routing_v01.html": "5d76802232dec5082c26cf5dc8f22b7088e8c5ca597ee8e6adbca394ed215448",
+    "docs/validation/VAL-0010_2026-12-26_walk-212-routing_v01.json": "7897e9682a44566f9928b4cb6248882ea606dbcfcf8a94e69a5e3002cbf5193e",
+    "specs/003-compass-routing/plan.md": "f0d11da40b6715a19c78b39304b7bb10bb81d6d1b2934131c402e572d763a1de",
+    "specs/003-compass-routing/spec.md": "2f756b8d9bd455e973e239730e72b3c4af250c1378ffe58a51084a3e9f11c919",
+    "specs/003-compass-routing/tasks.md": "c94796cd9083c47fdf9f399978b8358798be91b02be8f1d2d078128155d86add"
+  },
+  "version": "2.1.2",
+  "workspaceAfter": "48641633370117c6343456342851133ebf23215383d70b1ed84b5651ab2b3523",
+  "workspaceBefore": "c98d9c7950cc6ce03a323c9152dfe4ac2c25167f130664c3dea55564a4fe9717"
+}

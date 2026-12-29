@@ -1,0 +1,247 @@
+{
+  "folders": [
+    {
+      "name": "Shared Copilot \u00b7 Walk",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "chat.agentFilesLocations": {
+      "agents": true
+    },
+    "files.exclude": {
+      "behavioral-tests/.state": true,
+      "behavioral-tests/node_modules": true,
+      ".walk": true
+    }
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Walk \u00b7 prepare",
+        "type": "process",
+        "command": "python3",
+        "args": [
+          "-I",
+          "-B",
+          "walk/conductor.py",
+          "prepare"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "focus": true,
+          "reveal": "always"
+        }
+      },
+      {
+        "label": "Walk \u00b7 review",
+        "type": "process",
+        "command": "python3",
+        "args": [
+          "-I",
+          "-B",
+          "walk/conductor.py",
+          "review"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "focus": true,
+          "reveal": "always"
+        }
+      },
+      {
+        "label": "Walk \u00b7 status",
+        "type": "process",
+        "command": "python3",
+        "args": [
+          "-I",
+          "-B",
+          "walk/conductor.py",
+          "status"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "focus": true,
+          "reveal": "always"
+        }
+      },
+      {
+        "label": "Walk \u00b7 test",
+        "type": "process",
+        "command": "python3",
+        "args": [
+          "-I",
+          "-B",
+          "walk/test_walk.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "focus": true,
+          "reveal": "always"
+        }
+      },
+      {
+        "label": "Walk \u00b7 integrity",
+        "type": "process",
+        "command": "python3",
+        "args": [
+          "-I",
+          "-B",
+          "walk/conductor.py",
+          "integrity"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "focus": true,
+          "reveal": "always"
+        }
+      },
+      {
+        "label": "Walk \u00b7 backup",
+        "type": "process",
+        "command": "python3",
+        "args": [
+          "-I",
+          "-B",
+          "walk/conductor.py",
+          "backup"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "focus": true,
+          "reveal": "always"
+        }
+      },
+      {
+        "label": "Walk \u00b7 recovery drill",
+        "type": "process",
+        "command": "python3",
+        "args": [
+          "-I",
+          "-B",
+          "walk/validate.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "focus": true,
+          "reveal": "always"
+        }
+      },
+      {
+        "label": "Walk \u00b7 Compass \u00b7 analyze",
+        "type": "process",
+        "command": "python3",
+        "args": [
+          "-I",
+          "-B",
+          "walk/compass.py",
+          "plan"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "focus": true,
+          "reveal": "always"
+        }
+      },
+      {
+        "label": "Walk \u00b7 Compass \u00b7 run or resume",
+        "type": "process",
+        "command": "python3",
+        "args": [
+          "-I",
+          "-B",
+          "walk/compass.py",
+          "run"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "focus": true,
+          "reveal": "always"
+        }
+      },
+      {
+        "label": "Walk \u00b7 Compass \u00b7 status",
+        "type": "process",
+        "command": "python3",
+        "args": [
+          "-I",
+          "-B",
+          "walk/compass.py",
+          "status"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "focus": true,
+          "reveal": "always"
+        }
+      },
+      {
+        "label": "Walk \u00b7 Compass \u00b7 verify workflow",
+        "type": "process",
+        "command": "python3",
+        "args": [
+          "-I",
+          "-B",
+          "walk/test_compass.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "focus": true,
+          "reveal": "always"
+        }
+      },
+      {
+        "label": "Walk \u00b7 Queue summary",
+        "type": "process",
+        "command": "python3",
+        "args": [
+          "-I",
+          "-B",
+          "walk/summary.py"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "focus": true,
+          "reveal": "always"
+        }
+      }
+    ]
+  }
+}

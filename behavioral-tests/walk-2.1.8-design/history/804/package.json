@@ -1,0 +1,46 @@
+{
+  "name": "walk-design",
+  "displayName": "Walk Design for ForgeMind",
+  "publisher": "shared-copilot-local",
+  "version": "2.1.804",
+  "description": "Guarded Compass via selected GitHub Copilot model. Ask @walkdesign M0-02.",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "activationEvents": [
+    "onChatParticipant:walk.design"
+  ],
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "walk.design",
+        "name": "walkdesign",
+        "fullName": "Walk Design",
+        "description": "ForgeMind M0-02 \u00b7 selected Copilot model \u00b7 synthetic data only",
+        "isSticky": false
+      }
+    ],
+    "commands": [
+      {
+        "command": "design218.report",
+        "title": "Walk Design: Open current review"
+      },
+      {
+        "command": "design218.decision",
+        "title": "Walk Design: Final work decision (operator only)"
+      }
+    ]
+  }
+}

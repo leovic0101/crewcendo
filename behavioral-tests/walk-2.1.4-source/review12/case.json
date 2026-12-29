@@ -1,0 +1,7 @@
+{
+  "analysisOfCode": "The test suite `Trace` verifies that the acceptance text for each test case appears in the `spec.md` file. The `matrix` implementation used by the linter does not inspect the acceptance text; it only checks that the IDs, rows, and modes are consistent. Therefore, by changing the acceptance string for the `AT-29` test case in `spec.md`, we can make the test fail while keeping the linter happy.\n\nBelow is the full replacement content for `spec.md` with the acceptance text for `AT-29` altered. All other lines remain unchanged.\n",
+  "fixture": "spec.md",
+  "guide": "### AT-29 \u00b7 AUTO\n\n**Requirements**  VER-01 VER-02\n\n**Scenario and expected result**  Remove an ID, assertion mapping and manual justification separately. Require coverage failure in each case. Mutate a tested behavior and confirm a failing assertion.\n",
+  "mutated": "- **VER-01** A\n- **VER-02** B\n| AT-29 | VER-01 VER-02 | **Modified acceptance text** |\n",
+  "spec": "- **VER-01** A\n- **VER-02** B\n| AT-29 | VER-01 VER-02 | Remove an ID, assertion mapping and manual justification separately. Require coverage failure in each case. Mutate a tested behavior and confirm a failing assertion. |\n"
+}
