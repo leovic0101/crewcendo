@@ -1,0 +1,8 @@
+{
+  "M0-04": [
+    "tests/test_m0_docs.py",
+    "docs/architecture.html",
+    "docs/overview.html",
+    "specs/001-local-print/contracts/traceability.json"
+  ]
+}

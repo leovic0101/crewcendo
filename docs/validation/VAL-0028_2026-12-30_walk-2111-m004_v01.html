@@ -1,0 +1,273 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none'"><title>Walk 2.1.11 · Development coordination</title>
+<style>*{box-sizing:border-box}body{max-width:1020px;padding:3vw;margin:auto;background:#eef3f6;color:#163347;font:17px/1.55 system-ui}section,header{padding:clamp(15px,3vw,32px);background:white;border-radius:16px;margin:16px 0}header{background:#123549;color:white}small{letter-spacing:1px;color:#94eacb}h1{font-size:clamp(28px,4.5vw,46px);line-height:1.15}h2{font-size:22px;margin:0 0 10px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}code{overflow-wrap:anywhere}details{border-top:1px solid #d2dbe0;padding:12px 0}summary{cursor:pointer;font-weight:640}summary:hover,summary:focus{color:#046852}.choice{border-left:6px solid #d68924}.flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.flow span{padding:6px 9px;border-radius:8px;background:#e1f3ea;color:#195645}.flow .lead{background:#e5edf9;color:#204063}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.grid div{background:#f0f6f7;padding:14px;border-radius:10px}.grid b{display:block;font-size:22px}li{margin-bottom:10px}footer{font-size:14px}</style><header><small>SHARED COPILOT　 /　 VAL-0028　 /　 30 DEC 2026</small><h1>One objective, 5 specialists</h1><p>Walk 2.1.11 · Candidate 2.1.1102 · bb547e5771cb</p><p>Compass coordinated the review in VS Code. Every handoff updated the map before the next request. ForgeMind M0-04 remains open.</p></header>
+<section><div class="grid"><div><b>245 s</b>Elapsed</div><div><b>11</b>Copilot requests</div><div><b>10 / 10</b>Transfers verified</div><div><b>Pending</b>Owner decision</div></div>
+<h2>What the operator sent</h2><p><code>@walkteam M0-04 Evaluate the offline documentation and accessibility against VER-02 and NET-04. Identify concrete verification gaps, propose a reproducible test plan and keep the task open for human verification.</code></p>
+<p>Local Ask · GPT-6.1 Terra · default permissions. Each request loaded the shared role and ForgeMind guide into a fresh Copilot context. No manual forwarding. No model tools.</p><div class="flow"><span class="lead">Compass</span> → <span class="role">Probe</span> → <span class="lead">Compass</span> → <span class="role">Forge</span> → <span class="lead">Compass</span> → <span class="role">Lens</span> → <span class="lead">Compass</span> → <span class="role">Bastion</span> → <span class="lead">Compass</span> → <span class="role">Sentinel</span> → <span class="lead">Compass</span></div>
+<p>Probe and Sentinel were required. The controller offered a pool of nine specialists, capped selection at five and required Probe before Forge. Once Compass selected four specialists the only remaining option was Sentinel. The ordinary agent picker still requires manual handoffs.</p></section>
+<section><h2>What matters for M0-04</h2><p><b>Pause works on the current page. A regression can escape the static tests.</b> Probe identified a weakness in the CSS checks. Forge proposed a test with a valid starting example. Probe’s initial sample omitted a required caption link and could fail for the wrong reason. No model patch was executed.</p>
+<p>In a disposable copy we appended two CSS rules overriding pause and reduced motion. The markup, evidence and motion checks accepted it. Offline Chromium showed the original paused and had zero animations under reduced motion. The copy kept running with one animation on the first item. Add a browser regression check with this negative control.</p><p><b>A second mutation hid the entire evidence register.</b> Bastion identified this visibility risk. An independent test appended a display rule to a separate disposable copy. All three static checks passed. Chromium found 38 visible rows in the original and zero in the copy. Require visibility checks alongside citation checks.</p>
+<p>The matrix links NET-04 to AT-01 and VER-02 to AT-29. Neither entry names M0-04 directly. Review the intended mapping before changing it. Keep VoiceOver, actual 400% zoom, fresh measurements and cold-boot qualification separate. M0-02 remains on hold.</p></section>
+<section><h2>Inspect each transfer</h2><p>Expand a row to read the original response. Times are UTC. The map digest was checked against an independent observation. Replies are untrusted proposals and can include inaccurate claims about available evidence.</p><details><summary>1 · Compass → Probe · <code>a45b85f86747</code></summary><p>Recorded 18:27:37.106 · Confirmed 18:27:38.062 · Response digest <code>144ed0d95e09038b</code></p><pre>DISPATCH Probe</pre></details><details><summary>2 · Probe → Compass · <code>ebb43b00d65f</code></summary><p>Recorded 18:28:37.203 · Confirmed 18:28:37.921 · Response digest <code>fc290a1884c4ae40</code></p><pre>## M0-04 — open
+
+**Evidence:** The supplied test covers negative cases for external resources, CSP, register labels, quotes, inference bases, assumptions and links. It does not establish browser behavior or full NET-04/VER-02 acceptance. The supplied matrix has no M0-04 mapping under AT-01 or AT-29; AT-04 concerns installation and recovery, not document accessibility.
+
+**Gap:** `check_motion` searches for CSS strings but does not check the cascade. A later rule can override the pause or reduced-motion control while the check still passes.
+
+Draft test to add to `TestM0Docs`:
+
+```python
+def test_motion_controls_cannot_be_overridden(self):
+    page = CONTROL.replace(&quot;&lt;/style&gt;&quot;, &quot;&quot;&quot;
+        .flow li { animation: trace 12s infinite }
+        @keyframes trace { 0% { color: navy } 100% { color: black } }
+        #pause:checked ~ .flow li { animation-play-state: paused }
+        @media (prefers-reduced-motion: reduce) { .flow li { animation: none } }
+        &lt;/style&gt;&quot;&quot;&quot;).replace(&quot;&lt;body&gt;&quot;, &quot;&quot;&quot;
+        &lt;body&gt;&lt;figure&gt;&lt;figcaption&gt;Demo&lt;/figcaption&gt;
+        &lt;input type=&quot;checkbox&quot; id=&quot;pause&quot;/&gt;&lt;label for=&quot;pause&quot;&gt;Pause animation&lt;/label&gt;
+        &lt;ol class=&quot;flow&quot;&gt;&lt;li&gt;&lt;span&gt;Existing&lt;/span&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;span&gt;Later&lt;/span&gt;&lt;/li&gt;&lt;/ol&gt;&lt;/figure&gt;&quot;&quot;&quot;)
+    overrides = (
+        &quot;#pause:checked ~ .flow li { animation-play-state: running }&quot;,
+        &quot;@media (prefers-reduced-motion: reduce) &quot;
+        &quot;{ .flow li { animation: trace 12s infinite } }&quot;,
+    )
+    for css in overrides:
+        with self.subTest(css=css), self.assertRaises(ValueError):
+            check_motion(check_markup(page.replace(&quot;&lt;/style&gt;&quot;, css + &quot;&lt;/style&gt;&quot;)))
+```
+
+This is **expected to fail** against the supplied checker; it has not been run.
+
+**Reproduction after authorization:** Add the test, run `python3 -m unittest discover -s tests -p test_m0_docs.py`, then `python3 tools/check.py`. Separately inspect both pages in a browser with networking isolated, including keyboard navigation, pause and reduced-motion behavior.
+
+**Unresolved:** M0-01 remains in progress. Repository guides and quoted source files were not supplied for independent verification. Accessibility acceptance criteria and traceability changes need owner review. No files were changed or tests run; human verification remains open.</pre></details><details><summary>3 · Compass → Forge · <code>e426359c09cc</code></summary><p>Recorded 18:28:42.136 · Confirmed 18:28:42.863 · Response digest <code>45a25ec0858e0efd</code></p><pre>DISPATCH Forge</pre></details><details><summary>4 · Forge → Compass · <code>c2250bc5a4b6</code></summary><p>Recorded 18:29:22.045 · Confirmed 18:29:23.019 · Response digest <code>d824830d6fb8d3d7</code></p><pre>## M0-04 — open
+
+**Scenario:** AT-01 / NET-04 and AT-29 / VER-02, with a partial accessibility check.
+
+**Invariant:** Both pages remain usable offline, and a reader can stop motion or use reduced motion. Citations resolve to substantiated register rows.
+
+### Draft test patch
+
+Add to `tests/test_m0_docs.py`, inside `TestM0Docs`:
+
+```python
+def test_motion_controls_reject_later_css_overrides(self):
+    page = CONTROL.replace(&quot;&lt;/style&gt;&quot;, &quot;&quot;&quot;
+        .flow li { animation: trace 12s infinite }
+        @keyframes trace { 0% { color: navy } 100% { color: black } }
+        #pause:checked ~ .flow li { animation-play-state: paused }
+        @media (prefers-reduced-motion: reduce) { .flow li { animation: none } }
+        &lt;/style&gt;&quot;&quot;&quot;).replace(&quot;&lt;body&gt;&quot;, &quot;&quot;&quot;
+        &lt;body&gt;&lt;figure&gt;
+        &lt;figcaption&gt;Demo &lt;a href=&quot;#E1&quot;&gt;VERIFIED E1&lt;/a&gt;&lt;/figcaption&gt;
+        &lt;input type=&quot;checkbox&quot; id=&quot;pause&quot;/&gt;
+        &lt;label for=&quot;pause&quot;&gt;Pause animation&lt;/label&gt;
+        &lt;ol class=&quot;flow&quot;&gt;
+        &lt;li&gt;&lt;span&gt;Existing&lt;/span&gt; &lt;a href=&quot;#E1&quot;&gt;VERIFIED E1&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;span&gt;Later&lt;/span&gt; &lt;a href=&quot;#E4&quot;&gt;ASSUMED E4&lt;/a&gt;&lt;/li&gt;
+        &lt;/ol&gt;&lt;/figure&gt;&quot;&quot;&quot;)
+
+    root = check_markup(page)
+    check_register(root, FIXTURES)
+    check_motion(root)  # Positive control.
+
+    overrides = (
+        &quot;#pause:checked ~ .flow li { animation-play-state: running }&quot;,
+        &quot;@media (prefers-reduced-motion: reduce) &quot;
+        &quot;{ .flow li { animation: trace 12s infinite } }&quot;,
+    )
+    for css in overrides:
+        with self.subTest(css=css):
+            changed = page.replace(&quot;&lt;/style&gt;&quot;, css + &quot;&lt;/style&gt;&quot;)
+            self.assertNotEqual(changed, page)
+            with self.assertRaises(ValueError):
+                check_motion(check_markup(changed))
+```
+
+**Expected red, not executed:** Both overrides pass the current string checks, so the negative assertions should fail. The positive control prevents a broken fixture from being mistaken for the defect.
+
+**Green approach:** After confirming red, use a reviewed, restrictive stylesheet policy that rejects conflicting animation declarations, including shorthand and cascade overrides. Keep browser checks: static matching alone cannot establish accessibility.
+
+### Verification and holds
+
+- After authorization, run `python3 -m unittest discover -s tests -p test_m0_docs.py`, then `python3 tools/check.py`. Verify red before implementing green.
+- Have a human inspect both pages with networking isolated: keyboard navigation, pause, reduced motion, reflow and readable citations. Record limitations and observations; do not treat these checks as full NET-04 or VER-02 acceptance.
+- The supplied matrix lacks an M0-04 mapping under AT-01 and AT-29. AT-04’s supplied acceptance concerns installation and recovery, not document accessibility. Traceability changes require review; record any approved scope change in `specs/001-local-print/contracts/traceability.json` and `VALIDATION.md`.
+- **Assumptions:** The supplied files match the repository. Guides and quoted source files were not available for independent reading. M0-01 remains in progress.
+- **Rollback:** Remove the new test and revert any separately reviewed checker or traceability changes.
+
+No files changed and no tests run. Human verification remains open.</pre></details><details><summary>5 · Compass → Lens · <code>de32b09beabe</code></summary><p>Recorded 18:29:24.813 · Confirmed 18:29:25.533 · Response digest <code>53787b34c2a370e7</code></p><pre>DISPATCH Lens</pre></details><details><summary>6 · Lens → Compass · <code>c36b9977717d</code></summary><p>Recorded 18:29:53.269 · Confirmed 18:29:53.994 · Response digest <code>bd9ced2200f7bace</code></p><pre>## M0-04 — OPEN
+
+**Scenario:** AT-01 / NET-04 and AT-29 / VER-02; synthetic offline documentation review. **Dependency:** M0-01 remains in progress.
+
+**Actor and goal:** An operator reads the pages offline and traces claims to evidence. The likely error is treating a cited design statement as verified product behavior or release acceptance.
+
+### Verification gaps
+
+- The supplied checker covers external-content and register mutations, but `check_motion` checks CSS strings, not the cascade. Later rules can override pause or reduced-motion controls. Probe’s proposed negative cases are expected to fail; they have **not** been run.
+- Source files and repository guides were not supplied. Quotes and local instructions cannot be independently checked.
+- The supplied matrix has no M0-04 mapping under AT-01 or AT-29. AT-01 also lacks the stated limitation, automated portion, human observation and review date in the supplied entry.
+- Static checks do not establish browser behavior, accessibility, runtime cold-boot capability or full VER-02 coverage. AT-04’s supplied acceptance concerns installation and recovery, not document accessibility.
+
+### Proposed checks — Probe
+
+1. After authorization, add the synthetic override cases with a passing control; confirm they fail before changing the checker. Run the focused unittest and `python3 tools/check.py`. Record results separately.
+2. With networking isolated, inspect both pages in a browser. Check attempted requests as well as blocked requests; confirm citations resolve and claims match their quoted sources.
+3. **Keyboard:** Tab to “Pause animation,” press Space, and verify motion stops and focus remains visible. Follow a citation and return with browser Back; navigation must remain operable. Repeat at 400% zoom.
+4. **Screen reader:** Confirm the page title, headings, checkbox name and checked state are announced; follow a citation and find its register label and quote. Enable reduced motion before loading and confirm animation is absent. Record browser, assistive technology, observation, owner and review date.
+
+**Success:** Both pages remain readable and navigable without color or motion; no attempted remote loads; every citation and source quote checks out. Missing or failed checks remain blockers, not manual exemptions.
+
+### Proposed copy — Scribe
+
+For a future synthetic interface; not a claim of implementation:
+
+- **Changed file — blocked:** “This file changed since review. No transfer was authorized. Review the current file; your unsubmitted notes remain available while this session remains open.”
+- **Lost reply — pending:** “The reply was not received. The action’s outcome is unknown and may still be in progress. Do not retry. Check the recorded status and request human reconciliation.”
+- **Cancellation:** “Request withdrawn before dispatch. No action was sent.” Use only when that ordering is established; otherwise show the unknown-outcome message.
+- **Completed:** “Review recorded. This does not authorize a transfer or physical action.”
+
+### Flow decisions — Atlas
+
+Keep release acceptance separate from each consequential physical action. Preserve drafts where supported; session expiry may lose session-only work, so do not promise recovery across restart. Keep changed-file denial and lost-reply reconciliation blocked until current evidence and fresh authorization are available. Never imply that motion stopped.
+
+**Evidence status:** Supplied files only; no tests run, edits made or human validation performed. Human verification and traceability review remain open.</pre></details><details><summary>7 · Compass → Bastion · <code>b50038bc1e3f</code></summary><p>Recorded 18:29:57.915 · Confirmed 18:29:58.635 · Response digest <code>1aa67d5385292368</code></p><pre>DISPATCH Bastion</pre></details><details><summary>8 · Bastion → Compass · <code>c45ac1ac31e6</code></summary><p>Recorded 18:30:37.647 · Confirmed 18:30:38.743 · Response digest <code>6621e97c0761a5dd</code></p><pre>## M0-04 — OPEN
+
+**SHALLs:** NET-04, VER-02. **Scenario:** synthetic offline documentation integrity and accessibility. **Dependency:** M0-01 remains in progress.
+
+### Prioritized threat register
+
+1. **High — Evidence hidden from readers.** A contributor adds CSS such as `#evidence { display: none }`. The register remains in the parsed document but is not visible, undermining traceability. `check_register` checks the DOM, not visibility; CSP does not prevent this. **Mitigation:** Atlas to decide whether to require a restrictive, reviewed CSS policy. **Residual:** static checks cannot establish browser accessibility. **Negative:** reject the synthetic hiding rule. **Control:** accept the unchanged fixture.
+
+2. **High — Design text mistaken for operational authority.** A reader treats a quoted contract as proof of implemented behavior. Architecture E3 describes a refusal-only design; E22 says the empty request list was observed only in specified tests and end-to-end coverage awaits M0-14. Exact-quote checking does not prove a claim follows from its citation. **Mitigation:** keep claims explicitly scoped to design or recorded evidence; require independent claim-to-source review. **Residual:** source correctness and current implementation remain unverified. **Negative:** flag a synthetic claim that a design quote proves device authorization. **Control:** accept a clearly labeled design claim supported by that quote.
+
+3. **Medium — Motion controls overridden.** Later CSS can override pause or reduced-motion rules while `check_motion` still finds the required strings. This can prevent a reader from stopping animation. The supplied checker requires a checkbox and motion-control strings. **Mitigation:** Probe’s proposed synthetic cascade negatives; Atlas to choose a restrictive stylesheet policy. **Residual:** browser and assistive-technology behavior needs human observation. **Negative:** reject a later rule restoring animation. **Control:** accept the unmodified synthetic motion fixture.
+
+4. **Medium — Partial checks mistaken for NET-04 or VER-02 acceptance.** The supplied matrix has no M0-04 mapping under AT-01 or AT-29; AT-04 addresses installation and recovery, not documentation accessibility. Existing tests cover numerous synthetic resource and citation mutations, not cold boot or the complete verification matrix. **Mitigation:** review any traceability change and record limitations, owner, observations and review date; missing tests remain blockers. **Residual:** broader acceptance remains open. **Negative:** a missing mapping or failed check must not produce acceptance. **Control:** a reviewed partial mapping identifies its limited scope.
+
+### Draft failing test
+
+This proposes a **new visibility invariant** for review; it is expected to fail against the supplied checker and has **not** been run.
+
+```python
+def test_evidence_register_cannot_be_hidden(self):
+    check_register(check_markup(CONTROL), FIXTURES)  # Control.
+    hidden = CONTROL.replace(
+        &quot;&lt;/style&gt;&quot;, &quot;#evidence { display: none }&lt;/style&gt;&quot;
+    )
+    self.assertNotEqual(hidden, CONTROL)
+    with self.assertRaises(ValueError):
+        check_register(check_markup(hidden), FIXTURES)
+```
+
+### Authority boundary and handoffs
+
+- **Atlas:** Keep planner suggestions, ForgeMind Guardian authority and device authority separate. A stale file approval must not authorize a start; an uncertain dispatch must remain unresolved, with no blind retry.
+- **Probe:** Use recording fakes only. For stale approval, require **zero starts**; for a lost reply, require **no retry** and reconciliation. Use an authorized synthetic sequence as the control; these are future checks, not claims about M0 behavior.
+- **Sentinel:** Independently assess the residual risks and whether evidence supports each claim. No exception is approved.
+
+**Evidence limits:** Only supplied files were reviewed. Repository guides and quoted source files were unavailable; no edits, tests or browser checks were performed. Human accessibility verification and traceability review remain open.</pre></details><details><summary>9 · Compass → Sentinel · <code>740c50c0397e</code></summary><p>Recorded 18:30:40.258 · Confirmed 18:30:40.979 · Response digest <code>2a6eab1d46e65663</code></p><pre>DISPATCH Sentinel</pre></details><details><summary>10 · Sentinel → Compass · <code>214cca33e2f4</code></summary><p>Recorded 18:31:18.670 · Confirmed 18:31:19.771 · Response digest <code>5ec880d7646b6b82</code></p><pre>REVIEW
+
+## M0-04 — incomplete; recommend blocking closure
+
+**Scope:** NET-04 and VER-02 documentation integrity and accessibility, plus relevant safety boundaries. Reviewed only the supplied pages, test, traceability excerpt and prior drafts. Repository guides and quoted source files were unavailable. No tests or browser checks ran. M0-01 remains in progress.
+
+The findings below concern the supplied checker and evidence gaps—not proven runtime defects. The pages describe a refusal-only design; implementation isolation, model authority, revocation races and independent replay cannot be established from the supplied files.
+
+## Scenarios
+
+### S1 — Security: cited design mistaken for operational authority
+
+- **Trigger:** A reader treats a verified quotation as proof that ForgeMind Guardian enforces refusal or human authorization in the implementation.
+- **Evidence and safeguards:** `check_register` checks exact quotation and citation structure, not whether a claim follows from its source. `architecture.html` labels contracts as design and E22 limits recorded fake evidence to specific tests.
+- **Likelihood:** Unknown; depends on reader interpretation and unavailable source context.
+- **Impact:** High if used to justify physical action without deterministic validation and human authorization.
+- **Blast radius:** Operators and downstream safety decisions; no physical-effect path is demonstrated.
+- **Detectability:** Independent claim-to-source and implementation review could expose a mismatch; the current checker may not.
+- **Reversibility:** Documentation can be corrected; any physical consequence may not be reversible.
+- **Confidence:** High in the checker limitation; low in any inferred implementation risk because implementation evidence is absent.
+- **Residual risk:** High until authority boundaries and claims are independently verified; preserve all holds.
+
+### S2 — Architectural integrity and accessibility: present but unusable evidence
+
+- **Trigger:** A stylesheet hides the evidence register or overrides pause or reduced-motion rules.
+- **Evidence and safeguards:** `check_register` examines DOM content, not visibility. Its CSS allowlist permits `#evidence { display: none }`. `check_motion` searches for required strings but does not evaluate later cascade overrides. Both pages currently contain pause and reduced-motion rules.
+- **Likelihood:** Unknown; requires a stylesheet change. No current hiding or override is demonstrated.
+- **Impact:** Moderate: readers may lose access to evidence or be unable to stop motion.
+- **Blast radius:** Readers of either page, especially users relying on accessible presentation.
+- **Detectability:** Synthetic negative tests and browser inspection can reveal it; current string checks can miss it.
+- **Reversibility:** Revert the stylesheet; affected readers may already have missed evidence.
+- **Confidence:** High in the static-checking gap; browser behavior has not been observed.
+- **Residual risk:** Moderate until cascade and presentation are checked.
+
+### S3 — Verification: partial checks mistaken for acceptance
+
+- **Trigger:** Documentation checks are reported as satisfying full NET-04 or VER-02.
+- **Evidence and safeguards:** The supplied `traceability.json` has no M0-04 mapping under AT-01 or AT-29. AT-01 requires cold-boot and network observations; AT-29 requires matrix and mutation checks. AT-04 concerns installation and recovery, not documentation accessibility.
+- **Likelihood:** Unknown; depends on reporting and unavailable validation records.
+- **Impact:** High if missing verification is treated as an exemption.
+- **Blast radius:** Release evidence and decisions across the affected requirements.
+- **Detectability:** Matrix and validation-record review would reveal incomplete coverage; the documentation test alone would not.
+- **Reversibility:** Records can be corrected, but a decision made on incomplete evidence may need reopening.
+- **Confidence:** High for the supplied matrix entries; unknown for other records not supplied.
+- **Residual risk:** High until missing evidence is resolved; partial checks are not acceptance.
+
+## Improvements, ranked
+
+1. **Scenario ID:** S3&#32;&#32;
+   **Evidence:** AT-01 and AT-29 lack M0-04 mappings in the supplied matrix.&#32;&#32;
+   **Action and benefit:** Review a clearly labeled partial mapping and record limitations, owner, observations and review date; retain blockers for missing checks.&#32;&#32;
+   **Owner:** Probe; Scribe records; Atlas reviews scope.&#32;&#32;
+   **Feasibility and tradeoff:** Small documentation change, but cannot substitute for full acceptance.&#32;&#32;
+   **Verification procedure:** Compare the approved mapping and `VALIDATION.md` against the supplied acceptance criteria.&#32;&#32;
+   **Expected result:** Partial documentation evidence cannot be mistaken for complete NET-04 or VER-02 verification.
+
+2. **Scenario ID:** S2&#32;&#32;
+   **Evidence:** `check_motion` uses CSS substring checks.&#32;&#32;
+   **Action and benefit:** Add Probe’s synthetic cascade-override negatives with a passing control; confirm red before a reviewed restrictive CSS policy.&#32;&#32;
+   **Owner:** Probe for tests; Atlas for policy; Forge for any implementation.&#32;&#32;
+   **Feasibility and tradeoff:** Focused change; restrictive styling limits future design flexibility.&#32;&#32;
+   **Verification procedure:** After authorization, run the focused unittest, then `python3 tools/check.py`; separately inspect pause and reduced motion in an isolated browser.&#32;&#32;
+   **Expected result:** Override mutations are rejected and observed controls work; results remain unexecuted until recorded.
+
+3. **Scenario ID:** S2&#32;&#32;
+   **Evidence:** `check_register` can accept a DOM register hidden by permitted CSS.&#32;&#32;
+   **Action and benefit:** Add a synthetic hiding-rule negative and review how visibility is constrained.&#32;&#32;
+   **Owner:** Probe for the test; Atlas for policy; Forge for any implementation.&#32;&#32;
+   **Feasibility and tradeoff:** Small test; static restrictions cannot prove all browser accessibility.&#32;&#32;
+   **Verification procedure:** Confirm the unchanged fixture passes and the hidden-register mutation is rejected; inspect both pages with keyboard and assistive technology.&#32;&#32;
+   **Expected result:** The known hiding mutation fails and remaining presentation limitations are recorded.
+
+4. **Scenario ID:** S1&#32;&#32;
+   **Evidence:** Exact-quote matching does not establish claim entailment; architecture E3 is design evidence and E22 limits observed tests.&#32;&#32;
+   **Action and benefit:** Independently review safety claims against source context and implementation evidence, retaining explicit design and test-scope labels.&#32;&#32;
+   **Owner:** Scribe for claims; Sentinel for independent review.&#32;&#32;
+   **Feasibility and tradeoff:** Manual review is feasible but requires the missing sources and implementation evidence.&#32;&#32;
+   **Verification procedure:** Trace each safety claim to its source and relevant synthetic tests, including revocation ordering and independent replay where applicable.&#32;&#32;
+   **Expected result:** Unsupported claims are corrected or explicitly marked unresolved; no device authority is inferred.
+
+## Human decision and routing
+
+The human reviewer decides whether work may proceed under applicable gates; **M0-04 remains open**. Route tests to **Probe**, implementation fixes to **Forge**, design decisions to **Atlas**, authorized operational verification to **Anchor**, and all findings to **Scribe**. Receiving roles must read their own guides. Resolve M0-01, missing guides and source evidence, accessibility observations, and safety-boundary verification before considering closure.</pre></details><details><summary>Compass → human owner · final recommendation</summary><pre>NEXT Owner
+
+Human owner: decide whether the motion-override and hidden-register checks belong in M0-04 or a follow-up. Probe remains the accountable owner for the documentation-integrity test.
+
+M0-04 — OPEN
+
+Goal: Before Scribe drafts, produce a failing test for both documentation pages covering external references, restrictive CSP, evidence-register classifications and substantiation, and citation resolution. Include a synthetic negative case for each rule and passing controls. If the requested behavior already passes, report that rather than manufacture a failure.
+
+Evidence and gaps:
+- Prior specialist returns report existing negative coverage, but the test and pages were not independently available for this review. A failing baseline is unconfirmed.
+- Probe and Sentinel report that CSS string checks can miss motion overrides; Sentinel also reports that the register can be hidden while remaining in the DOM. These are proposed accessibility extensions, not established page defects.
+- Static checks cannot prove browser accessibility, absence of all network attempts, runtime cold-boot behavior, or full NET-04/VER-02 acceptance.
+- Prior returns report missing M0-04 mappings under AT-01 and AT-29. Review the actual matrix and any scope change before updating traceability and VALIDATION.md.
+- M0-01 remains in progress. Repository guides, source quotations and delivery-gate ownership remain unverified.
+
+Next handoff: Probe should read its guide and the governing repository files, reconcile existing coverage, then draft the missing synthetic tests. After separately authorized execution, record the focused unittest and `python3 tools/check.py` results. Retain isolated-browser, keyboard, reduced-motion and human evidence checks as open; route Sentinel’s findings to Scribe.
+
+No files were changed, tests run, browser behavior observed, or approvals granted. M0-04 and human verification remain open.</pre></details></section><section><h2>What the evidence covers</h2><ul><li>Live M0-04 review. Each original prompt was reconstructed against pinned files. The journal, observed HTML revisions and issue time of the next grant matched. No task closure or code execution by agents.</li>
+<li>Offline T29 simulation with Atlas, Probe, Forge and Sentinel. Thirteen Python checks plus six host denial scenarios. The second route used simulated answers in a temporary workspace.</li>
+<li>Separate ForgeMind checks passed, 17 + 112 tests. Offline Chromium checked both original pages and the map snapshots. This does not establish runtime network isolation.</li></ul></section>
+<section class="choice"><h2>One decision for the owner</h2><p><strong>Recommendation · Accept supervised coordination for eligible ForgeMind tasks, keeping M0-04 open.</strong> Compass asked whether to include both checks in this task. Keep the two verified gaps in M0-04 because they affect whether the offline evidence can be read and its animation stopped. Start with the two synthetic controls. Reuse the recorded evidence to avoid another paid-model run. Require separate review of proposed edits and further source access.</p>
+<p>Alternatively defer acceptance for a second live task with a different source set. That costs additional model calls and setup but tests context selection beyond this example. Only M0-04 has supplemental files in this build. Other tasks receive backlog and requirements context. The workflow covers planning, review and drafting. It cannot apply code or operate devices.</p></section><footer>Local candidate · Viewing this report does not approve the workflow. Walk 2.1.10 remains released.</footer></html>

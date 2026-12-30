@@ -1,10 +1,14 @@
-# Shared Copilot · Walk 2.1.10
+# Shared Copilot · Walk 2.1.11
 
-**Released 30 December 2026 · Build 2.1.1003** for supervised dynamic orchestration and automatic handoff tracking.
+**Released 30 December 2026 · Build 2.1.1102** · Supervised dynamic development-task coordination and automatic handoff tracking for eligible ForgeMind tasks.
 
-[Interactive user manual](MAN-0007_2026-12-30_walk-2.1.10-user-manual_v01.html) · [Operator guide](specs/walk-2.1.10.md) · [Decision](decisions/DEC-0014_2026-12-30_walk-2110-release_v01.html) · [Live evidence](validation/VAL-0027_2026-12-30_walk-2110-m004_v01.html) · [Release manifest](validation/Walk-2.1.10-release.json)
+[Executive summary](RPT-0002_2026-12-30_walk-2111-executive-summary_v01.html) · [Interactive user manual](MAN-0008_2026-12-30_walk-2.1.11-user-manual_v01.html) · [Operator guide](specs/walk-2.1.11.md) · [Owner decision](decisions/DEC-0015_2026-12-30_walk-2111-release_v01.html) · [Live evidence](validation/VAL-0028_2026-12-30_walk-2111-m004_v01.html) · [Release manifest](validation/Walk-2.1.11-release.json)
 
-Compass selected Probe, Forge and Sentinel. All six transfers were verified. Replay the locked run in the manual. The guarded participant supports the enrolled M0-04 scope only. Ordinary picker handoffs remain manual. **ForgeMind M0-04 stays open for verification.** M0-02 remains on hold and inspection-only.
+Use Local → Ask with a named Copilot model and `@walkteam TASK-ID objective`. The ordinary Compass picker requires manual handoffs. Agents can plan, review and draft proposals. Only M0-04 has supplemental source context. The accepted run is locked. **ForgeMind M0-04 remains open to remedy motion overrides and hidden evidence.** M0-02 stays on hold for inspection only.
+
+## Previous release · Walk 2.1.10
+
+[Manual](MAN-0007_2026-12-30_walk-2.1.10-user-manual_v01.html) · [Bounded remediation](specs/walk-2.1.10.md)
 
 ## Previous release · Walk 2.1.9
 

@@ -1,0 +1,6 @@
+# Walk 2.1.11 · One prompt, supervised development team
+- W1 Accept an open task ID and an optional development objective. Bind each request to the enrolled local workspace, reviewed context, explicit named Copilot model and fresh run. Deny held, blocked, completed, owner-only and gate entries. Surface unresolved dependencies. No qualification or product changes.
+- W2 Compass SHALL choose a route from all nine specialists. Require independent Probe before Forge, Sentinel last, no repeated specialist, at most five specialists. One strict dispatch per turn or stop. Only Compass returns a synthesis to the human.
+- W3 Use new tool-free requests, pinned role instructions, per-task shared material and isolated Probe. Reject expired grants, disabled hooks, stale inputs, invalid transitions and replay. No shell, model-selected files, arbitrary execution or retries.
+- W4 Every transfer SHALL wait for a distinct, verified map and retain a private receipt. One local run at a time. No automatic approval, commit, product write or physical action.
+- W5 Preserve each proposal and original dissent for one owner review. Reproduce verification on M0-04 without closing it. Demonstrate a different task and route offline without editing its live history.

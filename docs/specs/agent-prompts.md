@@ -1,8 +1,10 @@
 # Shared Copilot · Agent prompt guide
 
-Walk 2.1.10 · 30 December 2026 · [User manual](../MAN-0007_2026-12-30_walk-2.1.10-user-manual_v01.html)
+Walk 2.1.11 · [User manual](../MAN-0008_2026-12-30_walk-2.1.11-user-manual_v01.html) · [Operator guide](walk-2.1.11.md)
 
-The supervised run used Local → Ask → GPT-6.1 Terra and `@walkremedy M0-04`. Compass selected the team within a bounded policy. The run is locked. Replay it in the manual. Ordinary picker handoffs remain manual. M0-04 is open for verification.
+In ForgeMind Local → Ask, choose a named Copilot model and send one line such as `@walkteam T29 Draft a verification plan with acceptance evidence and human checks.` Check eligibility on the map first. Compass chooses the specialists. Use the offline replay for the locked M0-04 run. Both findings remain open for remediation.
+
+The role picker examples below are for manual conversations.
 
 Previous guide · Walk 2.1.8 · 28 December 2026 · [Interactive guide](../GDE-0004_2026-12-28_shared-agent-prompts_v01.html)
 
