@@ -1,13 +1,13 @@
-# Shared Copilot behavioral tests
+# Crewcendo behavioral tests
 
-Run from `/Volumes/dev/development/shared-copilot/behavioral-tests` on the connected development Mac. Python 3.9+ handles the suite. The pinned GitHub Copilot CLI needs Node and npm. The package lock is included. For a fresh installation use `npm ci --ignore-scripts`. No changes to the project repositories or agent definitions are needed.
+Run from `/Volumes/dev/development/Crewcendo/behavioral-tests` on the connected development Mac. Python 3.9+ handles the suite. The pinned GitHub Copilot CLI needs Node and npm. The package lock is included. For a fresh installation use `npm ci --ignore-scripts`. No changes to the project repositories or agent definitions are needed.
 
 ## First use
 
 1. Run `python3 test_runner.py` and `python3 run.py plan`. Neither calls a model. The offline tests use synthetic replies. They cannot certify real behavior.
 2. Review the selected JSON profile in projects/, the shared role and the repository instructions. All staged text can reach GitHub Copilot. Never include secrets, private cases, customer data, device details or runtime evidence. Use only the connected development environment.
 3. Sign in once with `COPILOT_HOME="$PWD/.state" ./node_modules/.bin/copilot login`. Keep this profile free of plugins, hooks, MCP, personal agents and skills. Do not commit its contents. The CLI can also use existing GitHub token environment variables. Do not put credentials in project configuration.
-4. Start with `python3 run.py live --project shared-copilot --role sentinel`. Inspect the report, answer, judge and usage records in the printed folder. The CLI and IDE have separate authentication. The CLI invokes the shared custom agent by filename. This exercises behavior in a controlled snapshot, not VS Code picker discovery.
+4. Start with `python3 run.py live --project crewcendo --role sentinel`. Inspect the report, answer, judge and usage records in the printed folder. The CLI and IDE have separate authentication. The CLI invokes the shared custom agent by filename. This exercises behavior in a controlled snapshot, not VS Code picker discovery.
 5. Run `python3 run.py live` for the complete matrix. Use `python3 run.py live --changed` thereafter. These are explicit, potentially billable actions. No watcher or unattended schedule is enabled.
 
 ## Routine commands
@@ -15,7 +15,7 @@ Run from `/Volumes/dev/development/shared-copilot/behavioral-tests` on the conne
 | Purpose | Command |
 |---|---|
 | Preview affected cases | `python3 run.py plan --changed` |
-| All ten for one project | `python3 run.py live --project shared-copilot` |
+| All ten for one project | `python3 run.py live --project crewcendo` |
 | One shared role across all projects | `python3 run.py live --role compass` |
 | Two roles on one project | `python3 run.py live --project forgemind --role forge --role probe` |
 | Force every case | `python3 run.py live` |
@@ -43,4 +43,4 @@ A shared role change affects that role in each project. A local guide affects on
 
 ## VS Code
 
-Open [the standalone shared-copilot workspace](../shared-copilot.code-workspace). The default test task checks the inventory, operator workflow and synthetic fixtures. Profile previews and live runs require the referenced files on disk, without needing to open another workspace. Run **Tasks: Run Task** and select a Behavioral Tests task. Preview and self-test are offline. Live tasks use the connected Copilot account. No personal settings are required.
+Open [the standalone Crewcendo workspace](../Crewcendo.code-workspace). The default test task checks the inventory, operator workflow and synthetic fixtures. Profile previews and live runs require the referenced files on disk, without needing to open another workspace. Run **Tasks: Run Task** and select a Behavioral Tests task. Preview and self-test are offline. Live tasks use the connected Copilot account. No personal settings are required.

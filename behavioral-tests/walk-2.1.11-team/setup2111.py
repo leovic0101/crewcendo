@@ -1,8 +1,8 @@
 import sys,json,hashlib,zipfile,os,subprocess
 from pathlib import Path
-BASE=Path.home()/'Documents/Codex/Walk-Copilot-2.1.11-1102'
+BASE=Path.home()/'Documents/Codex/Walk-Copilot-2.1.11-1103'
 F=Path('/Volumes/dev/development/forgemind')
-S=F.parent/'shared-copilot'
+S=F.parent/'Crewcendo'
 HERE=Path(__file__).resolve().parent
 def sha(b):return hashlib.sha256(b).hexdigest()
 def sources():
@@ -34,7 +34,7 @@ def build(base=BASE,root=F):
     out=base/'walk-team.vsix'
     with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
         z.writestr('[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+''.join('<Default Extension="'+k+'" ContentType="'+v+'"/>' for k,v in dict(json='application/json',js='application/javascript',py='text/plain',html='text/html',vsixmanifest='text/xml').items())+'</Types>')
-        z.writestr('extension.vsixmanifest',f'''<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011"><Metadata><Identity Language="en-US" Id="walk-team" Version="{version}" Publisher="shared-copilot-local"/><DisplayName>Walk Compass Team</DisplayName><Description>Supervised development coordination</Description><Categories>Other</Categories><Properties><Property Id="Microsoft.VisualStudio.Code.Engine" Value="^1.100.0"/></Properties></Metadata><Installation><InstallationTarget Id="Microsoft.VisualStudio.Code"/></Installation><Dependencies/><Assets><Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/></Assets></PackageManifest>''')
+        z.writestr('extension.vsixmanifest',f'''<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011"><Metadata><Identity Language="en-US" Id="walk-team" Version="{version}" Publisher="shared-copilot-local"/><DisplayName>Crewcendo Team</DisplayName><Description>Supervised development coordination</Description><Categories>Other</Categories><Properties><Property Id="Microsoft.VisualStudio.Code.Engine" Value="^1.100.0"/></Properties></Metadata><Installation><InstallationTarget Id="Microsoft.VisualStudio.Code"/></Installation><Dependencies/><Assets><Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/></Assets></PackageManifest>''')
         z.write(HERE/'package.json','extension/package.json')
         z.writestr('extension/extension.js',(HERE/'extension.js').read_text().replace('BUILD_HASH',sha(files.encode())))
     return sha(files.encode())

@@ -22,7 +22,7 @@ sys.path.insert(0, str(HERE))
 from inventory import inspect_agents
 
 STORE = ROOT / '.crawl-runs'
-SCOPE = 'Review shared-copilot Crawl 1.1 and its ten manual role definitions for local use only.'
+SCOPE = 'Review Crewcendo Crawl 1.1 and its ten manual role definitions for local use only.'
 POLICY = {
     'Anchor':'Atlas Forge Sentinel Scribe Compass',
     'Atlas':'Forge Compass Sentinel Scribe',
@@ -43,10 +43,10 @@ BRIEFS = json.loads(BRIEF_BYTES)
 REQUIRED = ['crawl/'+n for n in ('briefs.json','main.py','inventory.py','test_inventory.py',
             'test_cli.py','test_gates.py','test_behavior.py','README.md','roles.md','specs/001-crawl/spec.md',
             'specs/001-crawl/plan.md','specs/001-crawl/review.md')] + [
-            '.github/copilot-instructions.md','behavioral-tests/projects/shared-copilot.json',
+            '.github/copilot-instructions.md','behavioral-tests/projects/crewcendo.json',
             'behavioral-tests/run.py','behavioral-tests/suite.json','behavioral-tests/test_runner.py',
             'behavioral-tests/package-lock.json','behavioral-tests/package.json',
-            'shared-copilot.code-workspace','.vscode/tasks.json','README.md','docs/crawl.md','behavioral-tests/README.md']+[
+            'Crewcendo.code-workspace','.vscode/tasks.json','README.md','docs/crawl.md','behavioral-tests/README.md']+[
             '.github/role-guides/'+r.lower()+'.md' for r in POLICY]
 def require(ok, message='Invalid or altered record'):
     if not ok:

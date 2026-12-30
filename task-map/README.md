@@ -1,6 +1,6 @@
 # Team Task Maps
 
-Open [Shared Copilot](../docs/task-map.html), [ForgeMind](../../forgemind/docs/task-map.html) or [Juriscope](../../juriscope/juriscope/docs/task-map.html) locally. Select a feature, then choose **Dependency map**. Hover or focus a card. Select it for evidence and next actions. Arrows point toward dependent work. Search by feature first, then by task. IDs repeat across features. Reload an open browser page after a handoff. Copies are static and can contain internal notes.
+Open [Crewcendo](../docs/task-map.html), [ForgeMind](../../forgemind/docs/task-map.html) or [Juriscope](../../juriscope/juriscope/docs/task-map.html) locally. Select a feature, then choose **Dependency map**. Hover or focus a card. Select it for evidence and next actions. Arrows point toward dependent work. Search by feature first, then by task. IDs repeat across features. Reload an open browser page after a handoff. Copies are static and can contain internal notes.
 
 ## Every handoff
 
@@ -25,7 +25,7 @@ Use unique IDs within a feature. Line identifiers such as L8 are temporary displ
 
 ## Verify and onboard
 
-For a standard project, run these from the shared-copilot root on this Mac. Substitute the absolute local project path. Omit --check for a manual refresh. ForgeMind retains its specialized map, M0-02 hold and Verify command. From ForgeMind run `python3 tools/task_map.py --check`.
+For a standard project, run these from the Crewcendo root on this Mac. Substitute the absolute local project path. Omit --check for a manual refresh. ForgeMind retains its specialized map, M0-02 hold and Verify command. From ForgeMind run `python3 tools/task_map.py --check`.
 
 ```sh
 /usr/bin/python3 -IB task-map/render.py /path/to/project --check
@@ -40,4 +40,4 @@ For another project with local specs, check its task format and confirm docs/tas
 "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" --install-extension /tmp/team-task-map.vsix
 ```
 
-The extension uses bundled code and the system Python in isolated mode. It never runs workspace scripts or asks for network access. Review and rebuild it when renderer code changes. To stop automatic updates disable **Shared Copilot · Team Task Maps** in Extensions. Manual refresh and the last saved reports remain available.
+The extension uses bundled code and the system Python in isolated mode. It never runs workspace scripts or asks for network access. Review and rebuild it when renderer code changes. To stop automatic updates disable **Crewcendo · Team Task Maps** in Extensions. Manual refresh and the last saved reports remain available.

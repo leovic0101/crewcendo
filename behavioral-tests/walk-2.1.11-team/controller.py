@@ -4,7 +4,7 @@ from pathlib import Path
 B=Path(__file__).resolve().parent
 STATE=B.parent/'private'
 F=Path('/Volumes/dev/development/forgemind')
-S=F.parent/'shared-copilot'
+S=F.parent/'Crewcendo'
 D=F/'specs/001-local-print'
 J=D/'handoffs.jsonl'
 MAP=F/'docs/task-map.html'
@@ -144,6 +144,10 @@ def session(model,build):
     scope=eligible(block,TASK)
     scope['objective']=goal
     # One explicit request per task, objective and reviewed input set.
+    # A brand migration must not silently unlock a completed request.
+    legacy='7f35b43e167ce30c9d9f78825d29384a48e7b6b2c25955f07d6e85305b55ae43'
+    prior=sha(json.dumps([TASK,goal,legacy]).encode())
+    need(prior!='289f7fe86d36d571f75c7efd1a17bb5882bfa0eb06ed336e6942e8767f5d31c7','previous request locked')
     STATE=STATE/sha(json.dumps([TASK,goal,build]).encode())
     need(not STATE.exists(),'existing request locked')
     STATE.mkdir(mode=0o700)

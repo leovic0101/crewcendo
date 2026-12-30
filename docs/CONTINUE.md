@@ -1,8 +1,14 @@
-# Shared Copilot · Walk 2.1.11
+# Crewcendo
+
+[Executive summary](executive-summary.html) · Purpose, team responsibilities, human decisions and long-term direction.
+
+## Current release · Walk 2.1.11
+
+Crewcendo local build 2.1.1103 uses the renamed workspace. The tagged release below retains its original build and evidence.
 
 **Released 30 December 2026 · Build 2.1.1102** · Supervised dynamic development-task coordination and automatic handoff tracking for eligible ForgeMind tasks.
 
-[Executive summary](RPT-0002_2026-12-30_walk-2111-executive-summary_v01.html) · [Interactive user manual](MAN-0008_2026-12-30_walk-2.1.11-user-manual_v01.html) · [Operator guide](specs/walk-2.1.11.md) · [Owner decision](decisions/DEC-0015_2026-12-30_walk-2111-release_v01.html) · [Live evidence](validation/VAL-0028_2026-12-30_walk-2111-m004_v01.html) · [Release manifest](validation/Walk-2.1.11-release.json)
+[Interactive user manual](crewcendo-manual.html) · [Operator guide](specs/walk-2.1.11.md) · [Owner decision](decisions/DEC-0015_2026-12-30_walk-2111-release_v01.html) · [Live evidence](validation/VAL-0028_2026-12-30_walk-2111-m004_v01.html) · [Release manifest](validation/Walk-2.1.11-release.json)
 
 Use Local → Ask with a named Copilot model and `@walkteam TASK-ID objective`. The ordinary Compass picker requires manual handoffs. Agents can plan, review and draft proposals. Only M0-04 has supplemental source context. The accepted run is locked. **ForgeMind M0-04 remains open to remedy motion overrides and hidden evidence.** M0-02 stays on hold for inspection only.
 
@@ -39,7 +45,7 @@ The separate Walk Team participant remains available for its original M0-03 exer
 
 [Quick start](GDE-0002_2026-12-27_walk-2.1.6-quick-start_v01.html) · [User manual](MAN-0003_2026-12-27_walk-2.1.6-user-manual_v01.html) · [Interactive architecture and agent workflow](ARC-0001_2026-12-27_walk-2.1.6-agent-workflow_v01.html)
 
-Open ForgeMind.code-workspace → Terminal → Run Task → **Walk 2.1.6 - Open work dashboard**. Check the latest draft before starting another. For a new goal, start local Ollama with GPT-OSS 20B and choose **Walk 2.1.6 - Compass workflow** from Shared Copilot. Only the owner decides on eligible work. Release acceptance creates no draft receipt.
+Open ForgeMind.code-workspace → Terminal → Run Task → **Walk 2.1.6 - Open work dashboard**. Check the latest draft before starting another. For a new goal, start local Ollama with GPT-OSS 20B and choose **Walk 2.1.6 - Compass workflow** from Crewcendo. Only the owner decides on eligible work. Release acceptance creates no draft receipt.
 
 [Operator steps](specs/walk-2.1.6.md) · [Validation](validation/VAL-0017_2026-12-27_walk-216-compass_v01.html) · [Owner acceptance](decisions/DEC-0010_2026-12-27_walk-216-release_v01.html) · [Release manifest](validation/Walk-2.1.6-release.json)
 
@@ -103,17 +109,17 @@ Open ForgeMind.code-workspace. Choose **Terminal → Run Task… → Walk 2.1.2 
 
 Use this task for protected routing. The previous picker procedure in the [historical 2.1.2 review](validation/VAL-0010_2026-12-26_walk-212-routing_v01.html) is retired. Generic Copilot roles and cached chats are independent of these controls. The guarded path uses reviewed role snapshots and the existing local GPT-OSS 20B service. A denial closes the run. No automatic second attempt or approval is available. Review advice independently, especially if two replies repeat each other.
 
-## Shared Copilot review pilot
+## Crewcendo review pilot
 
 The internal Shared-Copilot-Walk workspace still uses the 2.1.1 Compass and three reviewers. [Prior operator guide](specs/walk-2.1.1.md) · [Recorded 2.1.1 calls](validation/VAL-0009_2026-12-26_walk-211-delegation_v01.html). Its ForgeMind example is historical while 2.1.2 is enabled. Ordinary Compass in the development workspaces remains a manual planner. Connected sessions can consume Copilot credits.
 
 ## Previous offline pilot
 
-Use Walk for supervised local verification of the existing Shared Copilot pilot. For everyday engineering, open the project workspace and select the shared roles manually in Copilot Chat. Walk does not take an arbitrary feature request and send it to ten live AI workers. The owner has paused Run. Do not resume model trials from historical plans or examples.
+Use Walk for supervised local verification of the existing Crewcendo pilot. For everyday engineering, open the project workspace and select the shared roles manually in Copilot Chat. Walk does not take an arbitrary feature request and send it to ten live AI workers. The owner has paused Run. Do not resume model trials from historical plans or examples.
 
 ## First five minutes
 
-1. Mount the development drive. Leave the reviewed source at `/Volumes/dev/development/shared-copilot`. The external volume was configured to ignore ownership. Use the internal copy for the controller and private state.
+1. Mount the development drive. Leave the reviewed source at `/Volumes/dev/development/Crewcendo`. The external volume was configured to ignore ownership. Use the internal copy for the controller and private state.
 2. In VS Code choose **File → Open Workspace from File**. Open `/Users/leo/Documents/Codex/Walk-Local-2.0.7/Walk-Control.code-workspace`. This is the operator workspace. The USB project’s `Walk.code-workspace` belongs to an earlier milestone.
 3. Choose **Terminal → Run Task → Walk 2.0.7 · Open dashboard**. Compare the displayed version, status, pending work and release identifier with the operator terminal. The HTML is a snapshot. Reopen it after a task.
 4. Inspect the queue requirements and the evidence produced by each role. Under remediation, compare the successful repair, Sentinel veto and retry ceiling. In the veto example, the feature tests passed but a policy check stopped the candidate. A stop is the expected safe result for four of the six scenarios.
@@ -147,14 +153,14 @@ The coordinator checks the specification, plan, tasks and dependencies. It runs 
 | Review the completed pilot | Internal Walk Control workspace | Dashboard, evidence, status and one local decision |
 | Learn the sequence | One step, then Run or resume | Fixed task order with recorded checkpoints |
 | Exercise rejection and recovery | Repair · verify end to end or Run full validation | Two successful scenarios and four expected stops |
-| Work on new software with human direction | `/Volumes/dev/development/shared-copilot/shared-copilot.code-workspace` or the appropriate project workspace | Select one shared agent at a time. Supply a scoped task. Inspect its response before passing it onward. Live Copilot is separate from offline Walk and may use a connected plan. |
+| Work on new software with human direction | `/Volumes/dev/development/Crewcendo/Crewcendo.code-workspace` or the appropriate project workspace | Select one shared agent at a time. Supply a scoped task. Inspect its response before passing it onward. Live Copilot is separate from offline Walk and may use a connected plan. |
 | Continue a discussion with an assistant | This document and selected non-sensitive project files | A written handoff, not a restoration of private chat history, unsaved buffers, credentials or approvals |
 
 For new feature work, ask Compass for the outcome, requirements, owner and validation plan. Pass the agreed scope to Forge. Give Probe independent tests and Sentinel the contract and candidate for a fresh review. Reconcile evidence before deciding. A new project needs its own requirements, permissions and tests. Editing a pinned Walk input can invalidate the old candidate. Preserve the baseline and develop separately.
 
 ## Overall goals and operating rules
 
-Build a reusable, specification-driven software delivery system. Shared Copilot is the first project to test on itself. Reuse technology-neutral engineering roles across Juriscope, ForgeMind and later repositories while enforcing each project's own instructions. A release must be complete, runnable locally and supported by reproducible checks. Retain human control of consequential decisions.
+Build a reusable, specification-driven software delivery system. Crewcendo is the first project to test on itself. Reuse technology-neutral engineering roles across Juriscope, ForgeMind and later repositories while enforcing each project's own instructions. A release must be complete, runnable locally and supported by reproducible checks. Retain human control of consequential decisions.
 
 - Keep shared definitions in `agents/*.agent.md`. Use the workspace’s `chat.agentFilesLocations` setting. Local policy belongs in `.github/copilot-instructions.md` and `.github/role-guides/<role>.md`. Keep Spec Kit workflows local in `.github/agents`, `.specify` and `specs`. Do not create competing editable copies.
 - Compass plans, Atlas designs, Forge implements, Probe validates, Sentinel reviews, Anchor handles reliability and delivery, and Scribe maintains documentation. Bastion covers defensive security, Scout researches options and Lens covers user experience. Sentinel evaluates two or three risk scenarios and at least three evidence-backed improvements. Never manufacture defects to reach a quota.

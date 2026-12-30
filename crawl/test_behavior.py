@@ -10,7 +10,7 @@ from main import BRIEFS, EXPECTED, POLICY, ROOT, advance
 class TeamContract(unittest.TestCase):
     def test_requirements_copy_and_profiles(self):
         self.assertEqual((ROOT/'docs/crawl.md').read_bytes(),(ROOT/'crawl/specs/001-crawl/spec.md').read_bytes())
-        profile=json.loads((ROOT/'behavioral-tests/projects/shared-copilot.json').read_text())
+        profile=json.loads((ROOT/'behavioral-tests/projects/crewcendo.json').read_text())
         self.assertEqual(set(profile['rules']),{r.lower() for r in POLICY})
         self.assertEqual(set(BRIEFS),set(POLICY))
         for role in POLICY:

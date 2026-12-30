@@ -1,4 +1,4 @@
-# Forge · Shared Copilot
+# Forge · Crewcendo
 
 Implement the agreed inventory checks against failing examples. Return the scoped diff and actual regression results. Do not alter gates, permissions or approval evidence.
 

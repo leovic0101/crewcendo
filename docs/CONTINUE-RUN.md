@@ -4,7 +4,7 @@
 
 ## Intended outcome
 
-Move from a fixed, supervised workflow to genuine model-assisted work. Keep roles, budgets, permissions, evidence and final acceptance under a controller that models cannot override. Use Shared Copilot as the first project. Expand to other projects after their own security and acceptance reviews. General availability means a complete locally runnable implementation with reproducible recovery and explicit human acceptance.
+Move from a fixed, supervised workflow to genuine model-assisted work. Keep roles, budgets, permissions, evidence and final acceptance under a controller that models cannot override. Use Crewcendo as the first project. Expand to other projects after their own security and acceptance reviews. General availability means a complete locally runnable implementation with reproducible recovery and explicit human acceptance.
 
 | Proposed milestone | Capability | Minimum evidence |
 |---|---|---|
@@ -26,7 +26,7 @@ The sequence is a proposal, not a schedule. See [the interactive roadmap](roadma
 3. Compass produced a real plan and Forge produced a valid example in exploratory trials. Earlier Sentinel requests contained diagnostic guidance. These are excluded from independent proof. A separate Codex reviewer reading the shared Sentinel instructions independently reported a conflicting-grade example. Its example was reproduced on the original runner, but it does not count as local Copilot discovery.
 4. [Verification report and exact ten-case record](validation/VAL-0008_2026-12-26_run-301-verification_v01.html) captures the blind stage. Local Sentinel initially predicted ten passes, with three actual passes and seven incorrect test expectations. The protected suite found eight failures in 24 additional tests on the original grader. Its 11 original offline tests passed. This is diagnostic evidence only.
 5. After that report, eight new local Sentinel examples all passed. They established no defect. Sentinel chose an automated input sweep. Its seed used five criteria and one result. All 8,618 distinct variations were rejected. A direct follow-up was also rejected. The agent then selected seed 12 from a list of 11 valid controls. The selection was out of range. No replacement was guessed and no second sweep ran. The experimental driver raised an index error that should become a clear validation stop if resumed.
-6. No qualifying local defect handoff reached Forge. No matching repair, successful before-and-after run, release candidate or acceptance exists. No change was applied to the reviewed Shared Copilot grader. The owner elected to pause Run and use Walk.
+6. No qualifying local defect handoff reached Forge. No matching repair, successful before-and-after run, release candidate or acceptance exists. No change was applied to the reviewed Crewcendo grader. The owner elected to pause Run and use Walk.
 
 ## Developer-only diagnostics
 

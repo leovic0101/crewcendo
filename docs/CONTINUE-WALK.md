@@ -1,8 +1,14 @@
-# Shared Copilot · Walk 2.1.11
+# Crewcendo
+
+[Executive summary](executive-summary.html) · Purpose, team responsibilities, human decisions and long-term direction.
+
+## Current release · Walk 2.1.11
+
+Crewcendo local build 2.1.1103 uses the renamed workspace. The tagged release below retains its original build and evidence.
 
 **Released 30 December 2026 · Build 2.1.1102** · Supervised dynamic development-task coordination and automatic handoff tracking for eligible ForgeMind tasks.
 
-[Executive summary](RPT-0002_2026-12-30_walk-2111-executive-summary_v01.html) · [Interactive user manual](MAN-0008_2026-12-30_walk-2.1.11-user-manual_v01.html) · [Operator guide](specs/walk-2.1.11.md) · [Owner decision](decisions/DEC-0015_2026-12-30_walk-2111-release_v01.html) · [Live evidence](validation/VAL-0028_2026-12-30_walk-2111-m004_v01.html) · [Release manifest](validation/Walk-2.1.11-release.json)
+[Interactive user manual](crewcendo-manual.html) · [Operator guide](specs/walk-2.1.11.md) · [Owner decision](decisions/DEC-0015_2026-12-30_walk-2111-release_v01.html) · [Live evidence](validation/VAL-0028_2026-12-30_walk-2111-m004_v01.html) · [Release manifest](validation/Walk-2.1.11-release.json)
 
 Use Local → Ask with a named Copilot model and `@walkteam TASK-ID objective`. The ordinary Compass picker requires manual handoffs. Agents can plan, review and draft proposals. Only M0-04 has supplemental source context. The accepted run is locked. **ForgeMind M0-04 remains open to remedy motion overrides and hidden evidence.** M0-02 stays on hold for inspection only.
 
@@ -39,7 +45,7 @@ The separate Walk Team participant remains available for its original M0-03 exer
 
 [Quick start](GDE-0002_2026-12-27_walk-2.1.6-quick-start_v01.html) · [User manual](MAN-0003_2026-12-27_walk-2.1.6-user-manual_v01.html) · [Interactive architecture and agent workflow](ARC-0001_2026-12-27_walk-2.1.6-agent-workflow_v01.html)
 
-Open ForgeMind.code-workspace → Terminal → Run Task → **Walk 2.1.6 - Open work dashboard**. Check the latest draft before starting another. For a new goal, start local Ollama with GPT-OSS 20B and choose **Walk 2.1.6 - Compass workflow** from Shared Copilot. Only the owner decides on eligible work. Release acceptance creates no draft receipt.
+Open ForgeMind.code-workspace → Terminal → Run Task → **Walk 2.1.6 - Open work dashboard**. Check the latest draft before starting another. For a new goal, start local Ollama with GPT-OSS 20B and choose **Walk 2.1.6 - Compass workflow** from Crewcendo. Only the owner decides on eligible work. Release acceptance creates no draft receipt.
 
 [Operator steps](specs/walk-2.1.6.md) · [Validation](validation/VAL-0017_2026-12-27_walk-216-compass_v01.html) · [Owner acceptance](decisions/DEC-0010_2026-12-27_walk-216-release_v01.html) · [Release manifest](validation/Walk-2.1.6-release.json)
 

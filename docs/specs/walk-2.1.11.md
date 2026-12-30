@@ -1,14 +1,16 @@
-# Walk 2.1.11 · Compass for development tasks
+# Crewcendo · Compass for development tasks
 
-Released 30 December 2026 · Build 2.1.1102 · [Manual](../MAN-0008_2026-12-30_walk-2.1.11-user-manual_v01.html) · [Executive summary](../RPT-0002_2026-12-30_walk-2111-executive-summary_v01.html) · [Decision](../decisions/DEC-0015_2026-12-30_walk-2111-release_v01.html). M0-04 remains open for remediation of motion overrides and hidden evidence. [Validation report](../validation/VAL-0028_2026-12-30_walk-2111-m004_v01.html) · [Requirements](../../specs/021-task-coordination/spec.md)
+Use [the Crewcendo manual](../crewcendo-manual.html) and [migration notes](../crewcendo-migration.md) for local build 2.1.1103. The original release evidence below belongs to build 2.1.1102.
+
+Released 30 December 2026 · Build 2.1.1102 · [Manual](../MAN-0008_2026-12-30_walk-2.1.11-user-manual_v01.html) · [Executive summary](../executive-summary.html) · [Decision](../decisions/DEC-0015_2026-12-30_walk-2111-release_v01.html). M0-04 remains open for remediation of motion overrides and hidden evidence. [Validation report](../validation/VAL-0028_2026-12-30_walk-2111-m004_v01.html) · [Requirements](../../specs/021-task-coordination/spec.md)
 
 ## Start in VS Code
 
 1. Open ForgeMind.code-workspace on the enrolled Mac. Use the ForgeMind folder’s docs/task-map.html to find an open or in-progress development task. Review its dependencies first. Held, blocked, completed, gate and human-owned entries are unavailable. An unresolved prerequisite limits the result to advice.
-2. Create a new chat. Choose **Local → Ask**, default permissions and a named GitHub Copilot model. The live test used GPT-6.1 Terra. Leave hooks enabled. Use the installed Walk Team participant. The ordinary Compass picker still uses manual handoffs.
+2. Create a new chat. Choose **Local → Ask**, default permissions and a named GitHub Copilot model. The live test used GPT-6.1 Terra. Leave hooks enabled. Use the installed Crewcendo Team participant (@walkteam). The ordinary Compass picker still uses manual handoffs.
 3. Send one line in the form `@walkteam TASK-ID optional objective`. Use up to 600 characters after the ID. No attachments, credentials, private designs, tool requests or runtime data. The objective goes to the Copilot provider together with scoped development material. Each run can use five to eleven model requests. No local-model fallback is configured.
 4. Watch for a check mark and a new revision at every transfer. Reload the browser if necessary. The separate Team Task Maps watcher writes the HTML. The controller must verify it before dispatch. A transfer records a handoff, not completion.
-5. Inspect the final answer and open the matching private review.html under ~/Documents/Codex/Walk-Copilot-2.1.11-1102/private/ in Finder. Match the short run ID and inspect original replies, especially dissent. Treat generated code as untrusted text. Record one explicit human decision against the run and evidence. The participant cannot approve changes or record product acceptance.
+5. Inspect the final answer and open the matching private review.html under ~/Documents/Codex/Walk-Copilot-2.1.11-1103/private/ in Finder. Match the short run ID and inspect original replies, especially dissent. Treat generated code as untrusted text. Record one explicit human decision against the run and evidence. The participant cannot approve changes or record product acceptance.
 
 ### Example prompts for future work
 

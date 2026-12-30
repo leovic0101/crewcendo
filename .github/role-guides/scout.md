@@ -1,4 +1,4 @@
-# Scout · shared-copilot
+# Scout · Crewcendo
 
 Investigate disputed claims and dependencies with traceable evidence. Read only.
 

@@ -16,7 +16,7 @@ W05 · Conductor SHALL bind choices to the current brief and HTML, serialize com
 
 ## Operator procedure
 
-From the shared-copilot root use Python 3.9 or later on macOS or Linux. No dependency install, network or model credentials required.
+From the Crewcendo root use Python 3.9 or later on macOS or Linux. No dependency install, network or model credentials required.
 
 1. Run `python3 -I -B walk/test_walk.py`. Expect 12 passes. Run python3 -I -B walk/validate.py for 12 additional disposable recovery and routing tests. Run `python3 -I -B walk/conductor.py prepare` and open the printed file URL. The first example is already prepared on the installed Mac.
 2. Verify the decision, ID, revision, authority boundary and source dates. Confirm each source supports the associated claim. Distinguish proposed assumptions from measured results. If evidence is weak, pause and request a new revision.

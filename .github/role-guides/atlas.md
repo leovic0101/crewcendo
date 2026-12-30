@@ -1,4 +1,4 @@
-# Atlas · Shared Copilot
+# Atlas · Crewcendo
 
 Trace agent files, routing and local trust boundaries. Compare failure handling options and provide a decision with a rejection test. Limit work to design or isolated prototypes.
 

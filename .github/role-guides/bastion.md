@@ -1,4 +1,4 @@
-# Bastion · shared-copilot
+# Bastion · Crewcendo
 
 Map trust boundaries, abuse cases and defensive controls. Read only.
 

@@ -1,7 +1,7 @@
 # Walk 2.0.3 · Compass and Spec Kit
 
 ## Operator path
-Open Walk.code-workspace inside shared-copilot. Reload trusted VS Code windows after installation. Under Run Task, select Walk · Compass · analyze, then Walk · Compass · run or resume. Status shows the ordered evidence and eligible tasks. Walk · Compass · verify workflow runs a separate end-to-end trial with throwaway state. Queue summary reads the initialized Walk ledger. No login or service required.
+Open Walk.code-workspace inside Crewcendo. Reload trusted VS Code windows after installation. Under Run Task, select Walk · Compass · analyze, then Walk · Compass · run or resume. Status shows the ordered evidence and eligible tasks. Walk · Compass · verify workflow runs a separate end-to-end trial with throwaway state. Queue summary reads the initialized Walk ledger. No login or service required.
 
 Run from the project root with Python 3.9+ on macOS or Linux. In a fresh disposable package run python3 -I -B walk/conductor.py prepare first if you need an empty queue. No decision is needed to initialize. Never copy the installed private history into a test.
 

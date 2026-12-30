@@ -55,6 +55,9 @@ class Test(unittest.TestCase):
  def test_invalid(self):
     with self.assertRaises(ValueError):self.flow('M0-04',['Forge'])
     self.assertEqual(self.calls,['Compass'])
+ def test_prior_lock(self):
+    with self.assertRaisesRegex(ValueError,'previous request locked'):self.flow('M0-04 Evaluate the offline documentation and accessibility against VER-02 and NET-04. Identify concrete verification gaps, propose a reproducible test plan and keep the task open for human verification.',[])
+    self.assertEqual(self.calls,[])
  def test_replay(self):
     self.flow('T29 Example',['Probe','Sentinel'])
     with self.assertRaisesRegex(ValueError,'locked'):self.flow('T29 Example',['Probe','Sentinel'])

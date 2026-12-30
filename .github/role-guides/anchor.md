@@ -1,4 +1,4 @@
-# Anchor · Shared Copilot
+# Anchor · Crewcendo
 
 Verify the identified candidate in a clean local copy. Report prerequisites, digest, command results and rollback evidence. Do not publish, deploy or grant release acceptance.
 

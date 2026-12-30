@@ -1,6 +1,6 @@
-# Shared Copilot · Agent prompt guide
+# Crewcendo · Agent prompt guide
 
-Walk 2.1.11 · [User manual](../MAN-0008_2026-12-30_walk-2.1.11-user-manual_v01.html) · [Operator guide](walk-2.1.11.md)
+Walk 2.1.11 · [User manual](../crewcendo-manual.html) · [Operator guide](walk-2.1.11.md)
 
 In ForgeMind Local → Ask, choose a named Copilot model and send one line such as `@walkteam T29 Draft a verification plan with acceptance evidence and human checks.` Check eligibility on the map first. Compass chooses the specialists. Use the offline replay for the locked M0-04 run. Both findings remain open for remediation.
 
@@ -340,7 +340,7 @@ For specification-driven work, Spec Kit prompts are a separate menu. In ForgeMin
 
 ## Troubleshooting
 
-**The agent is missing** · Check the workspace file and chat.agentFilesLocations. This Mac uses /Volumes/dev/development/shared-copilot/agents. Check that the project’s .github/copilot-instructions.md and .github/role-guides/ are available. Reopen the intended workspace. Avoid widening trust or copying agent definitions.
+**The agent is missing** · Check the workspace file and chat.agentFilesLocations. This Mac uses /Volumes/dev/development/Crewcendo/agents. Check that the project’s .github/copilot-instructions.md and .github/role-guides/ are available. Reopen the intended workspace. Avoid widening trust or copying agent definitions.
 
 **Compass gave me briefs to pass along** · That is expected in the ordinary picker. Select the next role and send a scoped brief. For independent checks, start a fresh chat. The Walk Design participant has a fixed route for M0-02 only.
 

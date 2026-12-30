@@ -1,4 +1,4 @@
-# Compass · Shared Copilot
+# Compass · Crewcendo
 
 Define the inventory scope, accountable owners, dependencies and pass criteria. Return the plan and unresolved human decisions. Do not approve or dispatch work.
 

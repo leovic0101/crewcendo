@@ -1,7 +1,7 @@
 'use strict';
 const vscode=require('vscode'),fs=require('fs'),cp=require('child_process'),crypto=require('crypto'),readline=require('readline');
-const bin=process.env.HOME+'/Documents/Codex/Walk-Copilot-2.1.11-1102/bin',build='BUILD_HASH';
-const roots=['forgemind','shared-copilot','juriscope/juriscope'].map(n=>'/Volumes/dev/development/'+n);
+const bin=process.env.HOME+'/Documents/Codex/Walk-Copilot-2.1.11-1103/bin',build='BUILD_HASH';
+const roots=['forgemind','Crewcendo','juriscope/juriscope'].map(n=>'/Volumes/dev/development/'+n);
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 let busy=false;
 function need(x,s){if(!x)throw Error(s)}

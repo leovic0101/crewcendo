@@ -1,1 +1,1 @@
-{"name":"shared-copilot-behavioral-tests","private":true,"version":"1.0.0","dependencies":{"@github/copilot":"1.0.129"}}
+{"name":"crewcendo-behavioral-tests","private":true,"version":"1.0.0","dependencies":{"@github/copilot":"1.0.129"}}

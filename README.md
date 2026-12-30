@@ -1,8 +1,20 @@
-# Shared Copilot · Walk 2.1.11
+# Crewcendo
+
+![Crewcendo](docs/brand/crewcendo-dark.svg)
+
+**crew-SEN-doh** · /kruːˈsɛn.doʊ/ · One team. One brief. You decide.
+
+[Open the workspace](Crewcendo.code-workspace) · [Brand assets](docs/brand/README.md) · [Migration notes](docs/crewcendo-migration.md)
+
+[Executive summary](docs/executive-summary.html) · Purpose, team responsibilities, human decisions and long-term direction.
+
+## Current release · Walk 2.1.11
+
+Crewcendo local build 2.1.1103 uses the renamed workspace. The tagged release below retains its original build and evidence.
 
 **Released 30 December 2026 · Build 2.1.1102** · Supervised dynamic development-task coordination and automatic handoff tracking for eligible ForgeMind tasks.
 
-[Executive summary](docs/RPT-0002_2026-12-30_walk-2111-executive-summary_v01.html) · [Interactive user manual](docs/MAN-0008_2026-12-30_walk-2.1.11-user-manual_v01.html) · [Operator guide](docs/specs/walk-2.1.11.md) · [Owner decision](docs/decisions/DEC-0015_2026-12-30_walk-2111-release_v01.html) · [Live evidence](docs/validation/VAL-0028_2026-12-30_walk-2111-m004_v01.html) · [Release manifest](docs/validation/Walk-2.1.11-release.json)
+[Interactive user manual](docs/crewcendo-manual.html) · [Operator guide](docs/specs/walk-2.1.11.md) · [Owner decision](docs/decisions/DEC-0015_2026-12-30_walk-2111-release_v01.html) · [Live evidence](docs/validation/VAL-0028_2026-12-30_walk-2111-m004_v01.html) · [Release manifest](docs/validation/Walk-2.1.11-release.json)
 
 Use Local → Ask with a named Copilot model and `@walkteam TASK-ID objective`. The ordinary Compass picker requires manual handoffs. Agents can plan, review and draft proposals. Only M0-04 has supplemental source context. The accepted run is locked. **ForgeMind M0-04 remains open to remedy motion overrides and hidden evidence.** M0-02 stays on hold for inspection only.
 
@@ -39,7 +51,7 @@ The separate Walk Team participant remains available for its original M0-03 exer
 
 [Quick start](docs/GDE-0002_2026-12-27_walk-2.1.6-quick-start_v01.html) · [User manual](docs/MAN-0003_2026-12-27_walk-2.1.6-user-manual_v01.html) · [Interactive architecture and agent workflow](docs/ARC-0001_2026-12-27_walk-2.1.6-agent-workflow_v01.html)
 
-Open ForgeMind.code-workspace → Terminal → Run Task → **Walk 2.1.6 - Open work dashboard**. Check the latest draft before starting another. For a new goal, start local Ollama with GPT-OSS 20B and choose **Walk 2.1.6 - Compass workflow** from Shared Copilot. Only the owner decides on eligible work. Release acceptance creates no draft receipt.
+Open ForgeMind.code-workspace → Terminal → Run Task → **Walk 2.1.6 - Open work dashboard**. Check the latest draft before starting another. For a new goal, start local Ollama with GPT-OSS 20B and choose **Walk 2.1.6 - Compass workflow** from Crewcendo. Only the owner decides on eligible work. Release acceptance creates no draft receipt.
 
 [Operator steps](docs/specs/walk-2.1.6.md) · [Validation](docs/validation/VAL-0017_2026-12-27_walk-216-compass_v01.html) · [Owner acceptance](docs/decisions/DEC-0010_2026-12-27_walk-216-release_v01.html) · [Release manifest](docs/validation/Walk-2.1.6-release.json)
 
@@ -57,15 +69,15 @@ Native delegation stays suspended after missing and timed-out hooks allowed work
 
 For the earlier dashboard, open ForgeMind.code-workspace → Terminal → Run Task → Walk 2.1.5 - Open dashboard. See [current status](docs/CONTINUE.md). Run remains paused.
 
-# Shared Copilot · Crawl 1.1
+# Crewcendo · Crawl 1.1
 
 [Start the local review](crawl/README.md) · [Specification](crawl/specs/001-crawl/spec.md) · [Specialist roles](crawl/roles.md)
 
-Open shared-copilot.code-workspace. Use Tasks → Run Test Task for the offline gate, or Tasks → Run Task → Crawl for the operator workflow. No GitHub login is needed for Crawl. The separate live behavioral runner uses model credits. Select shared-copilot to test this project.
+Open Crewcendo.code-workspace. Use Tasks → Run Test Task for the offline gate, or Tasks → Run Task → Crawl for the operator workflow. No GitHub login is needed for Crawl. The separate live behavioral runner uses model credits. Select Crewcendo to test this project.
 
-# Shared Copilot team
+# Crewcendo team
 
-Open [shared-copilot.code-workspace](shared-copilot.code-workspace) in VS Code. This workspace contains only this directory. Edit roles in [agents](agents/), cases in [projects](behavioral-tests/projects/) and scoring criteria in [suite.json](behavioral-tests/suite.json).
+Open [Crewcendo.code-workspace](Crewcendo.code-workspace) in VS Code. This workspace contains only this directory. Edit roles in [agents](agents/), cases in [projects](behavioral-tests/projects/) and scoring criteria in [suite.json](behavioral-tests/suite.json).
 
 The default test task checks the team and both offline suites. Use **Tasks → Run Task → Behavioral Tests** for previews and live runs by role, project, single case or matrix. Only live tasks use Copilot credits. Review results under behavioral-tests/runs/. The offline self-test uses disposable fixtures and needs no project checkout. Previews and live runs read the selected profiles’ project files from disk without opening their workspaces.
 

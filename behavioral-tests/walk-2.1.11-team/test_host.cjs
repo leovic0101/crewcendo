@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),Module=require('module');
 let handle,enabled=true,spawned=0;
-const w={isTrusted:true,workspaceFile:{scheme:'file',fsPath:'/Volumes/dev/development/forgemind/ForgeMind.code-workspace'},workspaceFolders:['forgemind','shared-copilot','juriscope/juriscope'].map(n=>({uri:{scheme:'file',fsPath:'/Volumes/dev/development/'+n}})),getConfiguration:()=>({inspect:()=>({defaultValue:true}),get:()=>enabled})};
+const w={isTrusted:true,workspaceFile:{scheme:'file',fsPath:'/Volumes/dev/development/forgemind/ForgeMind.code-workspace'},workspaceFolders:['forgemind','Crewcendo','juriscope/juriscope'].map(n=>({uri:{scheme:'file',fsPath:'/Volumes/dev/development/'+n}})),getConfiguration:()=>({inspect:()=>({defaultValue:true}),get:()=>enabled})};
 const mock={workspace:w,env:{},chat:{createChatParticipant:(id,h)=>handle=h}};
 const load=Module._load;Module._load=function(name,...args){
  if(name==='vscode')return mock;

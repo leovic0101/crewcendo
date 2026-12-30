@@ -57,6 +57,12 @@ def verify(folder):
     return start,review,answers,rows
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('assertions required')
-    c.B=setup.BASE/'bin';c.STATE=setup.BASE/'private'/Path(sys.argv[1]).resolve().name
+    # Historical replay uses the original logical paths only for reconstructing
+    # prompts from preserved bytes. This cannot authorize a live request.
+    folder=Path(sys.argv[1]).resolve(strict=True)
+    previous=setup.BASE.with_name('Walk-Copilot-2.1.11-1102')
+    base=previous if folder.parent==previous/'observations' else setup.BASE
+    if base==previous:c.S=c.F.parent/'shared-copilot'
+    c.B=base/'bin';c.STATE=base/'private'/folder.name
     start,review,answers,rows=verify(Path(sys.argv[1]))
     print('PASS',start['model'],review['route'],len(rows),'unique handoff receipts')

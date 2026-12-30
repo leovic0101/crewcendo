@@ -251,7 +251,7 @@
         "/Users/leo/Documents/Codex/Walk-Local-2.1.6-m6/bin/flow.py",
         "run",
         "${workspaceFolder:forgemind}",
-        "${workspaceFolder:shared-copilot}"
+        "${workspaceFolder:Crewcendo}"
       ],
       "options": {
         "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.6-m6/bin"
@@ -280,7 +280,7 @@
         "/Users/leo/Documents/Codex/Walk-Local-2.1.6-m6/bin/flow.py",
         "view",
         "${workspaceFolder:forgemind}",
-        "${workspaceFolder:shared-copilot}"
+        "${workspaceFolder:Crewcendo}"
       ],
       "options": {
         "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.6-m6/bin"
@@ -309,7 +309,7 @@
         "/Users/leo/Documents/Codex/Walk-Local-2.1.6-m6/bin/flow.py",
         "operator",
         "${workspaceFolder:forgemind}",
-        "${workspaceFolder:shared-copilot}"
+        "${workspaceFolder:Crewcendo}"
       ],
       "options": {
         "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.6-m6/bin"
@@ -338,7 +338,7 @@
         "/Users/leo/Documents/Codex/Walk-Local-2.1.6-m6/bin/flow.py",
         "test",
         "${workspaceFolder:forgemind}",
-        "${workspaceFolder:shared-copilot}"
+        "${workspaceFolder:Crewcendo}"
       ],
       "options": {
         "cwd": "/Users/leo/Documents/Codex/Walk-Local-2.1.6-m6/bin"
@@ -363,7 +363,7 @@
       "id": "project",
       "type": "promptString",
       "description": "Project profile name",
-      "default": "shared-copilot"
+      "default": "crewcendo"
     },
     {
       "id": "role",

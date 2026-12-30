@@ -1,4 +1,4 @@
-# Lens · shared-copilot
+# Lens · Crewcendo
 
 Design accessible task flows and understandable human decisions. Read only.
 
