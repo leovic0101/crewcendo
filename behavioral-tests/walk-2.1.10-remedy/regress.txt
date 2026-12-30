@@ -1,0 +1,45 @@
+    def test_AT_29_VER_02_reject_unverifiable_steps(self):
+        root = check_markup(CONTROL)
+        row = root.find(".//li[@id='E4']")
+        for text in ("banana", " ", "Do something", "Verify it"):
+            with self.subTest(text=text):
+                step = row.find("span")
+                original = step.text
+                try:
+                    step.text = text
+                    with self.assertRaises(ValueError):
+                        check_register(root, FIXTURES)
+                finally:
+                    step.text = original
+
+    def test_AT_29_VER_02_reject_hidden_evidence_changes(self):
+        for tag, text in (("q", "Exact text"), ("code", "sample.md"),
+                          ("strong", "VERIFIED"), ("a", "INFERRED E3"),
+                          ("span", "read")):
+            extra = "<em> fabricated</em>"
+            with self.subTest(tag=tag):
+                before = text + "</" + tag + ">"
+                changed = CONTROL.replace(before, text + extra + "</" + tag + ">", 1)
+                self.assertNotEqual(changed, CONTROL)
+                with self.assertRaises(ValueError):
+                    check_register(check_markup(changed), FIXTURES)
+        with self.assertRaises(ValueError):
+            check_register(check_markup(CONTROL.replace("</q>", "</q> invented", 1)), FIXTURES)
+
+    def test_AT_29_VER_02_visible_ids(self):
+        root = check_markup(CONTROL)
+        row = root.find(".//li[@id='E1']")
+        for label in ("", "E21 ", "E1 extra"):
+            with self.subTest(label=label):
+                row.text = label
+                with self.assertRaises(ValueError):
+                    check_register(root, FIXTURES)
+
+    def test_AT_01_NET_04_reject_unrenderable_title(self):
+        for title in ("<title/>", "<title></title>", "<title> </title>"):
+            with self.subTest(title=title):
+                changed = CONTROL.replace("<title>Fixture</title>", title)
+                self.assertNotEqual(changed, CONTROL)
+                with self.assertRaises(ValueError):
+                    check_markup(changed)
+

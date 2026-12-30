@@ -1,10 +1,14 @@
-# Shared Copilot · Walk 2.1.9
+# Shared Copilot · Walk 2.1.10
 
-**Released 29 December 2026 · Build 2.1.902** for supervised orchestration and automatic handoff tracking.
+**Released 30 December 2026 · Build 2.1.1003** for supervised dynamic orchestration and automatic handoff tracking.
 
-[Interactive user manual](MAN-0006_2026-12-29_walk-2.1.9-user-manual_v01.html) · [Operator guide](specs/walk-2.1.9.md) · [Decision](decisions/DEC-0013_2026-12-29_walk-219-release_v01.html) · [Live evidence](validation/VAL-0026_2026-12-29_walk-219-m004_v01.html) · [Release manifest](validation/Walk-2.1.9-release.json)
+[Interactive user manual](MAN-0007_2026-12-30_walk-2.1.10-user-manual_v01.html) · [Operator guide](specs/walk-2.1.10.md) · [Decision](decisions/DEC-0014_2026-12-30_walk-2110-release_v01.html) · [Live evidence](validation/VAL-0027_2026-12-30_walk-2110-m004_v01.html) · [Release manifest](validation/Walk-2.1.10-release.json)
 
-The accepted M0-04 run is locked. Inspect the four receipts in the manual. The guarded Local Ask participant supports this fixed route only. Ordinary Compass picker handoffs remain manual. **ForgeMind M0-04 stays open** for clearer verification steps and visible citation IDs. M0-02 remains on hold. Run is paused.
+Compass selected Probe, Forge and Sentinel. All six transfers were verified. Replay the locked run in the manual. The guarded participant supports the enrolled M0-04 scope only. Ordinary picker handoffs remain manual. **ForgeMind M0-04 stays open for verification.** M0-02 remains on hold and inspection-only.
+
+## Previous release · Walk 2.1.9
+
+[Manual](MAN-0006_2026-12-29_walk-2.1.9-user-manual_v01.html) · [Fixed route](specs/walk-2.1.9.md)
 
 ## Previous release · Walk 2.1.8
 

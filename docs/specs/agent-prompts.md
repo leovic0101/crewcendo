@@ -1,8 +1,8 @@
 # Shared Copilot · Agent prompt guide
 
-Walk 2.1.9 · 29 December 2026 · [User manual](../MAN-0006_2026-12-29_walk-2.1.9-user-manual_v01.html)
+Walk 2.1.10 · 30 December 2026 · [User manual](../MAN-0007_2026-12-30_walk-2.1.10-user-manual_v01.html)
 
-The fixed M0-04 review used Local → Ask → GPT-6.1 Terra and `@walkmap M0-04`. It has been accepted for orchestration and tracking only. Inspect the completed run in the manual. Do not resubmit it. The general picker remains manual.
+The supervised run used Local → Ask → GPT-6.1 Terra and `@walkremedy M0-04`. Compass selected the team within a bounded policy. The run is locked. Replay it in the manual. Ordinary picker handoffs remain manual. M0-04 is open for verification.
 
 Previous guide · Walk 2.1.8 · 28 December 2026 · [Interactive guide](../GDE-0004_2026-12-28_shared-agent-prompts_v01.html)
 

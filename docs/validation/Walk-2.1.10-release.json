@@ -1,0 +1,52 @@
+{
+  "version": "2.1.10",
+  "build": "2.1.1003",
+  "date": "2026-12-30",
+  "status": "released",
+  "approval": "I formally accept Walk 2.1.10 for supervised dynamic orchestration and automatic handoff tracking.",
+  "source": "Explicit owner approval in project conversation",
+  "decision": "decisions/DEC-0014_2026-12-30_walk-2110-release_v01.html",
+  "manual": "MAN-0007_2026-12-30_walk-2.1.10-user-manual_v01.html",
+  "validation": "validation/VAL-0027_2026-12-30_walk-2110-m004_v01.html",
+  "run": "54425f2df943",
+  "model": "copilot/gpt-6.1-terra",
+  "revisions": [
+    "af01d5a3360d",
+    "4416128ca1f3",
+    "802eafdc9803",
+    "a8e56e0f464c",
+    "b499872ea40e",
+    "2babbceb2e42"
+  ],
+  "scope": "Supervised dynamic orchestration and automatic handoff tracking within the enrolled M0-04 workflow",
+  "limits": [
+    "M0-04 open for verification",
+    "M0-02 inspection only, on hold",
+    "No product release or device authority",
+    "Run phase paused"
+  ],
+  "controller_sha256": "8ad04f56619c3725a54c9f37eda2c6c2c3016f115ecb7cf7efc81b2fab04a601",
+  "vsix_sha256": "a58a6984993e900cf495f6ddfb4fc724c343618f42740ccac67f96d5da7489b3",
+  "sha256": {
+    "docs/MAN-0007_2026-12-30_walk-2.1.10-user-manual_v01.html": "8651b01425ae25749579365f458fc3c055700c737be29cd53bab7c7edf90627e",
+    "docs/decisions/DEC-0014_2026-12-30_walk-2110-release_v01.html": "889c49b420243e8dfd69cde5223b7ea404461b9d17615ffdd0e23d725d1f1293",
+    "docs/validation/VAL-0027_2026-12-30_walk-2110-m004_v01.html": "4321ca0577d088c5baa8f39ebf483aa1d8cf82168e123ae422d2c3a3469c9907",
+    "docs/specs/walk-2.1.10.md": "97b835315619cc262f5712e3a5f45cfeefb095515988f962c18a07ecb11ea5a0",
+    "behavioral-tests/walk-2.1.10-remedy/browser.cjs": "8c2adb549a9ad96d25b34b89074a0acac2f0e3800ecf3991cbb45580fbd769a8",
+    "behavioral-tests/walk-2.1.10-remedy/controller.py": "091ae5b0625ea1cc1b186578dde99cd1ffb7981e7e4807190fb0c22f19ed9d30",
+    "behavioral-tests/walk-2.1.10-remedy/extension.js": "ef754717b654b821886091464085f206112ba27c554e6e7cdef843801824eafa",
+    "behavioral-tests/walk-2.1.10-remedy/inputs.json": "c78b19b24ff8802324dce80c9f8e354f5f7af23398862206297428cd8bc549b1",
+    "behavioral-tests/walk-2.1.10-remedy/package.json": "673bf72039a23edd44af5dd5f48bd2630e1fe0e1d606bc6a504f13cece9b27ce",
+    "behavioral-tests/walk-2.1.10-remedy/permit.py": "0c8dcee8a50b44600e619a449a7c9474dae98ab7bc99f815c5a71375d9d0b46c",
+    "behavioral-tests/walk-2.1.10-remedy/quote.py": "5cba8ddea62eb3e26a0e2cb6e6cdd4becb1301b6a537b1a91edf21e3d5f8cd61",
+    "behavioral-tests/walk-2.1.10-remedy/regress.txt": "1aee7eb7bd79c4b399d684ecfdd3985e8d3dcf3e30c79a2c1c4daefc8a9471bd",
+    "behavioral-tests/walk-2.1.10-remedy/repair.py": "3ce4c3f1e97f4788396452603069810e367d8a27bb8fd46e6f5c342ae53614b5",
+    "behavioral-tests/walk-2.1.10-remedy/setup2110.py": "33fd987f9438cad1464adec601ec270705f4d46a6b78211d048b0fb625d1be8f",
+    "behavioral-tests/walk-2.1.10-remedy/test_2110.py": "8063d12416a67e044e7535dac9788e44e46298d5c723788e3cb3c137efbbdddc",
+    "behavioral-tests/walk-2.1.10-remedy/test_host.cjs": "ad8b72e81022b4a9bee66832793e34794c414682735b6e22d6960ae3bf77f766",
+    "behavioral-tests/walk-2.1.10-remedy/verify.py": "2012fdefda5be232d89bf238749adade33fb1fdefd1f86c1cc508a41a1b12fbb",
+    "specs/020-dynamic-remediation/plan.md": "ade7c0acf3067831b821f63d08502041f3ef3312b9b300b279849f55238e2716",
+    "specs/020-dynamic-remediation/spec.md": "271510567d67307644bbcf0a8aefec7bb57295a70641381559b5333ec41b57cb",
+    "specs/020-dynamic-remediation/tasks.md": "94dd9f3d0c6182b0bfb0ab5f60830a261858ab65fe646acb391ca2791c0b329c"
+  }
+}

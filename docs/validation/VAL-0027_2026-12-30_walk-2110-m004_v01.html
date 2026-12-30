@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none'"><title>Walk 2.1.10 · M0-04 remediation</title>
+<style>*{box-sizing:border-box}body{max-width:1020px;padding:3vw;margin:auto;background:#eef3f6;color:#163347;font:17px/1.55 system-ui}section,header{padding:clamp(15px,3vw,32px);background:white;border-radius:16px;margin:16px 0}header{background:#123549;color:white}small{letter-spacing:1px;color:#94eacb}h1{font-size:clamp(28px,4.5vw,46px);line-height:1.15}h2{font-size:22px;margin:0 0 10px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}code{overflow-wrap:anywhere}details{border-top:1px solid #d2dbe0;padding:12px 0}summary{cursor:pointer;font-weight:640}summary:hover,summary:focus{color:#046852}.choice{border-left:6px solid #d68924}.flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.flow span{padding:6px 9px;border-radius:8px;background:#e1f3ea;color:#195645}.flow .lead{background:#e5edf9;color:#204063}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.grid div{background:#f0f6f7;padding:14px;border-radius:10px}.grid b{display:block;font-size:22px}li{margin-bottom:10px}footer{font-size:14px}</style><header><small>WALK 2.1.10　 /　 VALIDATION 0027　 /　 30 DEC 2026</small><h1>Compass selected 3 specialists for M0-04</h1>Build 2.1.1003 · Local Ask · GPT-6.1 Terra · <code>@walkremedy M0-04</code><p>One prompt started the final run. Each of the 6 transfers produced a distinct, verified map before the next call. Human review remains open.</p></header>
+<section><div class="grid"><div><b>74 s</b>Controller time</div><div><b>7</b>Copilot calls</div><div><b>6 / 6</b>Verified updates</div><div><b>15 → 0</b>Failing subcases</div></div></section>
+<section><h2>Follow the actual handoffs</h2><div class="flow"><span class="lead">Compass</span> → <span class="specialist">Probe</span> → <span class="lead">Compass</span> → <span class="specialist">Forge</span> → <span class="lead">Compass</span> → <span class="specialist">Sentinel</span> → <span class="lead">Compass</span></div>
+<p>Compass chose among eligible roles. Probe, Forge and Sentinel were required for independent analysis, patch selection and adversarial review. Optional roles were Lens, Scribe and Bastion. A specialist always returned to Compass. Each turn used the real shared role body and project guidance in an isolated Copilot request. No model received shell access.</p>
+<p>Open each transfer for its evidence and original response. Delay estimates come from independent file observations at 150 ms intervals.</p><details><summary>1 · Compass → Probe · <code>af01d5a3360d</code> · 923 ms</summary>Journal 11:57:31.959 · Page 11:57:32.882<br>Evidence <code>Walk2110-54425f2df943-1 · 144ed0d95e09038b</code><pre>DISPATCH Probe</pre></details><details><summary>2 · Probe → Compass · <code>4416128ca1f3</code> · 1080 ms</summary>Journal 11:58:05.836 · Page 11:58:06.916<br>Evidence <code>Walk2110-54425f2df943-2 · 277446edc188cecd</code><pre>M0-04 — VER-02, NET-04
+
+- Coverage gap: the test does not load or check contracts/traceability.json. A missing M0-04 mapping could pass.
+- Motion-control gap: appending `.flow li { animation: none }` to a synthetic page would still satisfy the string-based motion check, despite overriding the animation in a browser.
+- NET-04 coverage is limited to static document checks; it does not establish offline runtime behavior.
+
+No files changed or tests run. The supplied evidence does not establish the traceability mapping or browser behavior.</pre></details><details><summary>3 · Compass → Forge · <code>802eafdc9803</code> · 614 ms</summary>Journal 11:58:14.463 · Page 11:58:15.077<br>Evidence <code>Walk2110-54425f2df943-3 · 45a25ec0858e0efd</code><pre>DISPATCH Forge</pre></details><details><summary>4 · Forge → Compass · <code>a8e56e0f464c</code> · 616 ms</summary>Journal 11:58:17.994 · Page 11:58:18.610<br>Evidence <code>Walk2110-54425f2df943-4 · 768126e1e103d948</code><pre>{&quot;action&quot;:&quot;limits&quot;,&quot;expected&quot;:&quot;gate&quot;,&quot;label&quot;:&quot;bracket&quot;}</pre></details><details><summary>5 · Compass → Sentinel · <code>b499872ea40e</code> · 620 ms</summary>Journal 11:58:21.538 · Page 11:58:22.158<br>Evidence <code>Walk2110-54425f2df943-5 · 2a6eab1d46e65663</code><pre>DISPATCH Sentinel</pre></details><details><summary>6 · Sentinel → Compass · <code>2babbceb2e42</code> · 466 ms</summary>Journal 11:58:35.550 · Page 11:58:36.016<br>Evidence <code>Walk2110-54425f2df943-6 · f90bdfacb3219651</code><pre>REVIEW
+
+M0-04; VER-02, NET-04. Advisory: recommend blocking closure pending evidence. Overall severity: medium; no critical safety defect demonstrated. Reviewed supplied patch and claims only; repository guides, tests and browser results were unavailable. No checks were executed.
+
+S1 — Architectural integrity, medium: Exact ID/text allowlisting and `sources is FIXTURES` reject otherwise valid new assumptions. This is a contract limitation, not evidence of unsafe execution. Likelihood high when extending; blast radius documentation tests; failures are visible and reversible; confidence high; residual risk medium.
+
+S2 — Security/offline, medium: Static checks cannot establish browser network isolation or runtime cold-boot behavior. Exposure and impact are unknown; unauthorized requests may be invisible without monitoring. Remediation is reversible, but disclosure may not be. Confidence low; residual risk unknown.
+
+S3 — Verification, medium: E15 now says compare recorded measurements, not run the isolated trial. Stale evidence could pass review; likelihood unknown. Affected: M0-S2 decisions. Provenance review may detect it; decisions can be revisited. Confidence medium; residual risk medium.
+
+Improvements, ranked:
+1. S3 — Probe: specify trial provenance and fresh synthetic execution; verify missing or stale measurements block M0-S2. Costs additional review.
+2. S1 — Forge/Atlas: define extensible reviewed-assumption rules; test a second valid row and malformed steps. Tradeoff: review maintenance.
+3. S2 — Probe/Lens: test both pages offline and for accessibility; record observations and limitations separately. Browser coverage costs time.
+
+Route findings to Scribe, operational evidence to Anchor, reconciliation to Compass. Human decides; M0-02 remains inspection-only.</pre></details><details open><summary>Compass → owner · no approval recorded</summary><pre>NEXT Owner
+
+M0-04 remains open for human review; no approval or release is granted. M0-02 remains inspection-only.
+
+Controller results: Fifteen regression subcases failed on the original files; eight documentation tests passed with the candidate. These results do not establish browser behavior or cold-boot qualification.
+
+Static review findings, not executed checks:
+- Reviewed-step allowlisting restricts valid future assumptions.
+- E15 may accept stale measurements; require fresh synthetic trial provenance before M0-S2 decisions.
+- Traceability mapping is unchecked; the motion check can miss overriding CSS.
+- Static checks cannot establish browser network isolation or offline runtime behavior.
+
+Remaining checks: Have a human review assumption-step quality. Probe should verify traceability, fresh trial evidence, the full check suite and offline browser behavior. Lens should assess keyboard navigation, focus, screen-reader identification, zoom and reduced motion on both pages. Record observations and limitations separately.
+
+Send Sentinel’s findings to Scribe and operational evidence to Anchor. Repository guides and gate ownership were unavailable; confirm them before closure.</pre></details></section><section><h2>What changed in ForgeMind</h2>
+<p>Previously, a meaningless verification step such as “banana” could pass. The candidate checks each assumption against a reviewed action and observable result. E15 now compares the recorded synthetic worker trial against 2 GiB and 60 seconds. Its status remains ASSUMED.</p>
+<p>Both pages now print the evidence ID beside each entry. The first architecture entry reads [E21] even though it appears before [E1]. The checks also reject misleading nested evidence and an empty self-closing title that could hide the page in a browser.</p>
+<p>Forge chose one of twelve permitted combinations. The local controller generated the three-file change from reviewed templates and ran the tests. The model could neither write arbitrary code nor apply changes. After independent checks, Codex copied the candidate into the local working tree.</p>
+<ul><li>15 failing subcases on the baseline. All eight focused tests passed after remediation. The full suite passed in rehearsal and in place, 17 + 112 = 129.</li>
+<li>Offline Chromium verified 38 entries and 47 links per page, keyboard navigation and Back, pause, live animation, reduced motion and reflow down to 320 pixels. No remote request was observed. All seven captured map states rendered correctly.</li>
+<li>Six controller tests and six host denial scenarios passed locally. The host checks simulate restricted conditions. The live run exercised the successful path.</li></ul>
+<p>Run <code>54425f2df943c1319a254272c15d0d24404bd60a344d93ee69de620c8ea7e703</code> · Candidate diff SHA-256 <code>691fe8151d0c8355c1918f1b1a12ffdc72c51832d58c92018c9ce548fba7000f</code></p></section>
+<section><h2>Why the map has more than six new entries</h2>
+<p>Each build had its own prompt. The journal preserves all 20 transfers, including the two development attempts.</p>
+<ol><li>1001 · Ten transfers including Lens and Scribe. Rejected because a conditional explanation could be interpreted as permission to dispatch.</li>
+<li>1002 · Four transfers. The controller stopped after Forge. The precise cause was not retained. No patch was applied.</li>
+<li>1003 · Six transfers. Only an exact dispatch can start a specialist. Invalid routes stop the run. The observer captured each revision before the next request. No manual forwarding was required.</li></ol></section>
+<section class="choice"><h2>Decision for the owner</h2>
+<p><strong>Recommendation · Accept this bounded workflow for supervised use only. Keep M0-04 open.</strong> Reuse the local recordings for further review to avoid extra Copilot requests. An alternative is to defer workflow acceptance until another task demonstrates wider routing. That gives stronger evidence of reuse but requires another reviewed scope and live run.</p>
+<p>Sentinel recommended holding product closure. The manual review still needs VoiceOver, actual 400% zoom and a check that each action is meaningful. Require a fresh, attributable trial before relying on E15. Review task traceability directly and keep browser checks alongside the static tests because CSS can override motion. New assumptions require reviewed test updates.</p>
+<p>The responses above reflect each agent’s view at the time. The controller supplied scoped role guidance. The full suite and browser checks ran separately afterward. No offline runtime qualification, printer access, release or M0-02 change is covered. The existing 2.1.9 release remains current.</p></section><footer>Shared Copilot · Local validation record · Read only · No approval is recorded by viewing this file.</footer></html>

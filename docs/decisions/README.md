@@ -36,3 +36,5 @@ Review snapshots are advisory. Use the internal 2.0.7 controller for the single 
 [DEC-0012 v02 · Walk 2.1.8 released for supervised local orchestration](DEC-0012_2026-12-28_walk-218-orchestration_v02.html) · [Manual](../MAN-0005_2026-12-28_walk-2.1.8-user-manual_v01.html) · [Manifest](../validation/Walk-2.1.8-release.json). One owner approval on 28 December 2026. ForgeMind M0-02 remains on hold and inspection-only. Revision 01 is the historical brief.
 
 [DEC-0013 · Walk 2.1.9 supervised orchestration and tracking](DEC-0013_2026-12-29_walk-219-release_v01.html) · [Manual](../MAN-0006_2026-12-29_walk-2.1.9-user-manual_v01.html)
+
+[DEC-0014 · Walk 2.1.10 dynamic orchestration and tracking](DEC-0014_2026-12-30_walk-2110-release_v01.html) · [Manual](../MAN-0007_2026-12-30_walk-2.1.10-user-manual_v01.html)
