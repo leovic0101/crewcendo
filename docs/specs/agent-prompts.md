@@ -1,6 +1,10 @@
 # Shared Copilot · Agent prompt guide
 
-Walk 2.1.8 · 28 December 2026 · [Interactive guide](../GDE-0004_2026-12-28_shared-agent-prompts_v01.html)
+Walk 2.1.9 · 29 December 2026 · [User manual](../MAN-0006_2026-12-29_walk-2.1.9-user-manual_v01.html)
+
+The fixed M0-04 review used Local → Ask → GPT-6.1 Terra and `@walkmap M0-04`. It has been accepted for orchestration and tracking only. Inspect the completed run in the manual. Do not resubmit it. The general picker remains manual.
+
+Previous guide · Walk 2.1.8 · 28 December 2026 · [Interactive guide](../GDE-0004_2026-12-28_shared-agent-prompts_v01.html)
 
 Open the correct workspace, start a fresh Copilot Chat, choose a role in the agent picker and paste a prompt. Replace bracketed fields. Verify attachments. Use only approved development context. Never paste secrets, private reports, credentials or real designs. The prompts below grant no new permissions.
 

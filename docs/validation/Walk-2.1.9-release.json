@@ -1,0 +1,46 @@
+{
+  "version": "2.1.9",
+  "build": "2.1.902",
+  "date": "2026-12-29",
+  "status": "released",
+  "approval": "I formally accept Walk 2.1.9 for supervised orchestration and automatic handoff tracking.",
+  "source": "Explicit owner approval in project conversation",
+  "decision": "decisions/DEC-0013_2026-12-29_walk-219-release_v01.html",
+  "manual": "MAN-0006_2026-12-29_walk-2.1.9-user-manual_v01.html",
+  "validation": "validation/VAL-0026_2026-12-29_walk-219-m004_v01.html",
+  "run": "9eced73a163e",
+  "model": "copilot/gpt-6.1-terra",
+  "revisions": [
+    "05e9e908edd7",
+    "cdf256370c53",
+    "ec2114de05b6",
+    "624df93f9406"
+  ],
+  "scope": "Fixed supervised M0-04 static review and automatic handoff tracking only",
+  "limits": [
+    "M0-04 open for remediation",
+    "M0-02 inspection only, on hold",
+    "No deployment or device authority",
+    "Run paused"
+  ],
+  "controller_sha256": "277a7b734cee988a9f58af175a9ca4300f9bb6e62cc913d02c427ddb1578914c",
+  "vsix_sha256": "4c5913e6138ead4fa650a2c05fe3d95614ec3819571645fa2021760859377b91",
+  "sha256": {
+    "docs/MAN-0006_2026-12-29_walk-2.1.9-user-manual_v01.html": "20fd2e0499488471348576c0b6222131a7c106a2f1de3c0a0b971374a94a9002",
+    "docs/decisions/DEC-0013_2026-12-29_walk-219-release_v01.html": "022f3bc93886f6d579b7d3a168a8ecf8ac695056585a108afa9b91cee8ef7e97",
+    "docs/validation/VAL-0026_2026-12-29_walk-219-m004_v01.html": "49ca33f7e87564726b22606f56a94ec70235098ef943f8887543161146a48270",
+    "docs/specs/walk-2.1.9.md": "43be6dd148637a3206639268e504299038f79b47f15edd4f32b676aef3382088",
+    "behavioral-tests/walk-2.1.9-map/browser.cjs": "13f22c5553820987eaf4743073d8dd7155448ca64e8ed04ab82a44c949a859d6",
+    "behavioral-tests/walk-2.1.9-map/controller.py": "f896664ea1cb0f638e5879ee12f81f23e177f1544e7282b47f10761f544b722c",
+    "behavioral-tests/walk-2.1.9-map/extension.js": "044d986e0444019b9f92f67307457477fcb937dfd6f072e2c4d9e8660f018e9d",
+    "behavioral-tests/walk-2.1.9-map/inputs.json": "ace59b3b8d01b4ff4680c09ba62cdfa7328a8ebe5e6026f07aedd3b8f055ab2c",
+    "behavioral-tests/walk-2.1.9-map/package.json": "929f4bcc6e027d8668ac60568dbddd7e94a4e6a9186df13e10f5a3c2c64ef5cf",
+    "behavioral-tests/walk-2.1.9-map/permit.py": "48110dfa061bd98978ae1539540405ce15f8b0d1a4e76e2c932d1485fd7b0ef4",
+    "behavioral-tests/walk-2.1.9-map/report.py": "798ef1c51f1f75ed9b1c0be4faf1eea2919d690d72fdc26e67ee1ea064183c3d",
+    "behavioral-tests/walk-2.1.9-map/reproduce.py": "05b97e3eb730665d9978ef5b7fc0f5965363f82e12eadfc501c72c55907134e2",
+    "behavioral-tests/walk-2.1.9-map/setup219.py": "3215b434467829a9d411cac4a6e20e3c572160b0951692b0494911710a98ab6f",
+    "behavioral-tests/walk-2.1.9-map/test_219.py": "5a69e0b78586b8c6c35f6e4262dd3f42690fd8b5e06d7eaf194489f79ea8cc47",
+    "behavioral-tests/walk-2.1.9-map/test_host.cjs": "ad8b72e81022b4a9bee66832793e34794c414682735b6e22d6960ae3bf77f766",
+    "behavioral-tests/walk-2.1.9-map/verify219.py": "048e7ca1afacfc7bbbe34ef820c191949493c52f3edbcbecc571e733bcac0151"
+  }
+}
