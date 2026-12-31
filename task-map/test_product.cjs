@@ -20,11 +20,16 @@ for(const root of process.argv.slice(4)){
    assert((await p.innerText('#dg-focus')).includes('Requires\nNone'));
    await p.focus('#dg-risk');await p.keyboard.press('Enter');
    const isCrew=graph.features.some(x=>x.id==='MAP');
-   assert((await p.innerText('#dg-focus')).includes(isCrew?'5 unfinished downstream':'3 unfinished downstream'));
+   const released=isCrew&&graph.features.find(x=>x.id==='F9').status==='Accepted';
+   assert((await p.innerText('#dg-focus')).includes(released?'4 unfinished downstream':isCrew?'5 unfinished downstream':'3 unfinished downstream'));
    await p.click('#dg-current');
-   assert.equal(await p.locator('.dg-card[aria-pressed=true]').getAttribute('data-key'),isCrew?(graph.features.find(x=>x.id==='MAP').status==='Accepted'?'F9':'MAP'):'P4');
+   assert.equal(await p.locator('.dg-card[aria-pressed=true]').getAttribute('data-key'),released?'F10':isCrew?(graph.features.find(x=>x.id==='MAP').status==='Accepted'?'F9':'MAP'):'P4');
    await p.locator('#dg-focus button').first().click();
-   assert.equal(await p.locator('.dg-card[aria-pressed=true]').getAttribute('data-key'),isCrew?'F8':'P3');
+   assert.equal(await p.locator('.dg-card[aria-pressed=true]').getAttribute('data-key'),released?'F9':isCrew?'F8':'P3');
+   if(released){
+    await p.locator('#dg-focus button').first().click();
+    assert.equal(await p.locator('.dg-card[aria-pressed=true]').getAttribute('data-key'),'F8');
+   }
    if(isCrew)assert.equal(await p.locator('#dg-focus .dg-row').last().locator('button').count(),2);
   }
   if(await p.locator('#search').count()){

@@ -8,11 +8,19 @@
 
 [Executive summary](docs/executive-summary.html) · Purpose, team responsibilities, human decisions and long-term direction.
 
-## Current release · Walk 2.1.14
+## Current release · Walk 2.1.15
+
+**Build 2.1.1504 · 31 December 2026** · Supervised independent test execution in isolation. Probe initiated the protected suite on two blind samples. The unchanged engine passed all eight checks twice. Both repeats caught two scoring differences in a private copy.
+
+[User manual](docs/crewcendo-manual.html) · [Replay guide](docs/specs/walk-2.1.15.md) · [Acceptance](docs/decisions/DEC-0019_2026-12-31_walk-2115-release_v01.html) · [Release checks](docs/validation/VAL-0035_2026-12-31_walk-2115-release_v01.html) · [Manifest](docs/validation/Walk-2.1.15-release.json)
+
+Run `647a53831509` is complete and locked. Use the offline audit for replay. F10 is proposed. No automated repairs or deployment are authorized. **PromptQuest remains open for family playtesting.**
+
+## Previous release · Walk 2.1.14
 
 **Released 31 December 2026 · Build 2.1.1401** · Interactive dependency maps and synchronized project documents. Start with the [feature map](docs/feature-map.html). Select F8 to see the branches, then select F9 to see how many proposed and paused features depend on it. The [roadmap](docs/roadmap.html) uses the same plan.
 
-[User manual](docs/crewcendo-manual.html) · [Template guide](docs/project-documentation.html) · [Release notes](docs/specs/walk-2.1.14.md) · [Decision](docs/decisions/DEC-0018_2026-12-31_walk-2114-release_v01.html) · [Release manifest](docs/validation/Walk-2.1.14-release.json)
+[Archived manual](docs/MAN-0011_2026-12-31_walk-2.1.14-user-manual_v01.html) · [Template guide](docs/project-documentation.html) · [Release notes](docs/specs/walk-2.1.14.md) · [Decision](docs/decisions/DEC-0018_2026-12-31_walk-2114-release_v01.html) · [Release manifest](docs/validation/Walk-2.1.14-release.json)
 
 The four feature diagrams are standard in new projects. The task map appears with the first saved backlog. Compass checks documentation, tests, validation and security before and after the owner decision. PromptQuest remains open for family playtesting. No additional agent permissions were granted.
 

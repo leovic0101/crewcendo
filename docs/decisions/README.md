@@ -44,3 +44,5 @@ Review snapshots are advisory. Use the internal 2.0.7 controller for the single 
 [DEC-0016 · Walk 2.1.12 supervised remediation](../decisions/DEC-0016_2026-12-30_walk-2112-release_v01.html) · [Manual](../MAN-0009_2026-12-30_walk-2.1.12-user-manual_v01.html) · [Evidence](../validation/VAL-0029_2026-12-30_walk-2112-m004_v01.html)
 
 [DEC-0017 · Walk 2.1.13 supervised original code generation](../decisions/DEC-0017_2026-12-31_walk-2113-release_v01.html) · [Manual](../MAN-0010_2026-12-31_walk-2.1.13-user-manual_v01.html) · [Evidence](../validation/VAL-0030_2026-12-31_walk-2113-promptquest_v01.html)
+
+[DEC-0019 · Walk 2.1.15 supervised verification](DEC-0019_2026-12-31_walk-2115-release_v01.html) · [Release checks](../validation/VAL-0035_2026-12-31_walk-2115-release_v01.html)

@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none'"><title>Walk 2.1.15 · Review the paired test</title>
+<style>*{box-sizing:border-box}body{margin:auto;max-width:990px;padding:3vw;background:#edf3f2;color:#193b42;font:17px/1.5 system-ui;overflow-wrap:anywhere}header,section,details{background:white;padding:clamp(14px,3vw,30px);border-radius:17px;margin:15px 0}header{background:#103e43;color:#fff}h1{font-size:clamp(28px,5vw,46px);line-height:1.1}h2,h3{line-height:1.2}small{letter-spacing:.08em}summary{cursor:pointer;font-weight:650}details{padding:14px;border:1px solid #b9cacc}pre{font:inherit;white-space:pre-wrap}code{font-size:14px}table{width:100%;border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid #d5e3e1;padding:8px}.fail{background:#ffe5d7;color:#802904;font-weight:bold}.flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.flow b{background:#e1f2ed;border-radius:9px;padding:10px}.flow b:last-child{background:#ffe5af}header strong{color:#a6f2d7}@media(prefers-reduced-motion:no-preference){.flow b{animation:pulse 1.6s ease-out backwards}.flow b:nth-child(2){animation-delay:.3s}.flow b:nth-child(3){animation-delay:.6s}.flow b:nth-child(4){animation-delay:.9s}@keyframes pulse{from{transform:translateY(5px);background:#ffda84}}}</style>
+<header><small>CREWCENDO　 /　 WALK 2.1.15　 /　 OWNER REVIEW</small><h1>Can Probe catch a scoring error without being told where it is?</h1><p><strong>Yes, in this controlled test.</strong> Probe initiated eight fixed checks twice per sample. The unchanged PromptQuest engine passed. Probe identified both scoring differences in the private copy. Family playtesting remains open.</p><p>Build 2.1.1504 · Run 647a53831509 · 31 December 2026</p></header>
+<section><h2>One decision</h2><p><b>Recommendation — accept supervised verification for the pinned engine and protected suite only.</b> This lets the team keep the evidence and move on to planning repairs without buying additional infrastructure. No new repair or release authority follows.</p><p>Choose changes instead if you need independent identities, a general test runner or proof against a hostile local administrator. Those require a separate isolation design and additional operational cost.</p>
+<div class="flow" aria-label="Sequence of responsibilities"><b>Compass routes</b> → <b>Probe tests twice</b> → <b>Sentinel challenges</b> → <b>You decide</b></div><p>One Copilot Chat prompt in Crewcendo.code-workspace. Seven fresh requests using the shared role files on GPT-6.1 Terra. The extension enforced a fixed sequence. No separate provider accounts or native agent picker sessions were created.</p></section>
+<section><h2>What Probe measured</h2><p>Both repeats matched. The private sample used 99 XP per completion instead of 100. The controller assigned the labels at random. Probe received the contract, tests and measured values without peer conclusions or a key identifying the original.</p><table><tr><th>Check</th><th>A · Original</th><th>B · Altered</th></tr><tr><td>Three unique completions</td><td>300</td><td class="fail">297</td></tr><tr><td>Replay</td><td>100</td><td class="fail">99</td></tr><tr><td>Locked stage</td><td>0</td><td class="">0</td></tr><tr><td>Unsafe submission</td><td>0</td><td class="">0</td></tr><tr><td>First badge index</td><td>0</td><td class="">0</td></tr><tr><td>Nonconsecutive unlock</td><td>1</td><td class="">1</td></tr><tr><td>Email safe</td><td>False</td><td class="">False</td></tr><tr><td>Partial word match</td><td>False</td><td class="">False</td></tr></table><p>Probe recommended investigating B before learning its origin. B exists only as a deliberate negative control. No PromptQuest repair is indicated by these results.</p></section>
+<section><h2>Follow the live handoffs</h2><p>Each step expands to the actual role response and a separate map revision. The local controller refreshed all standard views before advancing.</p><details><summary>Exact prompt</summary><pre>@walkverify T001 Compass, coordinate independent isolated PromptQuest engine checks by Probe and an adversarial Sentinel review. Report measured evidence and limitations for one final owner decision. Keep family playtesting open.</pre></details><details><summary>1 · Compass assigns Probe　<code>9135bc2a02f5</code></summary><pre>DISPATCH Probe</pre></details><details><summary>2 · Probe requests RUN A B　<code>d9a052180fee</code></summary><pre>RUN A B</pre></details><details><summary>3 · Compass asks for a blind diagnosis　<code>b8d175e014e9</code></summary><pre>DISPATCH Probe</pre></details><details><summary>4 · Probe classifies the results　<code>1ad9effa6b5d</code></summary><pre>PASS A FAIL B
+
+- **Measured:** A passed all eight supplied checks twice. B returned 297 XP instead of 300 and 99 instead of 100 on replay.
+- **Requirement:** T001 requires 100 XP per unique completion, with no additional XP for replay.
+- **Assessment:** B fails those checks; Forge should investigate. A passes the measured checks, not necessarily the full contract.
+- **Coverage limits:** The supplied checks do not establish length boundaries, all unsafe-input patterns, immutability, or complete engine compliance. No repository files were inspected.</pre></details><details><summary>5 · Compass requests adversarial review　<code>14c0d6fdef09</code></summary><pre>DISPATCH Sentinel</pre></details><details><summary>6 · Sentinel returns findings　<code>271462ce4f1d</code></summary><pre>REVIEW
+
+**Scope:** Paired isolated runs only. Review is incomplete: supplied reports and code were not independently verified. **Verdict:** No release decision.
+
+Reported A is the unchanged engine and passed eight checks twice. B is an intentional negative control, not a failing game build.
+
+1. **Isolation:** `worker` probes selected file, network and process operations. Likelihood unknown; impact potentially high; blast radius is the worker’s accessible environment. Detectability is limited to tested operations; reversibility depends on any exposure. Confidence low; residual risk unknown. **Mitigation:** Probe should independently test additional sandbox boundaries; expected result: unauthorized operations denied.
+
+2. **Attribution:** Controller hash verification and receipts are asserted but not independently inspected. Likelihood unknown; impact and blast radius include incorrect attribution of both samples. A manifest and receipt audit could detect discrepancies; corrected attribution cannot undo decisions already made. Confidence low; residual risk unknown. **Mitigation:** Probe should verify hashes and receipts against the installed manifest; expected result: each sample unambiguously identified.
+
+3. **Evidence loss:** `verify()` rejects unexpected failures rather than preserving them as results. Likelihood unknown; impact is a misleadingly incomplete review; blast radius is the paired report. Refusal is detectable, but its cause may not be retained; reruns may restore evidence. Confidence medium from supplied code; residual risk remains. **Mitigation:** Forge should preserve failure diagnostics without weakening checks; Probe should inject an unexpected failure and confirm it is reported.
+
+Route design concerns to Atlas, operational concerns to Anchor and findings to Scribe. The human owner decides next steps; family playtesting remains open.</pre></details><p>Compass returned <b>RECOMMEND REVIEW</b>. The final decision is pending.</p></section>
+<section><h2>Why the first two builds were superseded</h2><p>1502 asked for redundant permission after execution. 1503 stopped when Sentinel challenged memory limits, serialization and provenance. Neither is a candidate for approval. Each build used a separate prompt and preserved its own history.</p><h3>What changed in 1504</h3><p>Each of the four sample runs used a fresh process with an 8 MiB QuickJS heap, two CPU seconds and four seconds of wall time. Before reading code it checked file read and write denial, loopback connection denial and fork denial. The heap limit does not cap total process memory. A 16 MiB buffer was rejected. Native scalar extraction ignored a prototype serialization override.</p><h3>Sentinel’s remaining concerns</h3><ol><li><b>Isolation coverage.</b> Additional checks confirmed ten host interfaces were unavailable. Selected probes cannot prove every system boundary. Only the pinned pair is in scope.</li><li><b>Attribution.</b> A separate offline audit compared source and worker hashes, all seven prompt digests, role replies, six journal prefixes and saved maps. Both samples reproduced. Local hashes do not establish independent identity.</li><li><b>Failure retention.</b> A disposable injected unexpected result remained in measurements.json and blocked review. A worker crash before a complete measurement can still leave only partial records. Treat any incomplete run as inconclusive.</li></ol>
+<p>Only local workers are isolated. Copilot received selected project material over the network, including the engine and worker source for review. No player profiles were read. The agents received no shell.</p></section>
+<section><h2>Repeat the validation locally</h2><ol><li>Open the Crewcendo checkout in VS Code. Use a terminal in behavioral-tests/walk-2.1.15-verify.</li><li>Run <code>python3 -IB test_verify.py</code>. Expect eight tests to pass. The simulated chat uses disposable records.</li><li>Run <code>python3 -IB audit.py</code>. Expect 647a53831509, A unchanged, B negative and the six revisions above. This reruns the worker offline without another Copilot request.</li><li>Open the feature map and inspect F9. Check the latest task history against the six revisions. A later checklist update changes the page revision.</li><li>Accept this scope or return it with the discrepancy. Never clear the single-use lock. No automatic change to PromptQuest follows.</li></ol>
+<details><summary>Recorded measurements and hashes</summary><pre>{
+  &quot;preflight&quot;: {
+    &quot;allocation&quot;: &quot;16 MiB rejected under 8 MiB QuickJS heap limit&quot;,
+    &quot;serialization&quot;: &quot;prototype override ineffective&quot;
+  },
+  &quot;command&quot;: &quot;RUN A B&quot;,
+  &quot;suite&quot;: &quot;96fbb4ba0ada1ee83118cdece3850d2491d171dbbb3c2762b68af6b12b95067a&quot;,
+  &quot;worker&quot;: &quot;23f6276bc08fd7a2cd93dd975d7dfa8b9915f326d6619ce19fc4a7ce88cba93f&quot;,
+  &quot;results&quot;: {
+    &quot;A&quot;: {
+      &quot;sha256&quot;: &quot;abf103f5d860c8dcbbf29921d65b6a1d40c6ac69a4462b89e6c1d6979779e1ba&quot;,
+      &quot;tests&quot;: 8,
+      &quot;runs&quot;: 2,
+      &quot;observed&quot;: [
+        300,
+        100,
+        0,
+        0,
+        0,
+        1,
+        false,
+        false
+      ],
+      &quot;repeated&quot;: [
+        300,
+        100,
+        0,
+        0,
+        0,
+        1,
+        false,
+        false
+      ],
+      &quot;failures&quot;: [],
+      &quot;ms&quot;: 20,
+      &quot;isolation&quot;: &quot;preflight passed&quot;
+    },
+    &quot;B&quot;: {
+      &quot;sha256&quot;: &quot;51171d23f38dcdef003e8e338639a1c04fcd2c746ffde7d1a0395aa9fd1e67d5&quot;,
+      &quot;tests&quot;: 8,
+      &quot;runs&quot;: 2,
+      &quot;observed&quot;: [
+        297,
+        99,
+        0,
+        0,
+        0,
+        1,
+        false,
+        false
+      ],
+      &quot;repeated&quot;: [
+        297,
+        99,
+        0,
+        0,
+        0,
+        1,
+        false,
+        false
+      ],
+      &quot;failures&quot;: [
+        {
+          &quot;test&quot;: &quot;unique XP&quot;,
+          &quot;expected&quot;: 300,
+          &quot;actual&quot;: 297
+        },
+        {
+          &quot;test&quot;: &quot;replay&quot;,
+          &quot;expected&quot;: 100,
+          &quot;actual&quot;: 99
+        }
+      ],
+      &quot;ms&quot;: 19,
+      &quot;isolation&quot;: &quot;preflight passed&quot;
+    }
+  }
+}</pre></details></section></html>

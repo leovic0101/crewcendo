@@ -1,0 +1,39 @@
+{
+  "basis": "dd7bd55aeece79cb9feca977ca03164811bafb750d137f994c25a56a4a6d3276",
+  "blockers": [],
+  "tests": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Eight local tests and paired execution replay passed.",
+    "path": "docs/validation/VAL-0034_2026-12-31_walk-2115-isolation_v01.html",
+    "sha256": "74c1afdcd3278f07450d3858c965b4e3db74008179c52709ea8adf2931637cc2"
+  },
+  "validation": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Seven live requests, six verified receipts and four sample runs. The seeded control failed exactly two checks twice.",
+    "path": "docs/validation/VAL-0034_2026-12-31_walk-2115-isolation_v01.html",
+    "sha256": "74c1afdcd3278f07450d3858c965b4e3db74008179c52709ea8adf2931637cc2"
+  },
+  "security": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Sentinel reviewed the fixed verification path. Heap, serialization, interface denial, integrity and unexpected-result checks passed for this scope.",
+    "path": "docs/validation/VAL-0034_2026-12-31_walk-2115-isolation_v01.html",
+    "sha256": "74c1afdcd3278f07450d3858c965b4e3db74008179c52709ea8adf2931637cc2"
+  },
+  "documentation": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "VAL-0034 records the decision, boundaries, failed attempts and offline replay. Shared diagrams refreshed. Prior release manual remains tied to 2.1.14.",
+    "path": "docs/validation/VAL-0034_2026-12-31_walk-2115-isolation_v01.html",
+    "sha256": "74c1afdcd3278f07450d3858c965b4e3db74008179c52709ea8adf2931637cc2"
+  },
+  "acceptance": {
+    "by": "Project owner",
+    "basis": "dd7bd55aeece79cb9feca977ca03164811bafb750d137f994c25a56a4a6d3276",
+    "result": "accepted",
+    "path": "docs/decisions/DEC-0019_2026-12-31_walk-2115-release_v01.html",
+    "sha256": "e219a00b7e796d9ec857b5f8a5ea3f09e54ca71c4108f5262dc78e3cda5d8ff8"
+  }
+}

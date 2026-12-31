@@ -251,13 +251,27 @@
       "story": "I want a verifier to run protected tests against a staged candidate.",
       "proof": "Demonstrate a failing case and an unchanged passing control in an isolated environment.",
       "owner": "Probe",
-      "tasks": [],
+      "tasks": [
+        "025-independent-verification"
+      ],
       "depends": [
         "F8"
       ],
-      "state": "Proposed",
+      "state": "Track",
       "evidence": "",
-      "next": "Define a safe test runner and a reproducible failure case. No execution authority is implied."
+      "next": "Review Probe’s isolated test evidence and Sentinel’s findings.",
+      "files": [
+        "behavioral-tests/walk-2.1.15-verify/extension.js",
+        "behavioral-tests/walk-2.1.15-verify/controller.py",
+        "behavioral-tests/walk-2.1.15-verify/permit.py",
+        "behavioral-tests/walk-2.1.15-verify/worker.c",
+        "behavioral-tests/walk-2.1.15-verify/runner.py",
+        "behavioral-tests/walk-2.1.15-verify/inputs.json",
+        "behavioral-tests/walk-2.1.15-verify/setup.py",
+        "behavioral-tests/walk-2.1.15-verify/package.json",
+        "behavioral-tests/walk-2.1.15-verify/test_verify.py",
+        "behavioral-tests/walk-2.1.15-verify/audit.py"
+      ]
     },
     {
       "id": "F10",
