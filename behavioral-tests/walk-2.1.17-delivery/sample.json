@@ -1,0 +1,74 @@
+[
+  {
+    "task": "DEMO",
+    "state": "progress",
+    "to": "Forge",
+    "done": "Add a printable timetable.",
+    "evidence": "Fictional example 1",
+    "next": "Inspect the next example",
+    "from": "Compass"
+  },
+  {
+    "task": "DEMO",
+    "state": "progress",
+    "to": "Compass",
+    "done": "Prepared a draft layout for the sample timetable.",
+    "evidence": "Fictional example 2",
+    "next": "Inspect the next example",
+    "from": "Forge"
+  },
+  {
+    "task": "DEMO",
+    "state": "progress",
+    "to": "Probe",
+    "done": "Check weekday labels and page breaks.",
+    "evidence": "Fictional example 3",
+    "next": "Inspect the next example",
+    "from": "Compass"
+  },
+  {
+    "task": "DEMO",
+    "state": "progress",
+    "to": "Compass",
+    "done": "Found one clipped column in the example.",
+    "evidence": "Fictional example 4",
+    "next": "Inspect the next example",
+    "from": "Probe"
+  },
+  {
+    "task": "DEMO",
+    "state": "progress",
+    "to": "Probe",
+    "done": "Recheck the narrower sample layout.",
+    "evidence": "Fictional example 5",
+    "next": "Inspect the next example",
+    "from": "Compass"
+  },
+  {
+    "task": "DEMO",
+    "state": "progress",
+    "to": "Compass",
+    "done": "Checked the second layout independently. All five weekdays fit.",
+    "evidence": "Fictional example 6",
+    "next": "Inspect the next example",
+    "from": "Probe"
+  },
+  {
+    "task": "DEMO",
+    "state": "progress",
+    "to": "Sentinel",
+    "done": "Review the sample for risks.",
+    "evidence": "Fictional example 7",
+    "next": "Inspect the next example",
+    "from": "Compass"
+  },
+  {
+    "task": "DEMO",
+    "state": "progress",
+    "to": "Compass",
+    "done": "Confirm accessibility before adopting the layout.",
+    "evidence": "Fictional example 8",
+    "next": "Decision left open",
+    "from": "Sentinel"
+  }
+]

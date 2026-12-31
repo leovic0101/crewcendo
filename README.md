@@ -8,13 +8,21 @@
 
 [Executive summary](docs/executive-summary.html) · Purpose, team responsibilities, human decisions and long-term direction.
 
-## Current release · Walk 2.1.16
+## Current release · Walk 2.1.17
+
+**Build 2.1.1709 · 31 December 2026** · Supervised local delivery of Handoff Lens. Open the [offline viewer](apps/handoff-lens/Handoff-Lens.html) from a local checkout, or use the [ZIP](apps/handoff-lens/Handoff-Lens.zip) and [installation guide](docs/specs/walk-2.1.17.md). Select Probe in the example to see four handoffs.
+
+[User manual](docs/crewcendo-manual.html) · [Interactive review](docs/decisions/DEC-0021_2026-12-31_walk-2117-handoff-lens_v01.html) · [Owner acceptance](docs/decisions/DEC-0022_2026-12-31_walk-2117-release_v01.html) · [Release checks](docs/validation/VAL-0038_2026-12-31_walk-2117-release_v01.html) · [Manifest](docs/validation/Walk-2.1.17-release.json)
+
+Compass requested changes. The owner accepted the unchanged package after additional local verification. Run `e22aa791661b` is locked. Use the offline audit for replay. The next proposal is F12, repeating the workflow in a second project under separately reviewed permissions. **PromptQuest remains open for family playtesting.**
+
+## Previous release · Walk 2.1.16
 
 **Build 2.1.1603 · 31 December 2026** · Compass coordinated a single private repair by Forge, a blind isolated retest by Probe and Sentinel’s adversarial review. Eight verified transfers led to one owner decision. The fixed sample passed all eight checks twice.
 
-[User manual](docs/crewcendo-manual.html) · [Replay guide](docs/specs/walk-2.1.16.md) · [Acceptance](docs/decisions/DEC-0020_2026-12-31_walk-2116-release_v01.html) · [Release checks](docs/validation/VAL-0037_2026-12-31_walk-2116-release_v01.html) · [Manifest](docs/validation/Walk-2.1.16-release.json)
+[Archived manual](docs/MAN-0013_2026-12-31_walk-2.1.16-user-manual_v01.html) · [Replay guide](docs/specs/walk-2.1.16.md) · [Acceptance](docs/decisions/DEC-0020_2026-12-31_walk-2116-release_v01.html) · [Release checks](docs/validation/VAL-0037_2026-12-31_walk-2116-release_v01.html) · [Manifest](docs/validation/Walk-2.1.16-release.json)
 
-Run `653ea1b080ce` is locked. Replay locally with the original private records. The release covers one controlled scoring regression. General editing and deployment remain outside scope. **PromptQuest remains open for family playtesting.** F11 is proposed for fresh-install verification and a unified review package.
+Run `653ea1b080ce` is locked. Replay locally with the original private records. The release covers one controlled scoring regression. General editing and deployment remain outside scope. **PromptQuest remains open for family playtesting.** F11 followed in 2.1.17. Replay of 2.1.16 requires its original checkout.
 
 ## Previous release · Walk 2.1.15
 

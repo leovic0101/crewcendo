@@ -1,0 +1,1 @@
+found && (all || (both && (sender || receiver)) || (incoming && receiver) || (outgoing && sender))

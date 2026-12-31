@@ -48,3 +48,5 @@ Review snapshots are advisory. Use the internal 2.0.7 controller for the single 
 [DEC-0019 · Walk 2.1.15 supervised verification](DEC-0019_2026-12-31_walk-2115-release_v01.html) · [Release checks](../validation/VAL-0035_2026-12-31_walk-2115-release_v01.html)
 
 [DEC-0020 · Walk 2.1.16 supervised repair and retest](DEC-0020_2026-12-31_walk-2116-release_v01.html) · [Release checks](../validation/VAL-0037_2026-12-31_walk-2116-release_v01.html)
+
+[DEC-0021 · Handoff Lens review](DEC-0021_2026-12-31_walk-2117-handoff-lens_v01.html) · [DEC-0022 · Walk 2.1.17 acceptance](DEC-0022_2026-12-31_walk-2117-release_v01.html) · [Release checks](../validation/VAL-0038_2026-12-31_walk-2117-release_v01.html)

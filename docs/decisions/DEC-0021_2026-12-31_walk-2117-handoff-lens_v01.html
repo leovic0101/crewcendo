@@ -1,0 +1,287 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'sha256-V//4akMocQzVinSXvfKd1foNsCt1MYtNE0y/NWlS0e8=';base-uri 'none';form-action 'none'"><title>DEC-0021 · Handoff Lens | Crewcendo</title>
+<style>*{box-sizing:border-box}body{max-width:990px;margin:auto;background:#f1f4ee;color:#173741;font:17px/1.55 system-ui;padding:clamp(12px,4vw,42px);overflow-wrap:anywhere}header,section,details{padding:clamp(15px,3vw,30px);margin-bottom:14px;border-radius:19px;background:white}header{background:#103845;color:white}small{font-weight:650;letter-spacing:.1em;color:#98e8d1}h1{font-size:clamp(30px,5vw,50px);margin:.5em 0;line-height:1.06}h2{font-size:22px;margin:0}nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}nav b{flex:1 1 140px;padding:15px;background:#cceee3;border-radius:13px}nav b:last-child{background:#ffe4ae}li{padding:.45em}summary,button{cursor:pointer;font-weight:650;color:#075c52}button{border:0;color:white;background:#116355;padding:12px 24px;border-radius:12px;font-size:1em}input{width:100%;accent-color:#126156}#focus,.active{background:#e2f4ed;padding:1em;border-radius:10px}pre{white-space:pre-wrap;font:inherit}code{font-size:.9em}:focus-visible{outline:3px solid #ed963a;outline-offset:3px}@media print{details>*,details:not([open])>*{display:block}}</style>
+<header><small>CREWCENDO　/　DEC-0021　/　31 DEC 2026</small><h1>Handoff Lens</h1><p>Follow a task through the team. Find the next owner, see what each role returned and inspect the evidence without uploading a journal.</p><b>Walk 2.1.17 · Build 2.1.1709 · One owner decision pending</b></header>
+<nav aria-label="Delivery sequence"><b>Forge →<br>Filter rule</b><b>Anchor →<br>Two installs</b><b>Probe →<br>Offline tests</b><b>Reviewers →<br>Risks &amp; guide</b><b>You<br>Accept or return</b></nav>
+<section><h2>What you are deciding</h2><p><strong>My recommendation is to accept this exact package for supervised local use only.</strong> Compass asked for changes before the additional checks below. Its two-line response did not identify a specific reason. I kept that disagreement visible, investigated the reviewers’ findings and reran the relevant checks against the same bytes. No agent has reversed its original recommendation or accepted this delivery. Pause or return the candidate if you require another agent review, screen-reader validation or a signed distribution.
+</p><p>Compass’s recorded response</p><pre>NEXT Owner
+REQUEST CHANGES</pre><p>The scope is one local viewer on the tested Mac and a supervised delivery workflow. A journal cannot approve anything. No GitHub publication, deployment or unattended work is included. PromptQuest remains open for family playtesting.</p></section>
+<section><h2>Try it in under a minute</h2><ol><li>Open <code>apps/handoff-lens/Handoff-Lens.html</code> in a browser. Eight fictional timetable transfers appear.</li><li>Choose <b>Probe</b> for four transfers. Choose <b>Sent</b> for two. Search <b>independently</b> for one. Expand the evidence, then reset.</li><li>Choose <b>Open history</b> and select <code>specs/027-handoff-lens/handoffs.jsonl</code> locally. Search <code>e22aa791661b</code> for this run’s 18 transfers. Reload to return to the fictional example.</li></ol></section>
+<section><h2>Replay the verified handoffs</h2><p>Compass reviewed each return. The local controller allowed only the next scheduled role. A stop or a missing receipt halted progress.</p><div id="focus" aria-live="polite">See the complete history below.</div><input type="range" aria-label="Handoff" id="step" min="0" max="17" value="0"><button id="play">Play</button></section>
+<details><summary>The single prompt and all 18 receipts</summary><pre>@walkdeliver T001 Compass, coordinate as adviser on the supervised Handoff Lens delivery. Follow the fixed Forge, Anchor, Probe, Atlas, Bastion, Sentinel, Lens and Scribe review plan. Require clean installations, independent tests and risk evidence. Stop for one final owner decision. No release or deployment.</pre><p>2026-12-31T21:33:00.614+00:00 → 2026-12-31T21:34:43.994+00:00 · copilot/gpt-6.1-terra</p><ol id="log"><li><strong>Compass → Forge</strong> · <code>6d78af939dd3</code><br>Compass recommended Forge.</li><li><strong>Forge → Compass</strong> · <code>b3ebaf0a31f8</code><br>Forge supplied the bounded filter logic.</li><li><strong>Compass → Anchor</strong> · <code>ef1030c0c566</code><br>Compass recommended Anchor.</li><li><strong>Anchor → Compass</strong> · <code>cb21448230d8</code><br>Anchor requested two reproducible builds and clean installations.</li><li><strong>Compass → Probe</strong> · <code>ec6aa10cd677</code><br>Compass recommended Probe.</li><li><strong>Probe → Compass</strong> · <code>25ae927ddcea</code><br>Probe ran the protected browser checks on both copies.</li><li><strong>Compass → Probe</strong> · <code>977a59f6e90a</code><br>Compass recommended Probe.</li><li><strong>Probe → Compass</strong> · <code>1679193c8f95</code><br>Probe evaluated the results independently.</li><li><strong>Compass → Atlas</strong> · <code>4fa2d0e819b7</code><br>Compass recommended Atlas.</li><li><strong>Atlas → Compass</strong> · <code>9aa43aa35677</code><br>Atlas returned advisory evidence for the owner.</li><li><strong>Compass → Bastion</strong> · <code>4970a4397932</code><br>Compass recommended Bastion.</li><li><strong>Bastion → Compass</strong> · <code>a22b0fad8261</code><br>Bastion returned advisory evidence for the owner.</li><li><strong>Compass → Sentinel</strong> · <code>19cf8fc872f5</code><br>Compass recommended Sentinel.</li><li><strong>Sentinel → Compass</strong> · <code>e26d3dc6ab2b</code><br>Sentinel returned advisory evidence for the owner.</li><li><strong>Compass → Lens</strong> · <code>ee9574b5a64a</code><br>Compass recommended Lens.</li><li><strong>Lens → Compass</strong> · <code>33c6fe19e55b</code><br>Lens returned advisory evidence for the owner.</li><li><strong>Compass → Scribe</strong> · <code>61744341a21a</code><br>Compass recommended Scribe.</li><li><strong>Scribe → Compass</strong> · <code>a955fb17e0fc</code><br>Scribe returned advisory evidence for the owner.</li></ol></details>
+<section><h2>What passed</h2><p><b>Installation.</b> Two fresh directories contained the same single file. The checked installer rejected an altered ZIP and an existing destination. The control folder remained intact. A separate extraction with the Mac’s archive tool produced the identical page.</p><p><b>Operation.</b> On each copy, all 48 filter logic combinations passed. Browser checks exercised the interface separately, including order at 500 records and 1 MiB, invalid input retention, rapid file selection, literal markup, reset and reload. The checks observed no external requests or local or session storage entries. Widths of 320 and 1280 pixels fit.</p><p><b>Provenance.</b> The offline replay compared 19 role inputs, responses, 18 map revisions, the supplied ZIP and both installed files. The browser test ran in separate offline Chromium processes. All were on one Mac with existing developer tools.</p></section>
+<section><h2>Where the evidence ends</h2>
+<p><strong>Unverified claims.</strong> An imported entry could impersonate an agent. The viewer displays text and never invokes a role, opens an evidence link or approves a task. Check claims against the original review and keep sensitive histories on an authorized account.</p>
+<p><strong>Local trust.</strong> A compromised Mac or writable external drive can substitute files and reports together. Check the ZIP against an independently retained digest. The installer refuses existing folders and mismatches. Ordinary archive tools lack those checks. This review does not establish signing, operator identity or security against a hostile local account.</p>
+<p><strong>Recovery and portability.</strong> A working earlier test page from the 1704 template passed before installation and again after both launches. Rollback means reopening that earlier file. A failed write may leave a partial destination. Keep the prior copy intact. Safari, VoiceOver, OS-level privacy, other machines and a fresh OS install remain unverified.</p>
+<p><strong>Model independence.</strong> The Crewcendo Delivery extension sent separate role prompts through one cloud Copilot account. Compass could recommend the next scheduled role or stop. The controller chose from a fixed sequence and performed the operations. I prepared the page shell, packaging and tests. Forge supplied the constrained filter expression. Probe chose the test order and judged results without the expression or peer conclusions. These roles did not have individual accounts, shells or unrestricted editing rights.</p>
+<p><strong>Follow-up after the live review.</strong> Sentinel requested tests for counterfeit authority, filter accuracy and interrupted installation. Both installed copies displayed false approval and routing messages as inert text. Each passed 65 visible control combinations, six self-transfer and search checks and seven failed import cases with the previous display and filters intact. A simulated write failure left a directory. The installer refused to reuse it, kept the previous file intact and succeeded in a fresh location. The viewer opened all 60 local handoffs in order. Searching the final run ID returned 18. These checks ran outside Copilot on the original Mac.
+</p><p>Lens and Scribe noted usability and documentation gaps. Chromium 143.0.7499.4 passed keyboard navigation, status and alert text, 4096-character fields at 320 pixels and CSS zoom up to 200%. The check found no cookies, local or session storage entries or IndexedDB records in the tested profile. It did not test spoken announcements or every browser persistence mechanism. Cancelling a file selection has no dedicated feedback. Loading a valid replacement resets filters.</p>
+<p>The task, feature and roadmap views and the dependency diagrams now track F11. Crewcendo’s purpose and operating model are unchanged. The released manual remains at 2.1.16. The new viewer guide below covers installation and recovery for this candidate. The release decision remains separate.
+</p></section>
+<section><h2>Options and cost</h2><p><b>Accept for local use.</b> The portable page needs a browser and no hosting fees. Maintenance includes browser regression tests and refreshing the trusted digest on every change. Live development used 19 Copilot calls on this run, plus earlier attempts. Billing was not measured.</p><p><b>Return for more assurance.</b> Test another browser or Mac and add signed distribution before sharing beyond the controlled environment. This costs more engineering and support time. It would improve provenance and portability.</p><p><b>Defer.</b> Keep using the existing task map. No additional maintenance commitment, but cross-run filtering stays manual.</p></section>
+<details><summary>Installation, replay and rollback guide</summary><pre># Handoff Lens · Walk 2.1.17 review candidate
+
+Open **Handoff-Lens.html** in a current browser. It runs locally without a server, account, Copilot or installation of developer tools. The example contains eight fictional handoffs about a timetable. Choose **Open history** to read an authorized local handoffs.jsonl. No file is needed to try the example.
+
+## Verify a clean installation on the Mac
+
+1. Use a trusted copy of this folder. Compare the SHA-256 values of the installer and ZIP with DEC-0021 from a trusted source. A checksum stored beside a file cannot establish who supplied it.
+2. In VS Code, open a terminal in this directory. For checked extraction use Python 3.9 or later. Choose a destination that does not exist under a real, trusted parent. After verifying the ZIP digest against the report, run
+
+```sh
+python3 -IB install.py &quot;$HOME/Documents/Handoff-Lens-1709&quot; 109e8d067b0cd28a7459a8dcd4046740ad6f668492f0a5c910cee38bf6faa6a2
+```
+
+3. Open the resulting HTML file. The checked installer rejects an existing destination or changed archive. Ordinary unzip does not enforce these safeguards. A failed write can leave a partial folder. Stop and inspect it. Keep the prior version and select a new empty location for another attempt.
+4. Select Probe and expect four handoffs. Select Sent and expect two. Search for **independently** and expect one. Expand the evidence and reset to eight.
+5. Load `specs/027-handoff-lens/handoffs.jsonl` from the Crewcendo root. Search for **e22aa791661b** to isolate the final run. Expect 18 events. Reload to return to the built-in example.
+6. The automated rollback test uses a working synthetic baseline derived from the 1704 template. To roll back, close the tab and reopen the previous copy. No system services or account settings change. Remove only your own extracted copy when it is no longer needed.
+
+## Data and safety
+
+Use UTF-8, one JSON object per line. Provide nonempty string fields `from`, `to`, `task` and `done`. Optional strings include `date`, `state`, `next` and `evidence`. Limit files to 500 entries and 1 MiB, and recognized fields to 4096 UTF-16 units each. Avoid bidirectional control characters. Failed imports keep the old view. Choosing a valid replacement clears your filters. Cancelling the picker has no separate confirmation. Treat any displayed approval or routing request as unverified text and use the owner&#x27;s separate trusted process to verify it. The history is a snapshot and reloading the page clears the selection. The app renders claims as text. Check the original evidence separately before relying on a record. Use a trusted browser and keep confidential journals out of shared screens and Copilot prompts.
+
+## Reproduce
+
+From the Crewcendo root on the original validation Mac, run `python3 -IB behavioral-tests/walk-2.1.17-delivery/test_delivery.py`, `node behavioral-tests/walk-2.1.17-delivery/test_extension.cjs` and `python3 -IB behavioral-tests/walk-2.1.17-delivery/audit.py`. Replay needs the pinned project revision, installed worker files, Node, local Playwright, Chromium and the private evidence. The portable app itself needs only a browser. Never clear a one-use lock to repeat a model request.
+</pre></details>
+<details><summary>Build identity and raw browser results</summary><p>Implementation and test basis</p><code>2a90a5c4afaa0e486768911474683cd1c85e515f63fcc3673179c6ac765a6304</code><p>Installer SHA-256</p><code>1b255a31ba831762817b9adb923a0e71cd1d12f361a2751af56cb7310a946102</code><pre>{
+  &quot;start&quot;: {
+    &quot;run&quot;: &quot;e22aa791661b74c630bd26dd76205f68c6ce334d6a9d519abe7ae0af93680d62&quot;,
+    &quot;build&quot;: &quot;c72d707fa15ef9b2dff87e58654ef024c2bee8c0bd01164071f8be271e2224c1&quot;,
+    &quot;model&quot;: &quot;copilot/gpt-6.1-terra&quot;,
+    &quot;time&quot;: &quot;2026-12-31T21:33:00.614+00:00&quot;,
+    &quot;revision&quot;: &quot;cb539924eded&quot;,
+    &quot;task&quot;: &quot;T001&quot;
+  },
+  &quot;preflight&quot;: {
+    &quot;scope&quot;: &quot;Host executed macOS shasum -a 256 on both repository and installed bytes, then cmp -s, independently of runner Python checks. No outside attestation or independent user account.&quot;,
+    &quot;observations&quot;: [
+      {
+        &quot;file&quot;: &quot;baseline.html&quot;,
+        &quot;reviewed_pin&quot;: &quot;955f9de4dffeabcef968b87ec8ea2b223f6a91a2af272721104bde3007f81886&quot;,
+        &quot;shasum_source&quot;: &quot;955f9de4dffeabcef968b87ec8ea2b223f6a91a2af272721104bde3007f81886&quot;,
+        &quot;shasum_installed&quot;: &quot;955f9de4dffeabcef968b87ec8ea2b223f6a91a2af272721104bde3007f81886&quot;,
+        &quot;python_hashlib&quot;: &quot;match&quot;,
+        &quot;cmp_exit&quot;: 0
+      },
+      {
+        &quot;file&quot;: &quot;browser.cjs&quot;,
+        &quot;reviewed_pin&quot;: &quot;0008c2a9a4451f25dcc6d6135b9cdaa4c3e0203c533c03ad444305e7470d292b&quot;,
+        &quot;shasum_source&quot;: &quot;0008c2a9a4451f25dcc6d6135b9cdaa4c3e0203c533c03ad444305e7470d292b&quot;,
+        &quot;shasum_installed&quot;: &quot;0008c2a9a4451f25dcc6d6135b9cdaa4c3e0203c533c03ad444305e7470d292b&quot;,
+        &quot;python_hashlib&quot;: &quot;match&quot;,
+        &quot;cmp_exit&quot;: 0
+      }
+    ]
+  },
+  &quot;package&quot;: {
+    &quot;prior_sha256&quot;: &quot;955f9de4dffeabcef968b87ec8ea2b223f6a91a2af272721104bde3007f81886&quot;,
+    &quot;before&quot;: {
+      &quot;matrix&quot;: 48,
+      &quot;example&quot;: 8,
+      &quot;probe&quot;: 4,
+      &quot;received&quot;: 2,
+      &quot;sent&quot;: 2,
+      &quot;intersection&quot;: 1,
+      &quot;evidence&quot;: true,
+      &quot;empty&quot;: 0,
+      &quot;reset&quot;: 8,
+      &quot;literal&quot;: true,
+      &quot;boundaries&quot;: &quot;500 events in order at 1 MiB&quot;,
+      &quot;recovery&quot;: &quot;filters preserved, latest selection wins&quot;,
+      &quot;rejected&quot;: 4,
+      &quot;fits320&quot;: true,
+      &quot;fits1280&quot;: true,
+      &quot;reload&quot;: 8,
+      &quot;storage&quot;: 0,
+      &quot;errors&quot;: []
+    },
+    &quot;rollback&quot;: &quot;Side by side. Reopen previous after both tests.&quot;,
+    &quot;command&quot;: &quot;BUILD A B&quot;,
+    &quot;archive&quot;: &quot;109e8d067b0cd28a7459a8dcd4046740ad6f668492f0a5c910cee38bf6faa6a2&quot;,
+    &quot;page&quot;: &quot;3909812ca7b1fc554b07ce3b25a39e7a7fefd43a2b87efc83acec775a26f652e&quot;,
+    &quot;bytes&quot;: 7852,
+    &quot;installs&quot;: 2,
+    &quot;overwrite&quot;: &quot;refused&quot;,
+    &quot;tamper&quot;: &quot;refused&quot;
+  },
+  &quot;tests&quot;: {
+    &quot;command&quot;: &quot;TEST A B&quot;,
+    &quot;results&quot;: {
+      &quot;A&quot;: {
+        &quot;matrix&quot;: 48,
+        &quot;example&quot;: 8,
+        &quot;probe&quot;: 4,
+        &quot;received&quot;: 2,
+        &quot;sent&quot;: 2,
+        &quot;intersection&quot;: 1,
+        &quot;evidence&quot;: true,
+        &quot;empty&quot;: 0,
+        &quot;reset&quot;: 8,
+        &quot;literal&quot;: true,
+        &quot;boundaries&quot;: &quot;500 events in order at 1 MiB&quot;,
+        &quot;recovery&quot;: &quot;filters preserved, latest selection wins&quot;,
+        &quot;rejected&quot;: 4,
+        &quot;fits320&quot;: true,
+        &quot;fits1280&quot;: true,
+        &quot;reload&quot;: 8,
+        &quot;storage&quot;: 0,
+        &quot;errors&quot;: []
+      },
+      &quot;B&quot;: {
+        &quot;matrix&quot;: 48,
+        &quot;example&quot;: 8,
+        &quot;probe&quot;: 4,
+        &quot;received&quot;: 2,
+        &quot;sent&quot;: 2,
+        &quot;intersection&quot;: 1,
+        &quot;evidence&quot;: true,
+        &quot;empty&quot;: 0,
+        &quot;reset&quot;: 8,
+        &quot;literal&quot;: true,
+        &quot;boundaries&quot;: &quot;500 events in order at 1 MiB&quot;,
+        &quot;recovery&quot;: &quot;filters preserved, latest selection wins&quot;,
+        &quot;rejected&quot;: 4,
+        &quot;fits320&quot;: true,
+        &quot;fits1280&quot;: true,
+        &quot;reload&quot;: 8,
+        &quot;storage&quot;: 0,
+        &quot;errors&quot;: []
+      }
+    },
+    &quot;page&quot;: &quot;3909812ca7b1fc554b07ce3b25a39e7a7fefd43a2b87efc83acec775a26f652e&quot;,
+    &quot;reopened_previous&quot;: {
+      &quot;matrix&quot;: 48,
+      &quot;example&quot;: 8,
+      &quot;probe&quot;: 4,
+      &quot;received&quot;: 2,
+      &quot;sent&quot;: 2,
+      &quot;intersection&quot;: 1,
+      &quot;evidence&quot;: true,
+      &quot;empty&quot;: 0,
+      &quot;reset&quot;: 8,
+      &quot;literal&quot;: true,
+      &quot;boundaries&quot;: &quot;500 events in order at 1 MiB&quot;,
+      &quot;recovery&quot;: &quot;filters preserved, latest selection wins&quot;,
+      &quot;rejected&quot;: 4,
+      &quot;fits320&quot;: true,
+      &quot;fits1280&quot;: true,
+      &quot;reload&quot;: 8,
+      &quot;storage&quot;: 0,
+      &quot;errors&quot;: []
+    }
+  }
+}</pre></details>
+<details><summary>Earlier builds and why they stopped</summary><p>1701 stopped at Compass. We added local guidance and advisory routing. 1702 requested changes and the host rejected trailing spaces. We corrected the display path and added edge cases. 1703 stopped because its example came from an actual released test history. It was replaced with a fictional timetable. 1704 stopped at Anchor without a reason. 1705 was superseded before a live request to align the written plan. In 1706 Anchor requested the browser source and real rollback. 1707 added the test source and a working rollback. Anchor asked for independent pins. 1708 enforced both digests but lacked independent comparison results in Anchor’s packet. 1709 added the actual macOS shasum and cmp results before packaging. No stop was converted into acceptance.</p></details>
+<h2>Inspect the original specialist responses</h2><p>These are advisory responses. Follow the verified installation guide above if suggested steps differ.</p><details><summary>02　Forge · b3ebaf0a31f8</summary><pre>found &amp;&amp; (all || (both &amp;&amp; (sender || receiver)) || (incoming &amp;&amp; receiver) || (outgoing &amp;&amp; sender))</pre></details><details><summary>04　Anchor · cb21448230d8</summary><pre>BUILD A B</pre></details><details><summary>06　Probe · 25ae927ddcea</summary><pre>TEST A B</pre></details><details><summary>08　Probe · 1679193c8f95</summary><pre>PASS
+
+The **reported** browser checks pass for both A and B. They report matching filter results, boundary checks, rejection cases, offline operation and an unchanged page hash. The observations were not independently rerun.
+
+The measurements do **not** establish installation provenance or complete contract compliance. In particular, rejection checks mostly compare row counts, the filter matrix tests a helper rather than every UI combination, and storage checks cover only local and session storage.
+
+**Handoff:** Host/Probe to verify outstanding cases; Sentinel to review risks. No files changed. Documentation comparison remains pending.</pre></details><details><summary>10　Atlas · 9aa43aa35677</summary><pre>REVIEW
+
+**Recommendation:** Retain the single-file, read-only viewer and side-by-side installation design. It is simpler than a server and keeps recovery local. Handoff text remains untrusted data, not authorization.
+
+- **Filtering:** The supplied rule matches the requested search and direction semantics. The reported 48-case matrix supports this; no tests were independently run here.
+- **Recovery:** Invalid input reportedly preserves the prior view and filters. Reopening the previous installation is a reversible rollback. A failed installation may leave a partial new folder requiring operator cleanup.
+- **Trust:** The operator-supplied digest detects package changes only if the digest is trusted. It is not a signature. A terminal on the same account cannot independently authenticate a human against automation.
+- **Limits:** Browser and installation observations are reported from one Mac, not independent OS attestation. Protected installation also requires Python 3.9+.
+
+**Rejection test:** Pause if candidate bytes drift, filtering or invalid-file recovery fails, or the prior installation cannot be reopened.
+
+**Handoff reference:** Atlas receipt `4fa2d0e819b7`. Documentation should state installer prerequisites, cleanup, rollback and trust limits. Further risk review and owner decision remain pending.</pre></details><details><summary>12　Bastion · a22b0fad8261</summary><pre>REVIEW
+
+**Evidence:** The supplied reports claim offline checks on two installations. The current candidate bytes and installer were not independently inspected or tested in this review.
+
+### Prioritized risks and proposed checks
+
+1. **Digest substitution.** If the package, installer or trusted digest is replaced, modified code could receive the selected history. The installer checks the supplied ZIP digest, but it is not a signature. Obtain the digest through a trusted channel and protect the installer; account compromise remains outside this protection. **Test:** reject a modified ZIP; accept the reviewed ZIP into a new directory.
+
+2. **History disclosure or injection.** A user who selects sensitive data exposes it to the local browser and account; filters are not access controls. The supplied page uses literal text rendering and a restrictive CSP. Use authorized, synthetic histories; browser extensions and same-user access remain risks. **Test:** deny markup execution and external requests; display ordinary text literally.
+
+3. **Stale or forged authority.** Editable history or old receipts could be mistaken for current approval. The viewer labels history unverified; require a separate owner decision bound to the exact candidate. Human misinterpretation remains possible. **Test:** deny authorization from a stale or fabricated record; permit viewing it as unverified data.
+
+4. **Local installation race or failure.** Same-user interference or an interrupted write may leave altered or partial files. New-directory creation and readback help; they do not protect against a compromised account. **Test:** refuse an existing destination; install into an absent one.
+
+**Handoff:** Atlas—document trust and recovery boundaries. Probe—perform the proposed checks independently. Sentinel—review residual same-user and stale-decision risks. Documentation and verification remain pending; receipt reference: Bastion sequence 11.</pre></details><details><summary>14　Sentinel · e26d3dc6ab2b</summary><pre>REVIEW
+
+**Verdict:** Proceed with fixes, subject to the owner’s decision. **Review incomplete:** supplied evidence was inspected as data; no files, tests or hashes were independently checked. The reported receipts stop at Sentinel; they do not establish later review or acceptance. Crawl C01–C10 provide local policy context, not Walk enforcement.
+
+### S1 — Counterfeit authority or routing
+
+- **Trigger:** A selected history claims an approval or directs a handoff.
+- **Evidence and safeguards:** `lens.html` displays records as unverified, uses `textContent` and has a restrictive CSP. Receipts contain role labels and revisions, not independent identity proof.
+- **Likelihood:** Plausible; history is editable.
+- **Impact:** Potentially high if a reader acts on a forged claim; the viewer itself makes no decisions.
+- **Blast radius:** Readers and any workflow relying on displayed claims.
+- **Detectability:** The warning is visible, but forgery may not be.
+- **Reversibility:** The view can be discarded; actions taken elsewhere may not be reversible.
+- **Confidence:** High for the displayed safeguards; downstream behavior is unknown.
+- **Residual risk:** Human misinterpretation and evidence substitution remain possible.
+
+### S2 — Filter or evidence regression
+
+- **Trigger:** A future change breaks filtering while shared tests or fixtures miss the affected case.
+- **Evidence and safeguards:** `browser.cjs` reports a 48-case matcher matrix and selected UI checks. Both installations use the same test and environment; the previous and proposed filter expressions are logically equivalent. Reported hashes and results were not independently reproduced here.
+- **Likelihood:** Unknown; no regression is demonstrated.
+- **Impact:** Incorrectly omitted or included handoffs could mislead review.
+- **Blast radius:** Users of affected filters.
+- **Detectability:** Covered examples should signal failure; untested integration cases could remain invisible.
+- **Reversibility:** Previous page is reportedly retained; decisions based on a misleading view may not be.
+- **Confidence:** Moderate for static observations, limited for execution claims.
+- **Residual risk:** Shared fixtures and one-machine testing limit independence.
+
+### S3 — Interrupted installation
+
+- **Trigger:** Writing or verifying the page fails after `install.py` creates the destination.
+- **Evidence and safeguards:** `folder.mkdir()` precedes the write, with no cleanup on failure. Existing destinations are refused; previous folders are left untouched.
+- **Likelihood:** Unknown; depends on local I/O failures.
+- **Impact:** Low: a partial folder can prevent retry.
+- **Blast radius:** The affected local destination.
+- **Detectability:** An error is reported; the remaining folder needs inspection.
+- **Reversibility:** An operator can inspect and remove the partial folder; previous installation remains available.
+- **Confidence:** High for the code path, not for its observed frequency.
+- **Residual risk:** Recovery depends on operator action.
+
+### Improvements, ranked
+
+1. **Scenario ID:** S1. **Evidence:** Unverified labels and unsigned receipts. **Action and benefit:** Explain that claims require verification through the owner’s trusted process; reduces counterfeit-authority confusion. **Owner:** Scribe; Bastion reviews wording. **Feasibility and tradeoff:** Small documentation change; does not authenticate records. **Verification procedure:** Probe presents synthetic forged approval and routing claims. **Expected result:** Guidance identifies both as non-authoritative.
+2. **Scenario ID:** S2. **Evidence:** Shared `browser.cjs` and one-machine results. **Action and benefit:** Add independent UI-level filter cases with expected record identities, including self-transfers and search intersections. **Owner:** Probe. **Feasibility and tradeoff:** Offline and bounded; adds maintenance. **Verification procedure:** Run against both clean installations and compare identities to the contract. **Expected result:** Exact matching rows and order are confirmed.
+3. **Scenario ID:** S3. **Evidence:** Destination creation precedes file write. **Action and benefit:** Document safe inspection and retry after interruption; consider failure cleanup separately. **Owner:** Anchor for guidance; Forge for any implementation change. **Feasibility and tradeoff:** Documentation is low effort; cleanup requires careful safety review. **Verification procedure:** Inject a local write failure in a disposable destination. **Expected result:** Failure and safe recovery steps are explicit; previous installation remains untouched.
+
+**Human decision:** The owner decides whether remaining evidence and risks satisfy applicable gates. No approval is implied. **Sanitized handoff for the host:** Route findings to Scribe, tests to Probe, operational guidance to Anchor, potential fixes to Forge, and design implications to Atlas through the existing plan. Documentation impact: recovery and trust-boundary guidance; verification remains pending.</pre></details><details><summary>16　Lens · 33c6fe19e55b</summary><pre>REVIEW
+
+**Actor and goal:** A reviewer inspects an offline history without mistaking editable records for authorization. The likely error is treating a recorded claim as a decision.
+
+**Flow and copy**
+- Open a selected file; search intersects teammate and direction filters. “Reset filters” restores all loaded rows.
+- Pending: “Opening history…” Failed: “Could not open this history. Previous view retained.” Keep filters and rows intact.
+- Recommend cancellation feedback: “No file selected. Previous view retained.” A successful replacement resets filters; make that consequence clear before selection.
+- Empty: “No matches. Try resetting your filters.” Label history as unverified, including apparent approvals and routing requests.
+
+**Final owner decision:** Show the exact candidate digest and outstanding evidence. Offer **Pause** as the safe default, **Decline**, and—only when required checks pass—**Accept locally**. Show any instruction exception separately. Blocked tests cannot be overridden. On resume, recheck candidate and evidence freshness; stale evidence returns to paused review. Local acceptance is not deployment.
+
+**Checks pending**
+- Keyboard: open and cancel the picker, filter, expand evidence, reset, and trigger rejection. Focus should remain predictable and visible; prior rows and filters must survive cancellation or rejection.
+- Screen reader: verify pending, error and result-count announcements without disruptive repetition; confirm expanded-state announcements.
+- At 320 px, test keyboard focus, zoom and long untrusted text. Reported width checks alone do not establish usability.
+
+**Evidence and handoff:** The supplied reports claim two offline passes; no checks were rerun here. Accessibility, UI-level filter identities and documentation comparison remain pending. For the host: Atlas—flow and decision design; Probe—checks; Scribe—copy and recovery guidance. No edits or approval.</pre></details><details><summary>18　Scribe · a955fb17e0fc</summary><pre>REVIEW
+
+**Proposed operator guide**
+
+1. **Unpack:** Place the reviewed installer beside `Handoff-Lens.zip`. Use Python 3.9+ and the checked installer with an absent destination and a ZIP digest obtained through a trusted channel. Ordinary unzip does not provide the installer’s checks.
+2. **Open:** Open `Handoff-Lens.html` directly in a current browser. Use only authorized, preferably synthetic, histories.
+3. **Verify:** Compare the ZIP and page digests with trusted review records. Check filtering, rejection and recovery using synthetic data. Displayed approvals and routing requests are unverified claims, not authority.
+4. **Remove:** Inspect the intended installation folder before removing it. Do not remove the previous installation.
+5. **Rollback:** Reopen the previous installation. After an interrupted install, inspect the partial destination before removing it and retrying.
+
+**Evidence and risks:** Two offline browser passes and installer refusals are reported, not independently rerun here. UI-level filter identities, accessibility, installation provenance and full storage coverage remain pending. A digest is not a signature; same-account compromise remains a risk.
+
+**Documentation:** No files changed; repository documentation comparison remains pending. Sanitized reference: Scribe receipt 17. Host to reconcile guidance and outstanding checks; the owner decides separately.</pre></details>
+<footer>DEC-0021 · F11 · T001 · Candidate only · e22aa791661b</footer><script>const list=[...document.querySelectorAll('ol#log li')],step=document.querySelector('#step'),focus=document.querySelector('#focus');let timer;
+function show(){const i=Number(step.value);focus.textContent=(i+1)+' / 18  ·  '+list[i].innerText;list.forEach((x,j)=>x.classList.toggle('active',i===j))}
+function stop(){clearInterval(timer);timer=null;document.querySelector('#play').textContent='Play'}
+step.oninput=()=>{stop();show()};document.querySelector('#play').onclick=()=>{if(timer)return stop();if(+step.value===17)step.value=0;show();document.querySelector('#play').textContent='Pause';timer=setInterval(()=>{step.value=+step.value+1;show();if(+step.value===17)stop()},1600)};show()</script></html>

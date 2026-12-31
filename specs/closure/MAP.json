@@ -1,5 +1,5 @@
 {
-  "basis": "7b88f7543a4d62c8a4dba58730394deb0e01da4aa315a1a69e1edc3e2405fc50",
+  "basis": "031d1b0a16af261a5782e9d6e5649cab09afd95892d526a4a32ca61c6b08694a",
   "blockers": [],
   "tests": {
     "result": "pass",
@@ -25,26 +25,26 @@
   "documentation": {
     "result": "pass",
     "reviewer": "Codex",
-    "summary": "Updated manual, release links and acceptance-aware browser checks for Walk 2.1.16.",
-    "path": "docs/validation/VAL-0037_2026-12-31_walk-2116-release_v01.html",
-    "sha256": "067c5f45a19ab461e845d955453a0d34b232419e35f03667f1bc2fb14eca008e"
+    "summary": "Updated manual, release links and acceptance-aware browser checks for Walk 2.1.17.",
+    "path": "docs/validation/VAL-0038_2026-12-31_walk-2117-release_v01.html",
+    "sha256": "92fbd9d6808059235064bcd3767a27faf22a1335f8a9198230447c7c64f6aa88"
   },
   "acceptance": {
+    "by": "Project owner via DEC-0018, carried forward for DEC-0022 documentation sync",
+    "basis": "031d1b0a16af261a5782e9d6e5649cab09afd95892d526a4a32ca61c6b08694a",
+    "result": "accepted",
+    "path": "docs/decisions/DEC-0022_2026-12-31_walk-2117-release_v01.html",
+    "sha256": "b169f9d954e372841f5e76aa94063524c87d806af09448e4590b03a8878bb70e"
+  },
+  "prior_acceptance": {
     "by": "Project owner via DEC-0018, carried forward for DEC-0020 documentation sync",
     "basis": "7b88f7543a4d62c8a4dba58730394deb0e01da4aa315a1a69e1edc3e2405fc50",
     "result": "accepted",
     "path": "docs/decisions/DEC-0020_2026-12-31_walk-2116-release_v01.html",
     "sha256": "5bf8b39dbc0e32dcbfca5d768e808fb7eb4767d1cda63db7496b2cc7fab104c3"
   },
-  "prior_acceptance": {
-    "by": "Project owner via DEC-0018, carried forward for DEC-0019 documentation sync",
-    "basis": "da6aa892127b1a0e4ca348989a93424e8d8c9e4248b313e4f23444beb2be8258",
-    "result": "accepted",
-    "path": "docs/decisions/DEC-0019_2026-12-31_walk-2115-release_v01.html",
-    "sha256": "e219a00b7e796d9ec857b5f8a5ea3f09e54ca71c4108f5262dc78e3cda5d8ff8"
-  },
   "prior_receipt": {
-    "path": "docs/validation/VAL-0035_product-views_release-receipt.json",
-    "sha256": "a77cc7a13828d2d04fbc708abaccefa39ca9c551b6f0e077c4dc89fc02a79706"
+    "path": "docs/validation/VAL-0037_product-views_release-receipt.json",
+    "sha256": "a067f206cb30a11236ed7a61f70405e71d471da80ce8a6ccd23bcf911c232722"
   }
 }

@@ -1,0 +1,39 @@
+{
+  "basis": "2a90a5c4afaa0e486768911474683cd1c85e515f63fcc3673179c6ac765a6304",
+  "blockers": [],
+  "tests": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Ten delivery tests, extension route checks and paired offline browser checks passed. Baseline reopened.",
+    "path": "docs/decisions/DEC-0021_2026-12-31_walk-2117-handoff-lens_v01.html",
+    "sha256": "b8261b0ee111b517f78200a9d1a6e3faf1ba47371b2975ec35e8e9c1f8f3403a"
+  },
+  "validation": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Compared ZIP, HTML, checked installation and independent extraction. Replayed 19 model inputs and 18 handoffs offline.",
+    "path": "docs/decisions/DEC-0021_2026-12-31_walk-2117-handoff-lens_v01.html",
+    "sha256": "b8261b0ee111b517f78200a9d1a6e3faf1ba47371b2975ec35e8e9c1f8f3403a"
+  },
+  "security": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Synthetic fixture, verified baseline and browser script pins, no agent tools. Scoped local review only. Digest and local account limitations in DEC-0021.",
+    "path": "docs/decisions/DEC-0021_2026-12-31_walk-2117-handoff-lens_v01.html",
+    "sha256": "b8261b0ee111b517f78200a9d1a6e3faf1ba47371b2975ec35e8e9c1f8f3403a"
+  },
+  "documentation": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Operator guide, risk review and synchronized diagrams. Stable mission and architecture remain applicable. No release or acceptance recorded.",
+    "path": "docs/decisions/DEC-0021_2026-12-31_walk-2117-handoff-lens_v01.html",
+    "sha256": "b8261b0ee111b517f78200a9d1a6e3faf1ba47371b2975ec35e8e9c1f8f3403a"
+  },
+  "acceptance": {
+    "by": "Project owner",
+    "basis": "2a90a5c4afaa0e486768911474683cd1c85e515f63fcc3673179c6ac765a6304",
+    "result": "accepted",
+    "path": "docs/decisions/DEC-0022_2026-12-31_walk-2117-release_v01.html",
+    "sha256": "b169f9d954e372841f5e76aa94063524c87d806af09448e4590b03a8878bb70e"
+  }
+}

@@ -1,0 +1,390 @@
+{
+  "goal": "Give one brief, follow the work and decide whether to accept the result. The proposed Walk finish line is one locally runnable feature delivered under supervision.",
+  "target": "WALK",
+  "milestones": [
+    {
+      "id": "CRAWL",
+      "name": "Crawl · Review controls",
+      "status": "Delivered",
+      "exit": "Keep authority with the owner and make routine checks repeatable.",
+      "date": ""
+    },
+    {
+      "id": "TEAM",
+      "name": "Walk · Team coordination",
+      "status": "Delivered",
+      "exit": "Delegate work in a controlled order and present one decision.",
+      "date": ""
+    },
+    {
+      "id": "BUILD",
+      "name": "Walk 2.1.13 · Original code",
+      "status": "Delivered",
+      "exit": "Trace one brief to original source and a supervised decision.",
+      "date": ""
+    },
+    {
+      "id": "WALK",
+      "name": "Walk · Complete feature delivery",
+      "status": "Proposed",
+      "exit": "Suggested target for discussion. Demonstrate a complete feature without manual relays or a task-specific repair menu.",
+      "date": ""
+    },
+    {
+      "id": "RUN",
+      "name": "Run · Autonomous delivery",
+      "status": "Paused",
+      "exit": "The owner paused Run. Reassess identity, recovery and authority before any expansion.",
+      "date": ""
+    }
+  ],
+  "features": [
+    {
+      "id": "F1",
+      "name": "Review a candidate safely",
+      "area": "Decide with evidence",
+      "milestone": "CRAWL",
+      "story": "As an owner, I want repeatable checks before I accept work.",
+      "proof": "Separate routine checks from critical decisions.",
+      "owner": "Human owner",
+      "tasks": [],
+      "depends": [],
+      "state": "Accepted",
+      "evidence": "Crawl v1.0 owner acceptance · docs/crawl.md describes the subsequent review controls.",
+      "next": "Preserve the accepted scope. Review remaining source tasks separately."
+    },
+    {
+      "id": "F2",
+      "name": "Get independent findings",
+      "area": "Coordinate specialists",
+      "milestone": "TEAM",
+      "story": "I want a second opinion that preserves disagreement and uncertainty.",
+      "proof": "Compass delegates, Probe assesses independently and genuine disagreements stay visible.",
+      "owner": "Compass",
+      "tasks": [
+        "002-supervised-delegation",
+        "003-compass-routing",
+        "004-walk-212-guard",
+        "009-guarded-planning"
+      ],
+      "depends": [
+        "F1"
+      ],
+      "state": "Accepted",
+      "evidence": "DEC-0005 · Includes the independent review work in specs 005–008. Older backlogs preserve earlier checkpoints.",
+      "next": "Preserve the accepted scope. Review remaining source tasks separately."
+    },
+    {
+      "id": "F3",
+      "name": "Review repairs and decide once",
+      "area": "Decide with evidence",
+      "milestone": "TEAM",
+      "story": "I need a traceable defect, verification results and a single final decision.",
+      "proof": "A reviewed repair and its evidence reach the owner.",
+      "owner": "Sentinel",
+      "tasks": [
+        "010-source-repair",
+        "011-approval-dashboard",
+        "012-compass-workflow"
+      ],
+      "depends": [
+        "F2"
+      ],
+      "state": "Accepted",
+      "evidence": "DEC-0006, DEC-0008 and DEC-0010 · scoped local workflows.",
+      "next": "Preserve the accepted scope. Review remaining source tasks separately."
+    },
+    {
+      "id": "F4",
+      "name": "Start one supervised chat",
+      "area": "Coordinate specialists",
+      "milestone": "TEAM",
+      "story": "I want one prompt to start a supervised team on a named Copilot model.",
+      "proof": "Verify the restricted route and keep design acceptance separate.",
+      "owner": "Compass",
+      "tasks": [
+        "013-compass-chat",
+        "014-independent-dispatch",
+        "015-copilot-models",
+        "016-verifier-remediation",
+        "017-compass-design"
+      ],
+      "depends": [
+        "F3"
+      ],
+      "state": "Accepted",
+      "evidence": "DEC-0011 and DEC-0012 v02 · orchestration only. Unresolved design and export tasks remain separate.",
+      "next": "Preserve the accepted scope. Review remaining source tasks separately."
+    },
+    {
+      "id": "F5",
+      "name": "Follow every handoff",
+      "area": "Coordinate specialists",
+      "milestone": "BUILD",
+      "story": "I can see which specialist owns the next step and what changed.",
+      "proof": "A verified map revision accompanies each handoff.",
+      "owner": "Compass",
+      "tasks": [
+        "018-team-task-map",
+        "019-map-handoffs"
+      ],
+      "depends": [
+        "F4"
+      ],
+      "state": "Accepted",
+      "evidence": "DEC-0013 · Walk 2.1.9",
+      "next": "Preserve the accepted scope. Review remaining source tasks separately."
+    },
+    {
+      "id": "F6",
+      "name": "Choose specialists by task",
+      "area": "Coordinate specialists",
+      "milestone": "BUILD",
+      "story": "I can request an eligible task without relaying messages.",
+      "proof": "Select a permitted team while retaining independent review.",
+      "owner": "Compass",
+      "tasks": [
+        "020-dynamic-remediation",
+        "021-task-coordination"
+      ],
+      "depends": [
+        "F5"
+      ],
+      "state": "Accepted",
+      "evidence": "DEC-0014 and DEC-0015 · Walk 2.1.10–11",
+      "next": "Preserve the accepted scope. Review remaining source tasks separately."
+    },
+    {
+      "id": "F7",
+      "name": "Verify a bounded fix",
+      "area": "Build and verify",
+      "milestone": "BUILD",
+      "story": "I can inspect the failure and the tested repair before deciding.",
+      "proof": "Reproduce the two CSS regressions and confirm both guards.",
+      "owner": "Forge",
+      "tasks": [
+        "022-supervised-repair"
+      ],
+      "depends": [
+        "F6"
+      ],
+      "state": "Accepted",
+      "evidence": "DEC-0016 · Walk 2.1.12",
+      "next": "Preserve the accepted scope. Review remaining source tasks separately."
+    },
+    {
+      "id": "F8",
+      "name": "Generate original code",
+      "area": "Build and verify",
+      "milestone": "BUILD",
+      "story": "I can review a new module authored by Forge in private staging.",
+      "proof": "Verify the returned source and ten handoffs. Integration remains supervised.",
+      "owner": "Forge",
+      "tasks": [
+        "023-supervised-implementation"
+      ],
+      "depends": [
+        "F7"
+      ],
+      "state": "Accepted",
+      "evidence": "DEC-0017 · Walk 2.1.13. PromptQuest playtesting is a separate decision.",
+      "next": "Preserve the accepted scope. Review remaining source tasks separately."
+    },
+    {
+      "id": "MAP",
+      "name": "Track feature completion",
+      "area": "Decide with evidence",
+      "milestone": "WALK",
+      "story": "I want one trustworthy status across the feature map, roadmap and completion checks.",
+      "proof": "Trace work to the source, verify synchronized documents and block closure on missing evidence.",
+      "owner": "Compass",
+      "tasks": [
+        "024-product-views"
+      ],
+      "depends": [
+        "F8"
+      ],
+      "state": "Track",
+      "evidence": "Owner accepted the dependency maps and documentation synchronization. See DEC-0018 and VAL-0032.",
+      "next": "Keep the diagrams synchronized at each handoff. Check the current completion record before relying on this decision.",
+      "files": [
+        "task-map/product.py",
+        "task-map/product.html",
+        "task-map/gate.py",
+        "task-map/finish.py",
+        "task-map/extension.js",
+        "task-map/build.py",
+        "task-map/package.json",
+        "task-map/test_product.py",
+        "task-map/test_watch.cjs",
+        "task-map/test_product.cjs",
+        "templates/project-docs/documents.py",
+        "templates/project-docs/completion.instructions.md",
+        "templates/project-docs/test_documents.py",
+        "docs/project-documentation.html",
+        "docs/crewcendo-manual.html",
+        "specs/024-product-views/spec.md",
+        "specs/024-product-views/plan.md",
+        ".github/instructions/project-docs.instructions.md",
+        ".vscode/tasks.json",
+        "README.md",
+        "task-map/test_map.py",
+        "task-map/events.py",
+        "task-map/map.html",
+        "task-map/render.py",
+        "task-map/team.instructions.md",
+        "task-map/README.md",
+        ".github/instructions/completion.instructions.md",
+        ".github/instructions/task-map.instructions.md",
+        "docs/CONTINUE.md",
+        "docs/CONTINUE-WALK.md",
+        "task-map/dependencies.html",
+        "templates/project-docs/architecture-and-design.html",
+        "templates/project-docs/executive-summary.html"
+      ]
+    },
+    {
+      "id": "F9",
+      "name": "Run independent tests",
+      "area": "Build and verify",
+      "milestone": "WALK",
+      "story": "I want a verifier to run protected tests against a staged candidate.",
+      "proof": "Demonstrate a failing case and an unchanged passing control in an isolated environment.",
+      "owner": "Probe",
+      "tasks": [
+        "025-independent-verification"
+      ],
+      "depends": [
+        "F8"
+      ],
+      "state": "Track",
+      "evidence": "",
+      "next": "Review Probe’s isolated test evidence and Sentinel’s findings.",
+      "files": [
+        "behavioral-tests/walk-2.1.15-verify/extension.js",
+        "behavioral-tests/walk-2.1.15-verify/controller.py",
+        "behavioral-tests/walk-2.1.15-verify/permit.py",
+        "behavioral-tests/walk-2.1.15-verify/worker.c",
+        "behavioral-tests/walk-2.1.15-verify/runner.py",
+        "behavioral-tests/walk-2.1.15-verify/inputs.json",
+        "behavioral-tests/walk-2.1.15-verify/setup.py",
+        "behavioral-tests/walk-2.1.15-verify/package.json",
+        "behavioral-tests/walk-2.1.15-verify/test_verify.py",
+        "behavioral-tests/walk-2.1.15-verify/audit.py"
+      ]
+    },
+    {
+      "id": "F10",
+      "name": "Repair and retest",
+      "area": "Build and verify",
+      "milestone": "WALK",
+      "story": "I want the team to fix a reproducible failure without losing reviewer independence.",
+      "proof": "Show a bounded loop that stops on a veto, repeated failure or budget limit.",
+      "owner": "Compass",
+      "tasks": [
+        "026-repair-retest"
+      ],
+      "depends": [
+        "F9"
+      ],
+      "state": "Track",
+      "evidence": "",
+      "next": "Review the one-edit repair, blind retest and Sentinel findings. Family playtesting remains separate.",
+      "files": [
+        "behavioral-tests/walk-2.1.16-retest/setup.py",
+        "behavioral-tests/walk-2.1.16-retest/package.json",
+        "behavioral-tests/walk-2.1.16-retest/extension.js",
+        "behavioral-tests/walk-2.1.16-retest/controller.py",
+        "behavioral-tests/walk-2.1.16-retest/permit.py",
+        "behavioral-tests/walk-2.1.16-retest/runner.py",
+        "behavioral-tests/walk-2.1.16-retest/worker.c",
+        "behavioral-tests/walk-2.1.16-retest/inputs.json",
+        "behavioral-tests/walk-2.1.16-retest/test_retest.py",
+        "behavioral-tests/walk-2.1.16-retest/audit.py",
+        "behavioral-tests/walk-2.1.16-retest/previous-plan.json",
+        "behavioral-tests/walk-2.1.16-retest/integration.cjs",
+        "behavioral-tests/walk-2.1.16-retest/browser-check.json"
+      ]
+    },
+    {
+      "id": "F11",
+      "name": "Review a working feature",
+      "area": "Decide with evidence",
+      "milestone": "WALK",
+      "story": "I want a runnable package, evidence and open risks in one review.",
+      "proof": "Reproduce a clean local build from a single task and bind one approval to it.",
+      "owner": "Anchor",
+      "tasks": [],
+      "depends": [
+        "F10"
+      ],
+      "state": "Proposed",
+      "evidence": "",
+      "next": "Define a fresh-install check and integrate the review evidence."
+    },
+    {
+      "id": "F12",
+      "name": "Repeat on a second project",
+      "area": "Build and verify",
+      "milestone": "WALK",
+      "story": "I want the same process to work across projects without custom controllers.",
+      "proof": "A second project runs the same protected workflow under its own reviewed permissions.",
+      "owner": "Compass",
+      "tasks": [],
+      "depends": [
+        "F11"
+      ],
+      "state": "Proposed",
+      "evidence": "",
+      "next": "Compare the same workflow in two independently enrolled projects."
+    },
+    {
+      "id": "F13",
+      "name": "Verify agent identity and recovery",
+      "area": "Autonomous delivery",
+      "milestone": "RUN",
+      "story": "I need proof that each role acts within its own authority.",
+      "proof": "Verify blind discovery, authenticated identity, bounded access and interrupted recovery.",
+      "owner": "Bastion",
+      "tasks": [],
+      "depends": [
+        "F12"
+      ],
+      "state": "Paused",
+      "evidence": "docs/CONTINUE-RUN.md · historical investigation only.",
+      "next": "Remain paused pending owner direction."
+    },
+    {
+      "id": "F14",
+      "name": "Deliver a complete objective",
+      "area": "Autonomous delivery",
+      "milestone": "RUN",
+      "story": "I want a multi-task objective planned, implemented and verified within explicit limits.",
+      "proof": "Verify budgets, emergency stop, reproducible recovery and final human review.",
+      "owner": "Compass",
+      "tasks": [],
+      "depends": [
+        "F13"
+      ],
+      "state": "Paused",
+      "evidence": "Proposed Run roadmap · docs/CONTINUE-RUN.md",
+      "next": "Keep paused. No production deployment is implied."
+    },
+    {
+      "id": "QUEUE",
+      "name": "Read pending work by role",
+      "area": "Backlog",
+      "milestone": "RUN",
+      "story": "See how much work is queued for each specialist without changing the ledger.",
+      "proof": "Read the ledger without acknowledging or changing any record.",
+      "owner": "Anchor",
+      "tasks": [
+        "001-queue-summary"
+      ],
+      "depends": [],
+      "state": "Paused",
+      "evidence": "Historical read-only queue exercise · specs/001-queue-summary. Placement is provisional.",
+      "next": "Confirm whether this exercise belongs in future scope."
+    }
+  ]
+}

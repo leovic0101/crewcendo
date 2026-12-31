@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'sha256-pYbHsL69JyaYm4kn7gzRcIhdDN/Tff9nAPbLwDxxOT0=';base-uri 'none';form-action 'none'">
+<title>Handoff Lens · Crewcendo</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:clamp(14px,4vw,46px);background:#f4f5f0;color:#162f36;font:16px/1.5 system-ui;overflow-wrap:anywhere}
+header{background:#123943;color:white;padding:clamp(18px,4vw,42px);border-radius:22px}
+small{font-size:12px;letter-spacing:.12em;font-weight:700}header small{color:#92e5cc}h1{font-size:clamp(32px,6vw,56px);letter-spacing:-.05em;margin:10px 0;line-height:1.05}
+section,nav{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:22px}
+label{font-size:14px;font-weight:650;flex:1 1 155px;min-width:0}label:last-of-type{flex-grow:2}
+select,input,button{display:block;width:100%;margin-top:6px;font:16px system-ui;padding:11px;border-radius:9px;background:white;color:#16343c;border:1px solid #bac6c5;min-width:0}
+button{cursor:pointer;background:#176154;color:white;width:auto;border-color:transparent}header button{background:#acedd6;color:#103631}header button+button{background:transparent;color:white;border-color:#89aaa7}
+:focus-visible{outline:3px solid #ed9836;outline-offset:3px}
+h2{font-size:19px;margin:28px 0 2px}#source{color:#526766;margin:3px 0 18px}article{background:white;border-radius:14px;padding:18px;margin:10px 0;border-left:5px solid #409284}
+article b{font-size:19px}article small{display:block;color:#486961;margin-bottom:4px}article p{margin:7px 0}summary{cursor:pointer;color:#176154;font-weight:600}code{white-space:pre-wrap}#error{color:#8d2b13;font-weight:600}footer{margin:30px 0;color:#465b5a}
+</style>
+<header><small>CREWCENDO　 /　 LOCAL REVIEW</small><h1>Handoff Lens</h1>
+Follow a task from one teammate to the next. Start with the example or choose a local handoffs.jsonl file.
+<nav><button id="pick">Open history…</button><button id="sample">Load example</button><input hidden style="display:none" type="file" id="file" accept=".jsonl"></nav></header>
+<p><strong>Unverified history</strong> · Labels, names and outcomes can be edited. Nothing shown here authorizes an action.</p><div role="status" id="status"></div><div role="alert" id="error"></div>
+<section aria-label="Filter history"><label>Teammate<select id="role"></select></label><label>Direction<select id="direction"><option value="both">Either way</option><option value="in">Received</option><option value="out">Sent</option></select></label><label>Search<input type="search" id="query" placeholder="Task, outcome or evidence" maxlength="150"></label><button id="reset">Reset filters</button></section>
+<h2 aria-live="polite" id="count"></h2><p id="source"></p><main></main>
+<footer>Read-only · No uploads or saved history. Up to 500 entries and 1 MiB. Only use files you are allowed to view. A handoff is a recorded claim, not proof of completion.</footer>
+<script>
+'use strict';
+const sample=[{"task": "DEMO", "state": "progress", "to": "Forge", "done": "Add a printable timetable.", "evidence": "Fictional example 1", "next": "Inspect the next example", "from": "Compass"}, {"task": "DEMO", "state": "progress", "to": "Compass", "done": "Prepared a draft layout for the sample timetable.", "evidence": "Fictional example 2", "next": "Inspect the next example", "from": "Forge"}, {"task": "DEMO", "state": "progress", "to": "Probe", "done": "Check weekday labels and page breaks.", "evidence": "Fictional example 3", "next": "Inspect the next example", "from": "Compass"}, {"task": "DEMO", "state": "progress", "to": "Compass", "done": "Found one clipped column in the example.", "evidence": "Fictional example 4", "next": "Inspect the next example", "from": "Probe"}, {"task": "DEMO", "state": "progress", "to": "Probe", "done": "Recheck the narrower sample layout.", "evidence": "Fictional example 5", "next": "Inspect the next example", "from": "Compass"}, {"task": "DEMO", "state": "progress", "to": "Compass", "done": "Checked the second layout independently. All five weekdays fit.", "evidence": "Fictional example 6", "next": "Inspect the next example", "from": "Probe"}, {"task": "DEMO", "state": "progress", "to": "Sentinel", "done": "Review the sample for risks.", "evidence": "Fictional example 7", "next": "Inspect the next example", "from": "Compass"}, {"task": "DEMO", "state": "progress", "to": "Compass", "done": "Confirm accessibility before adopting the layout.", "evidence": "Fictional example 8", "next": "Decision left open", "from": "Sentinel"}];
+const el=id=>document.getElementById(id),role=el('role'),dir=el('direction'),query=el('query'),file=el('file'),main=document.querySelector('main');
+let rows=[],generation=0;
+function match(all,sender,receiver,both,incoming,outgoing,found){
+ return (found && (all || (sender && (both || outgoing)) || (receiver && (both || incoming))));
+}
+function node(tag,value,parent){
+ const n=document.createElement(tag);n.textContent=value;parent.append(n);return n
+}
+function render(){
+ main.replaceChildren();let n=0;
+ dir.disabled=!role.value;
+ if(dir.disabled)dir.value='both';
+ rows.forEach((r,i)=>{
+ const fields=[r.task,r.from,r.to,r.done,r.next,r.evidence,r.date,r.state];
+ if(!match(!role.value,r.from===role.value,r.to===role.value,dir.value==='both',dir.value==='in',dir.value==='out',fields.join(' ').toLowerCase().includes(query.value.toLowerCase().trim())))return;
+ n++;
+ const a=node('article','',main);
+ node('small','#'+(i+1)+'　'+r.task+'　·　'+(r.date||'Undated'),a);
+ node('b',r.from+' → '+r.to,a);node('p',r.done,a);
+ const detail=node('details','',a);node('summary','Next step and evidence',detail);
+ node('p',r.next||'No next step recorded',detail);node('code',r.evidence||'No reference recorded',detail);
+ });
+ el('count').textContent=n+' of '+rows.length+' handoffs';
+ if(!n)node('p','No matches. Try resetting your filters.',main)
+}
+function reset(){role.value='';dir.value='both';query.value='';render()}
+function load(data,name){
+ rows=data;role.replaceChildren(new Option('Everyone',''));
+ for(const name of [...new Set(rows.flatMap(r=>[r.from,r.to]))].sort())role.add(new Option(name,name));
+ el('source').textContent=name+' · Journal order';el('error').textContent='';reset()
+}
+function example(){generation++;el('status').textContent='';load(sample,'Fictional example · Timetable review')}
+el('pick').onclick=()=>{generation++;el('status').textContent='';file.click()};el('sample').onclick=example;el('reset').onclick=reset;
+role.onchange=dir.onchange=query.oninput=render;
+file.onchange=async()=>{
+ const f=file.files[0];file.value='';if(!f)return;
+ const ticket=++generation;el('status').textContent='Opening history…';
+ try{
+ if(f.size>1048576)throw Error();
+ const raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+ if(ticket!==generation)return;
+ const lines=raw.trim().split(/\r?\n/);
+ if(lines.length>500)throw Error();
+ const data=lines.map(line=>{
+ const x=JSON.parse(line);
+ for(const k of ['from','to','task','done','date','state','next','evidence']){
+ if(!(k in x)&&['date','state','next','evidence'].includes(k))continue;
+ if(typeof x[k]!=='string'||x[k].length>4096||/[\u202a-\u202e\u2066-\u2069]/.test(x[k]))throw Error()
+ }
+ for(const k of ['from','to','task','done'])if(!x[k].trim())throw Error();
+ return x
+ });
+ load(data,f.name);el('status').textContent='History loaded. Filters reset.'
+ }catch{if(ticket===generation){el('status').textContent='';el('error').textContent='Could not open this history. Previous view retained. Use 1–500 JSON lines with text fields from, to, task and done, up to 1 MiB.'}}
+};example()
+</script></html>

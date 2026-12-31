@@ -314,13 +314,38 @@
       "story": "I want a runnable package, evidence and open risks in one review.",
       "proof": "Reproduce a clean local build from a single task and bind one approval to it.",
       "owner": "Anchor",
-      "tasks": [],
+      "tasks": [
+        "027-handoff-lens"
+      ],
       "depends": [
         "F10"
       ],
-      "state": "Proposed",
+      "state": "Track",
       "evidence": "",
-      "next": "Define a fresh-install check and integrate the review evidence."
+      "next": "Review Handoff Lens, its two installations, test results and remaining risks.",
+      "files": [
+        "behavioral-tests/walk-2.1.17-delivery/setup.py",
+        "behavioral-tests/walk-2.1.17-delivery/extension.js",
+        "behavioral-tests/walk-2.1.17-delivery/package.json",
+        "behavioral-tests/walk-2.1.17-delivery/controller.py",
+        "behavioral-tests/walk-2.1.17-delivery/permit.py",
+        "behavioral-tests/walk-2.1.17-delivery/runner.py",
+        "behavioral-tests/walk-2.1.17-delivery/browser.cjs",
+        "behavioral-tests/walk-2.1.17-delivery/sample.json",
+        "behavioral-tests/walk-2.1.17-delivery/lens.html",
+        "behavioral-tests/walk-2.1.17-delivery/test_delivery.py",
+        "behavioral-tests/walk-2.1.17-delivery/inputs.json",
+        "behavioral-tests/walk-2.1.17-delivery/previous-plan.json",
+        "behavioral-tests/walk-2.1.17-delivery/audit.py",
+        "apps/handoff-lens/Handoff-Lens.html",
+        "apps/handoff-lens/Handoff-Lens.zip",
+        "apps/handoff-lens/README.md",
+        "apps/handoff-lens/rule.txt",
+        "behavioral-tests/walk-2.1.17-delivery/install.py",
+        "behavioral-tests/walk-2.1.17-delivery/test_extension.cjs",
+        "apps/handoff-lens/install.py",
+        "behavioral-tests/walk-2.1.17-delivery/baseline.html"
+      ]
     },
     {
       "id": "F12",

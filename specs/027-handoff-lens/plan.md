@@ -1,0 +1,1 @@
+Use a reviewed HTML shell, a constrained Boolean expression and an entirely synthetic timetable example. Verify installation in separate directories and test both copies in fresh offline browsers. Preserve receipts and evidence locally. Stage the local review copy separately from acceptance.
