@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none'"><title>Crewcendo • Walk 2.1.16 | Repair and retest</title>
+<style>body{margin:auto;max-width:950px;padding:4vw;color:#15324b;background:#edf2f5;font:17px/1.55 system-ui;overflow-wrap:anywhere}header,section,details{background:white;border-radius:15px;padding:1.25em;margin-bottom:1em}header{background:#102e47;color:white}h1{font-size:clamp(27px,4vw,44px);line-height:1.13;margin:.5em 0}h2{font-size:22px;margin:0}small{color:#9ce9ce;letter-spacing:.08em}summary{cursor:pointer;font-weight:bold;color:#006453}pre{white-space:pre-wrap;font:inherit}li{margin:.65em 0}nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1em}nav b{background:#c7eee3;padding:12px;border-radius:10px;flex:1 1 130px}nav b:last-child{background:#ffe3aa}td,th{text-align:left;border-bottom:1px solid #ccdbe4;padding:8px 3px}table{width:100%}code{font-size:.9em}</style>
+<header><small>CREWCENDO / WALK 2.1.16 / BUILD 2.1.1603</small><h1>Can the team repair a scoring error and prove the fix?</h1>
+<p>Yes, for this controlled case. Forge restored 100 XP per mission. Probe distinguished both samples without seeing the edit. Sentinel reviewed the evidence. Compass stopped for your decision.</p>
+<b>Pending human review · 31 December 2026</b></header>
+<nav aria-label="Decision flow"><b>1 Compass →<br>Reproduce</b><b>2 Forge →<br>One edit</b><b>3 Probe →<br>Blind retest</b><b>4 Sentinel →<br>Challenge</b><b>5 You<br>Accept or return</b></nav>
+<section><h2>What changed?</h2><p>PromptQuest already scored correctly. The controller recreated the previous exercise’s 99 XP defect in a private copy. Forge supplied <code>xp: normalized.length * 100,</code> and the controller applied just the multiplier change. The result matched the published engine byte for byte.</p>
+<table><tr><th>Check</th><th>A · seeded</th><th>B · repaired</th></tr><tr><td>Three unique missions</td><td>297 XP</td><td>300 XP</td></tr><tr><td>Replay</td><td>99 XP</td><td>100 XP</td></tr><tr><td>Checks passed per run</td><td>6 / 8</td><td>8 / 8</td></tr></table><p>Each sample ran twice. Both runs agreed on all eight results. The other checks covered locked and unsafe missions, badges, unlock order, email detection and word boundaries.</p></section>
+<section><h2>What Sentinel could not verify</h2><p>Sentinel called the review incomplete and requested more evidence. These follow-up checks were performed locally after the live review. Sentinel did not rerun them.</p><ul><li><b>Saved progress.</b> The game filters saved IDs against unlocked stages on load. In a disposable browser profile, both [3,4,5] and invalid JSON yielded zero missions in the first slot. The second kept its one completion. These local scores remain user-editable.</li><li><b>Privacy.</b> We forced a failed save with a synthetic draft. The browser warned about storage, awarded temporary credit and lost it on reload. Local and session storage stayed empty. No external requests appeared. Use synthetic examples because detection can miss private text.</li><li><b>Evidence.</b> The offline audit reconstructed role inputs, checked the blind prompts and eight receipts, compared staged bytes and replayed both samples. All matched. The separate game regression suite also passed. This is local evidence for one scoring case, without independent OS attestation.</li></ul></section><section><h2>One decision for the owner</h2><p><strong>Recommend accepting supervised repair and retest only.</strong> The budget was one edit and one paired retest. A failed retest or veto stops the workflow. Reusing the existing local worker keeps the scope small. This run used nine Copilot requests. Billing was not measured.</p>
+<p>Return the build if you need arbitrary code changes, an independently administered machine or proof of the entire game. Each requires separate work. PromptQuest remains open for family playtesting. No release or deployment follows automatically.</p></section>
+<details><summary>Single VS Code prompt and eight task map updates</summary><pre>@walkretest T001 Compass, have Forge repair the private PromptQuest scoring regression, Probe independently retest in isolation and Sentinel challenge the evidence. Stop for a single final human decision. Leave the game unchanged and family playtesting open.</pre><p>Run 653ea1b080ce · copilot/gpt-6.1-terra · 2026-12-31T17:47:45.472+00:00 to 2026-12-31T17:48:32.104+00:00</p><ol><li><b>Compass → Forge</b> · <code>1bd60aa4238e</code><br>Compass selected Forge.</li><li><b>Forge → Compass</b> · <code>faba0c2fa2b7</code><br>Forge supplied a bounded private patch.</li><li><b>Compass → Probe</b> · <code>9d22f4c18260</code><br>Compass selected Probe.</li><li><b>Probe → Compass</b> · <code>802a2707f8d8</code><br>Probe executed eight protected checks on each sample twice in four isolated processes.</li><li><b>Compass → Probe</b> · <code>a306c4f58356</code><br>Compass selected Probe.</li><li><b>Probe → Compass</b> · <code>3e54a0f9add1</code><br>Probe independently classified both samples and reported the measured differences.</li><li><b>Compass → Sentinel</b> · <code>64c466477cfa</code><br>Compass selected Sentinel.</li><li><b>Sentinel → Compass</b> · <code>fec85fa50960</code><br>Sentinel returned a proposal for review.</li></ol><p>Compass coordinated a fixed sequence through Crewcendo Retest. Each turn used a fresh role prompt on one Copilot account. The four roles share a model. Selected source and evidence went to Copilot. The model had no shell or editing tools.</p></details>
+<details><summary>Probe’s independent result and limits</summary><p>Probe received protected checks and requirements, then anonymous measurements. The controller withheld the patch, source, answer key, original prompt and other roles’ conclusions. Probe issued <code>RUN A B</code>. Tests ran locally in fresh QuickJS workers with default-deny macOS restrictions, an 8 MiB heap, two CPU seconds and a four-second wall limit.</p><pre>PASS B FAIL A
+
+- **A:** Unique XP was 297, expected 300; replay XP was 99, expected 100.
+- **B:** Passed all eight supplied checks in both runs. Full contract compliance remains unverified.
+- **Limits:** The 8 MiB heap limit rejected a 16 MiB allocation; prototype override was ineffective. No further tests were run.</pre><p>Independent evaluation here means separate context and execution. The same Mac account controls the evidence. No external attestation was obtained.</p></details>
+<details><summary>Sentinel’s full review and Compass’s response</summary><pre>REVIEW
+
+**Verdict: proceed with fixes to the verification evidence; review incomplete.** The private mutant’s 99-XP regression is supported by the supplied results; candidate B reportedly restores 100 XP. The published game was reportedly unchanged. The repository guides, artifacts and runs were not independently accessible. This is not game or release approval.
+
+### S1 — Saved-state integrity: plausible risk
+
+- **Trigger:** Edited saved IDs reach `progress`; complete stages are counted even if earlier stages are incomplete.
+- **Evidence and safeguards:** `progress([3,4,5])` leaves only stage 1 unlocked, but the supplied source also awards XP and a badge. `complete` checks unlocking. This is consistent with the stated normalization contract, not a demonstrated defect.
+- **Likelihood:** Unknown; depends on local storage edits or corruption.
+- **Impact:** Low for a local learning game; progress may mislead.
+- **Blast radius:** The affected browser slot.
+- **Detectability:** Inconsistent badges or XP may be visible; cause may not be.
+- **Reversibility:** Reset can restore progress, but loses legitimate completions.
+- **Confidence:** Medium in engine behavior; caller recovery and slot isolation are unverified.
+- **Residual risk:** Low to unknown until recovery behavior is checked.
+
+### S2 — Sensitive-input handling: evidence gap
+
+- **Trigger:** Learner text contains sensitive information missed by the local patterns.
+- **Evidence and safeguards:** The browser check reports warnings and no storage for three synthetic samples; the guide explicitly warns that detection can miss sensitive data. It covers one workflow, not all persistence paths.
+- **Likelihood:** Unknown; depends on learner input and unexamined paths.
+- **Impact:** Potential privacy exposure if free text is persisted or disclosed.
+- **Blast radius:** The affected learner and local browser; broader exposure is unverified.
+- **Detectability:** Storage inspection can reveal persistence, but an undetected sensitive input may produce no warning.
+- **Reversibility:** Local data may be removable; prior disclosure cannot be guaranteed reversible.
+- **Confidence:** Low beyond the supplied samples and reported run.
+- **Residual risk:** Unknown; pattern matching is not a privacy guarantee.
+
+### S3 — Retest provenance and coverage: evidence gap
+
+- **Trigger:** The reported candidate, test execution or blind handoff differs from the claimed workflow, or an untested regression remains.
+- **Evidence and safeguards:** B reportedly passed eight checks twice; hashes and a separate browser check link artifacts. The worker has resource and sandbox checks. There is no independent OS attestation, and Probe’s blindness is reported rather than independently established.
+- **Likelihood:** Unknown; evidence is controller-supplied.
+- **Impact:** The XP repair could be accepted on overstated evidence; broader contract failures could remain.
+- **Blast radius:** Confidence in this pilot and any decision relying on it.
+- **Detectability:** Independent artifact and receipt review can reveal some discrepancies, not necessarily execution history.
+- **Reversibility:** Evidence can be rechecked; decisions already made may need reconsideration.
+- **Confidence:** Medium in the reported narrow outcome, low in full compliance and provenance.
+- **Residual risk:** Moderate for claims beyond the bounded regression.
+
+### Improvements, ranked
+
+1. **S3 | Evidence:** Eight fixed checks and reported hashes. **Action and benefit:** Preserve and independently inspect the candidate, receipts and test artifacts; limit claims to the tested regression. **Owner:** Probe; Scribe records findings. **Feasibility and tradeoff:** Read-only inspection is feasible if artifacts are available; it cannot establish complete provenance. **Verification:** Compare artifact identities and results against the receipts. **Expected result:** A documented match or a specific discrepancy.
+
+2. **S2 | Evidence:** Browser test covers three synthetic sensitive samples and one successful save. **Action and benefit:** Expand future privacy-path tests, including reload and error paths, using synthetic data. **Owner:** Probe. **Feasibility and tradeoff:** Targeted tests are practical but cannot prove detection of all secrets. **Verification:** Inspect storage and requests after each path. **Expected result:** No free text persisted or transmitted in tested paths.
+
+3. **S1 | Evidence:** Saved IDs are accepted independently of unlock order. **Action and benefit:** Clarify local-state recovery and whether edited progress is intentionally trusted. **Owner:** Atlas for the contract; Forge for any authorized fix; Probe for tests. **Feasibility and tradeoff:** Contract clarification is low effort; stricter validation could discard legitimate saved progress. **Verification:** Test out-of-order and malformed saved data against the chosen contract. **Expected result:** Predictable, documented recovery without unintended credit.
+
+**Human decision:** Decide whether this bounded evidence is sufficient for the private pilot, without changing the game or closing family playtesting. Route findings to **Scribe**, verification to **Probe**, design questions to **Atlas**, any authorized fixes to **Forge**, and evidence preservation to **Anchor**. No handoff has been executed.</pre><hr><pre>NEXT Owner
+RECOMMEND REVIEW</pre></details>
+<details><summary>Earlier attempts and supporting checks</summary><p>Build 1601 requested changes. We bound the tested bytes to the staged edit and published engine, then checked the browser separately. Build 1602 stopped when Compass returned NEXT Human instead of NEXT Owner. Build 1603 accepts either exact recipient only for a review recommendation or change request. Neither can approve. Each build used a separate prompt and retained its own records.</p><p>Offline Chromium fresh profile. 4800 x characters truncated to 1200, no credit for this input. Email, test card and synthetic key triggered warning, no storage. Successful synthetic example persisted only [0] across reload. No session storage or external requests. UI warns that sensitive data can be missed. No blanket privacy claim.</p></details>
+<details><summary>How to reproduce the checks offline</summary><ol><li>On this Mac, open Crewcendo in VS Code and start a terminal in <code>behavioral-tests/walk-2.1.16-retest</code>. Preserve the private run directory and installed worker.</li><li>Run <code>python3 -IB test_retest.py</code>. Expect 13 tests, including invalid edits, failed retest, veto, repeat attempts and false approval.</li><li>Run <code>python3 -IB audit.py</code>. Expect 653ea1b080ce, B repaired, A defective and the eight revisions above. This checks the original prompts and receipts and reruns the samples without Copilot.</li><li>Compare the task map history for 026-repair-retest with the eight entries. The checklist update creates a later page revision.</li><li>From the Crewcendo root run <code>python3 -IB task-map/finish.py . F10 --ready</code>. Before acceptance the same command without <code>--ready</code> must refuse completion. Stop on any mismatch. Do not reset the single-use session.</li></ol></details>
+<details><summary>Worker measurements and file fingerprints</summary><pre>{
+  &quot;preflight&quot;: {
+    &quot;allocation&quot;: &quot;16 MiB rejected under 8 MiB QuickJS heap limit&quot;,
+    &quot;serialization&quot;: &quot;prototype override ineffective&quot;
+  },
+  &quot;command&quot;: &quot;RUN A B&quot;,
+  &quot;suite&quot;: &quot;96fbb4ba0ada1ee83118cdece3850d2491d171dbbb3c2762b68af6b12b95067a&quot;,
+  &quot;worker&quot;: &quot;23f6276bc08fd7a2cd93dd975d7dfa8b9915f326d6619ce19fc4a7ce88cba93f&quot;,
+  &quot;results&quot;: {
+    &quot;A&quot;: {
+      &quot;sha256&quot;: &quot;51171d23f38dcdef003e8e338639a1c04fcd2c746ffde7d1a0395aa9fd1e67d5&quot;,
+      &quot;tests&quot;: 8,
+      &quot;runs&quot;: 2,
+      &quot;observed&quot;: [
+        297,
+        99,
+        0,
+        0,
+        0,
+        1,
+        false,
+        false
+      ],
+      &quot;repeated&quot;: [
+        297,
+        99,
+        0,
+        0,
+        0,
+        1,
+        false,
+        false
+      ],
+      &quot;failures&quot;: [
+        {
+          &quot;test&quot;: &quot;unique XP&quot;,
+          &quot;expected&quot;: 300,
+          &quot;actual&quot;: 297
+        },
+        {
+          &quot;test&quot;: &quot;replay&quot;,
+          &quot;expected&quot;: 100,
+          &quot;actual&quot;: 99
+        }
+      ],
+      &quot;ms&quot;: 21,
+      &quot;isolation&quot;: &quot;preflight passed&quot;
+    },
+    &quot;B&quot;: {
+      &quot;sha256&quot;: &quot;abf103f5d860c8dcbbf29921d65b6a1d40c6ac69a4462b89e6c1d6979779e1ba&quot;,
+      &quot;tests&quot;: 8,
+      &quot;runs&quot;: 2,
+      &quot;observed&quot;: [
+        300,
+        100,
+        0,
+        0,
+        0,
+        1,
+        false,
+        false
+      ],
+      &quot;repeated&quot;: [
+        300,
+        100,
+        0,
+        0,
+        0,
+        1,
+        false,
+        false
+      ],
+      &quot;failures&quot;: [],
+      &quot;ms&quot;: 19,
+      &quot;isolation&quot;: &quot;preflight passed&quot;
+    }
+  }
+}</pre></details></html>

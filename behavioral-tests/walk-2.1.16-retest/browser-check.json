@@ -1,0 +1,7 @@
+{
+  "engine": "abf103f5d860c8dcbbf29921d65b6a1d40c6ac69a4462b89e6c1d6979779e1ba",
+  "html": "bab1b8c569830948f56b3a42d78516be4cbed1647cf4ac2175fc041176382081",
+  "app": "66b4c37788a5abe8a989622d7dec2bef0a69cc03a790414b757f5f7609c2ee81",
+  "test": "ac3a29f622ecc918026337fed8dabf604278563ae983c86bc2cd6526726ccf5c",
+  "result": "Offline Chromium fresh profile. 4800 x characters truncated to 1200, no credit for this input. Email, test card and synthetic key triggered warning, no storage. Successful synthetic example persisted only [0] across reload. No session storage or external requests. UI warns that sensitive data can be missed. No blanket privacy claim."
+}

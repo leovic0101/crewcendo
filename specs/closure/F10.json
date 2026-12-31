@@ -1,0 +1,39 @@
+{
+  "basis": "e36ff0bdfbe32032998137fb7e49ab3f155bd97a821134b86cb7977bea41f95d",
+  "blockers": [],
+  "tests": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "13 controller and worker tests passed. Browser checks and game regression suite passed.",
+    "path": "docs/validation/VAL-0036_2026-12-31_walk-2116-repair-retest_v01.html",
+    "sha256": "13149a51eabddd0f4ba3ca2253b6d89366fcbd74bad92de9df7e9005d4d916c7"
+  },
+  "validation": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Nine live Copilot requests. Eight receipts verified. Replayed private XP failures and exact restoration.",
+    "path": "docs/validation/VAL-0036_2026-12-31_walk-2116-repair-retest_v01.html",
+    "sha256": "13149a51eabddd0f4ba3ca2253b6d89366fcbd74bad92de9df7e9005d4d916c7"
+  },
+  "security": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Sentinel advisory evidence gaps checked locally for the pilot. No independent OS attestation or general privacy claim. See VAL-0036.",
+    "path": "docs/validation/VAL-0036_2026-12-31_walk-2116-repair-retest_v01.html",
+    "sha256": "13149a51eabddd0f4ba3ca2253b6d89366fcbd74bad92de9df7e9005d4d916c7"
+  },
+  "documentation": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "VAL-0036 includes live findings, follow-up, replay steps and the scope decision. Standard views refreshed.",
+    "path": "docs/validation/VAL-0036_2026-12-31_walk-2116-repair-retest_v01.html",
+    "sha256": "13149a51eabddd0f4ba3ca2253b6d89366fcbd74bad92de9df7e9005d4d916c7"
+  },
+  "acceptance": {
+    "by": "Project owner",
+    "basis": "e36ff0bdfbe32032998137fb7e49ab3f155bd97a821134b86cb7977bea41f95d",
+    "result": "accepted",
+    "path": "docs/decisions/DEC-0020_2026-12-31_walk-2116-release_v01.html",
+    "sha256": "5bf8b39dbc0e32dcbfca5d768e808fb7eb4767d1cda63db7496b2cc7fab104c3"
+  }
+}

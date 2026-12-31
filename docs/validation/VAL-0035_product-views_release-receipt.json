@@ -1,0 +1,50 @@
+{
+  "basis": "da6aa892127b1a0e4ca348989a93424e8d8c9e4248b313e4f23444beb2be8258",
+  "blockers": [],
+  "tests": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Seven product checks, four task map tests and three project document tests passed. The watcher fixture verified trust, handoffs and recovery. The prior Walk pilot retained all ten receipts.",
+    "path": "docs/validation/VAL-0033_2026-12-31_walk-2114-release_v01.html",
+    "sha256": "58d67fdeba3812d546538895d39966d0689a7105d6641a3504ffaf1ec7ad8ab3"
+  },
+  "validation": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Offline browser checks passed at 320 and 1280 pixels for both projects. VAL-0032 records the live handoff. A new project generated four consistent diagrams, then five documents after adding a backlog.",
+    "path": "docs/validation/VAL-0033_2026-12-31_walk-2114-release_v01.html",
+    "sha256": "58d67fdeba3812d546538895d39966d0689a7105d6641a3504ffaf1ec7ad8ab3"
+  },
+  "security": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Trust restrictions, invalid evidence, cyclic dependencies, linked files, escaped HTML and stale input checks passed. Embedded data remains local. File hashes detect drift but do not prove authorship.",
+    "path": "docs/validation/VAL-0033_2026-12-31_walk-2114-release_v01.html",
+    "sha256": "58d67fdeba3812d546538895d39966d0689a7105d6641a3504ffaf1ec7ad8ab3"
+  },
+  "documentation": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Updated manual, release links and acceptance-aware browser checks for Walk 2.1.15.",
+    "path": "docs/validation/VAL-0035_2026-12-31_walk-2115-release_v01.html",
+    "sha256": "675f4be25967939dce16167836df03f6e933229691fe9a32878c43b963f2ac7a"
+  },
+  "acceptance": {
+    "by": "Project owner via DEC-0018, carried forward for DEC-0019 documentation sync",
+    "basis": "da6aa892127b1a0e4ca348989a93424e8d8c9e4248b313e4f23444beb2be8258",
+    "result": "accepted",
+    "path": "docs/decisions/DEC-0019_2026-12-31_walk-2115-release_v01.html",
+    "sha256": "e219a00b7e796d9ec857b5f8a5ea3f09e54ca71c4108f5262dc78e3cda5d8ff8"
+  },
+  "prior_acceptance": {
+    "by": "Project owner",
+    "basis": "433e3d5d8dfa9ad34bd505aebd6c46636d1275c90261ddfc96b21d2130d23e9f",
+    "result": "accepted",
+    "path": "docs/decisions/DEC-0018_2026-12-31_walk-2114-release_v01.html",
+    "sha256": "ef78a38aea88494098c5a4d485100c4f5da657c6c65beb00f3e7d6066dffdba1"
+  },
+  "prior_receipt": {
+    "path": "docs/validation/VAL-0033_product-views_release-receipt.json",
+    "sha256": "e1193c0680dfde2f0519b16361339c4851f7e25d0ebd2991fa51fcec51bcf29a"
+  }
+}

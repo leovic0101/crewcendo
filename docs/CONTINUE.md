@@ -2,13 +2,21 @@
 
 [Executive summary](executive-summary.html) · Purpose, team responsibilities, human decisions and long-term direction.
 
-## Current release · Walk 2.1.15
+## Current release · Walk 2.1.16
+
+**Build 2.1.1603 · 31 December 2026** · Compass coordinated a single private repair by Forge, a blind isolated retest by Probe and Sentinel’s adversarial review. Eight verified transfers led to one owner decision. The fixed sample passed all eight checks twice.
+
+[User manual](crewcendo-manual.html) · [Replay guide](specs/walk-2.1.16.md) · [Acceptance](decisions/DEC-0020_2026-12-31_walk-2116-release_v01.html) · [Release checks](validation/VAL-0037_2026-12-31_walk-2116-release_v01.html) · [Manifest](validation/Walk-2.1.16-release.json)
+
+Run `653ea1b080ce` is locked. Replay locally with the original private records. The release covers one controlled scoring regression. General editing and deployment remain outside scope. **PromptQuest remains open for family playtesting.** F11 is proposed for fresh-install verification and a unified review package.
+
+## Previous release · Walk 2.1.15
 
 **Build 2.1.1504 · 31 December 2026** · Supervised independent test execution in isolation. Probe initiated the protected suite on two blind samples. The unchanged engine passed all eight checks twice. Both repeats caught two scoring differences in a private copy.
 
-[User manual](crewcendo-manual.html) · [Replay guide](specs/walk-2.1.15.md) · [Acceptance](decisions/DEC-0019_2026-12-31_walk-2115-release_v01.html) · [Release checks](validation/VAL-0035_2026-12-31_walk-2115-release_v01.html) · [Manifest](validation/Walk-2.1.15-release.json)
+[Archived manual](MAN-0012_2026-12-31_walk-2.1.15-user-manual_v01.html) · [Replay guide](specs/walk-2.1.15.md) · [Acceptance](decisions/DEC-0019_2026-12-31_walk-2115-release_v01.html) · [Release checks](validation/VAL-0035_2026-12-31_walk-2115-release_v01.html) · [Manifest](validation/Walk-2.1.15-release.json)
 
-Run `647a53831509` is complete and locked. Use the offline audit for replay. F10 is proposed. No automated repairs or deployment are authorized. **PromptQuest remains open for family playtesting.**
+Run `647a53831509` is complete and locked. Use the offline audit for replay. F10 followed in 2.1.16. Historical replay requires the original plan. **PromptQuest remains open for family playtesting.**
 
 ## Previous release · Walk 2.1.14
 

@@ -281,13 +281,30 @@
       "story": "I want the team to fix a reproducible failure without losing reviewer independence.",
       "proof": "Show a bounded loop that stops on a veto, repeated failure or budget limit.",
       "owner": "Compass",
-      "tasks": [],
+      "tasks": [
+        "026-repair-retest"
+      ],
       "depends": [
         "F9"
       ],
-      "state": "Proposed",
+      "state": "Track",
       "evidence": "",
-      "next": "Agree stop rules before enabling the loop."
+      "next": "Review the one-edit repair, blind retest and Sentinel findings. Family playtesting remains separate.",
+      "files": [
+        "behavioral-tests/walk-2.1.16-retest/setup.py",
+        "behavioral-tests/walk-2.1.16-retest/package.json",
+        "behavioral-tests/walk-2.1.16-retest/extension.js",
+        "behavioral-tests/walk-2.1.16-retest/controller.py",
+        "behavioral-tests/walk-2.1.16-retest/permit.py",
+        "behavioral-tests/walk-2.1.16-retest/runner.py",
+        "behavioral-tests/walk-2.1.16-retest/worker.c",
+        "behavioral-tests/walk-2.1.16-retest/inputs.json",
+        "behavioral-tests/walk-2.1.16-retest/test_retest.py",
+        "behavioral-tests/walk-2.1.16-retest/audit.py",
+        "behavioral-tests/walk-2.1.16-retest/previous-plan.json",
+        "behavioral-tests/walk-2.1.16-retest/integration.cjs",
+        "behavioral-tests/walk-2.1.16-retest/browser-check.json"
+      ]
     },
     {
       "id": "F11",
