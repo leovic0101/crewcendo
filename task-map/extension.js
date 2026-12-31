@@ -16,7 +16,7 @@ exports.activate=function(context){
    try{if(fs.realpathSync(root)!==root)throw Error('Moved root')}
    catch{log.appendLine('Unavailable '+root);return}
    busy=true;
-   execFile('/usr/bin/python3',['-IB',path.join(__dirname,special?'fm/task_map.py':'render.py'),root],
+   execFile('/usr/bin/python3',['-IB',path.join(__dirname,special?'fm/task_map.py':'product.py'),root,...(special?[]:['--with-tasks'])],
     {cwd:__dirname,timeout:20000,env:{PATH:'/usr/bin:/bin',LANG:'en_US.UTF-8'}},(err,out,stderr)=>{
      busy=false;
      if(err){log.appendLine(root+' '+stderr.slice(-550));vscode.window.showWarningMessage('Task map may be stale for '+path.basename(root)+'. See Team Task Maps output.')}
@@ -25,7 +25,7 @@ exports.activate=function(context){
     });
   }
   function queue(){clearTimeout(timer);timer=setTimeout(refresh,350)}
-  const watch=vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(folder,'specs/*/{tasks.md,handoffs.jsonl,plan.md}'));
+  const watch=vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(folder,'{specs/*/tasks.md,specs/*/handoffs.jsonl,specs/*/plan.md,specs/product-plan.json,specs/closure/*.json,docs/executive-summary.html,docs/architecture-and-design.html}'));
   watch.onDidChange(queue);watch.onDidCreate(queue);watch.onDidDelete(queue);
   const dispose=()=>{closed=true;clearTimeout(timer);watch.dispose();tracked.delete(root)};
   tracked.set(root,{queue,dispose});context.subscriptions.push({dispose});queue();

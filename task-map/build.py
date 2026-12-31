@@ -14,7 +14,7 @@ def build(out,roots,forge):
         z.writestr('[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+''.join('<Default Extension="'+k+'" ContentType="'+v+'"/>' for k,v in dict(json='application/json',js='application/javascript',py='text/plain',html='text/html',vsixmanifest='text/xml').items())+'</Types>')
         z.writestr('extension.vsixmanifest',f'''<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011"><Metadata><Identity Language="en-US" Id="team-task-map" Version="{version}" Publisher="shared-copilot-local"/><DisplayName>Team Task Maps</DisplayName><Description>Local task maps for enrolled projects</Description><Categories>Other</Categories><Properties><Property Id="Microsoft.VisualStudio.Code.Engine" Value="^1.90.0"/></Properties></Metadata><Installation><InstallationTarget Id="Microsoft.VisualStudio.Code"/></Installation><Dependencies/><Assets><Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true"/></Assets></PackageManifest>''')
         z.writestr('extension/roots.json',json.dumps(registry))
-        for item in ('package.json','extension.js','render.py','map.html','events.py'):
+        for item in ('package.json','extension.js','render.py','map.html','events.py','product.py','gate.py','product.html','dependencies.html'):
             z.write(HERE/item,'extension/'+item)
         if forge:
             src=(forge/'tools/task_map.py').read_text()

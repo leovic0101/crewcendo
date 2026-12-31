@@ -41,3 +41,8 @@ For another project with local specs, check its task format and confirm docs/tas
 ```
 
 The extension uses bundled code and the system Python in isolated mode. It never runs workspace scripts or asks for network access. Review and rebuild it when renderer code changes. To stop automatic updates disable **Crewcendo · Team Task Maps** in Extensions. Manual refresh and the last saved reports remain available.
+
+
+## Product-owner views
+
+For standard projects with specs/product-plan.json use `python3 -IB task-map/product.py "/project" --with-tasks`. Add `--check` to check freshness without writing. The new standard watcher uses the same command. Existing special adapters stay separate. The two generated views contain the same embedded data and work independently offline. See docs/project-documentation.html for onboarding and evidence requirements.

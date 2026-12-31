@@ -1,0 +1,39 @@
+{
+  "basis": "433e3d5d8dfa9ad34bd505aebd6c46636d1275c90261ddfc96b21d2130d23e9f",
+  "blockers": [],
+  "tests": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Seven product checks, four task map tests and three project document tests passed. The watcher fixture verified trust, handoffs and recovery. The prior Walk pilot retained all ten receipts.",
+    "path": "docs/validation/VAL-0033_2026-12-31_walk-2114-release_v01.html",
+    "sha256": "58d67fdeba3812d546538895d39966d0689a7105d6641a3504ffaf1ec7ad8ab3"
+  },
+  "validation": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Offline browser checks passed at 320 and 1280 pixels for both projects. VAL-0032 records the live handoff. A new project generated four consistent diagrams, then five documents after adding a backlog.",
+    "path": "docs/validation/VAL-0033_2026-12-31_walk-2114-release_v01.html",
+    "sha256": "58d67fdeba3812d546538895d39966d0689a7105d6641a3504ffaf1ec7ad8ab3"
+  },
+  "security": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Trust restrictions, invalid evidence, cyclic dependencies, linked files, escaped HTML and stale input checks passed. Embedded data remains local. File hashes detect drift but do not prove authorship.",
+    "path": "docs/validation/VAL-0033_2026-12-31_walk-2114-release_v01.html",
+    "sha256": "58d67fdeba3812d546538895d39966d0689a7105d6641a3504ffaf1ec7ad8ab3"
+  },
+  "documentation": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "The template generated completion instructions. Manual, release notes and continuation guides document the workflow. Draft content requires project-specific review. Family playtesting remains open.",
+    "path": "docs/validation/VAL-0033_2026-12-31_walk-2114-release_v01.html",
+    "sha256": "58d67fdeba3812d546538895d39966d0689a7105d6641a3504ffaf1ec7ad8ab3"
+  },
+  "acceptance": {
+    "by": "Project owner",
+    "basis": "433e3d5d8dfa9ad34bd505aebd6c46636d1275c90261ddfc96b21d2130d23e9f",
+    "result": "accepted",
+    "path": "docs/decisions/DEC-0018_2026-12-31_walk-2114-release_v01.html",
+    "sha256": "ef78a38aea88494098c5a4d485100c4f5da657c6c65beb00f3e7d6066dffdba1"
+  }
+}

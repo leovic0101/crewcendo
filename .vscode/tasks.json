@@ -386,6 +386,52 @@
         "cwd": "${workspaceFolder}"
       },
       "problemMatcher": []
+    },
+    {
+      "label": "Crewcendo · Refresh product views",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-IB",
+        "task-map/product.py",
+        "${input:projectDocsFolder}",
+        "--with-tasks"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Crewcendo · Check review readiness",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-IB",
+        "task-map/finish.py",
+        "${input:projectDocsFolder}",
+        "${input:featureKey}",
+        "--ready"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Crewcendo · Verify feature completion",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-IB",
+        "task-map/finish.py",
+        "${input:projectDocsFolder}",
+        "${input:featureKey}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
     }
   ],
   "inputs": [
@@ -421,6 +467,11 @@
       "id": "projectDocsFolder",
       "type": "promptString",
       "description": "Existing project folder, absolute path or relative to Crewcendo"
+    },
+    {
+      "id": "featureKey",
+      "type": "promptString",
+      "description": "Feature ID from specs/product-plan.json"
     }
   ]
 }

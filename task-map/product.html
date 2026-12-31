@@ -1,0 +1,80 @@
+<!doctype html><!-- Crewcendo product view 1 -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-DIGEST'; base-uri 'none'; form-action 'none'"><title>PAGENAME</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#162f34;font:16px/1.48 system-ui,sans-serif;overflow-wrap:anywhere}main{max-width:1250px;width:94%;margin:24px auto 60px}button,select,input{font:inherit;color:inherit;border-radius:10px;border:1px solid #cdd9d4;padding:9px 13px;background:white;max-width:100%;min-width:0}button,select,summary{cursor:pointer}button{font-weight:650}button:hover{border-color:#118374}button[aria-pressed=true]{background:#123f43;color:#fff}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d96921;outline-offset:3px}nav,.row,.spread,.filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.spread,nav{justify-content:space-between}nav{margin-bottom:18px}nav b{font-size:21px;letter-spacing:-.8px}nav b:before{content:'◈';margin-right:9px;color:#138171}.hero{border-radius:22px;background:radial-gradient(ellipse at 85% 0,#1a6065,transparent 64%),#102f3b;padding:clamp(20px,3vw,40px);color:white;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15;letter-spacing:-.035em}h1{font-size:clamp(31px,3.5vw,48px);margin:10px 0}h2{font-size:24px}h3{font-size:20px}small,.small{font-size:14px;color:#52666a}.eyebrow{font:700 12px/1.4 ui-monospace,monospace;color:#11685f;letter-spacing:1.1px;text-transform:uppercase}.hero .eyebrow{color:#94ecd5}.hero p{color:#d7e9e6;max-width:58ch}.hero select{margin-top:7px;color:#16373a;background:#effaf5;display:block;width:100%;font-weight:600}.hero label{font-size:14px}.metrics{font-size:15px;margin:14px 0 6px}.metrics b{font-size:25px}.bar{display:flex;height:9px;border-radius:12px;overflow:hidden;background:#e1e9e7;gap:2px}.bar i{flex:1;background:#d8e3e0}.hero .bar i{background:#56737a}.bar i.done,.hero .bar i.done{background:#35b399}.bar i.ready,.hero .bar i.ready{background:#f4bd64}.bar i.stop,.hero .bar i.stop{background:#ec8c71}.hero .bar{background:#183a42}.hero .bar+p{margin-top:10px;font-size:14px}.filters{margin:20px 0}.filters input[type=search]{flex:1;min-width:155px}.filters label{font-size:14px;display:flex;align-items:center;gap:6px}.scope{border-left:4px solid #d59947;background:#fff7e4;padding:12px 16px;border-radius:0 10px 10px 0;margin:15px 0}.group{margin:25px 0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:13px;margin:12px 0 22px}.feature{display:flex;flex-direction:column;text-align:left;align-items:stretch;gap:10px;border-radius:16px;border-color:#dae3de;padding:19px;font-weight:400;transition:box-shadow .2s,transform .2s}.feature:hover{transform:translateY(-2px);box-shadow:0 6px 16px #1531340d}.feature strong{font-size:19px;line-height:1.2;letter-spacing:-.4px}.feature .foot{margin-top:auto;border-top:1px solid #e4ebe9;padding-top:10px;color:#24585a;font-size:14px}.pill{display:inline-block;background:#e9eef2;color:#415867;border-radius:20px;font-weight:650;font-size:13px;padding:4px 10px}.Accepted,.Delivered{color:#116149;background:#d5f4e6}.Review,.Current,.Active{color:#855015;background:#ffedc2}.Blocked,.Paused,.Waiting{background:#ffe4dc;color:#903f2a}.road{display:grid;grid-template-columns:55px 1fr;position:relative;margin-top:14px}.road:before{content:'';position:absolute;left:21px;width:2px;top:8px;bottom:14px;background:#b0c9c1}.node{border-radius:50%;background:#123f43;color:white;display:grid;place-items:center;height:44px;width:44px;z-index:1;font-weight:700;margin-top:13px}.phase,details{border:1px solid #dae3de;border-radius:16px;background:white;padding:20px;margin-bottom:15px}.phase p{margin:9px 0}.phase .bar{margin:10px 0}.phase button{font-size:14px;text-align:left}.phase .row{margin-top:14px}.phase .pill{margin-left:6px}.selected{border:2px solid #228976}.phase .small{margin-top:10px}summary{font-weight:650}details p,dialog p{margin:12px 0}.work{border-top:1px solid #d5e1d9;padding:12px 0;font-size:15px}.work strong{display:block}dialog{position:fixed;margin:0 0 0 auto;height:100%;max-height:100%;width:min(580px,100%);max-width:100%;border:0;padding:clamp(18px,3vw,34px);color:inherit}dialog::backdrop{background:#09273199}dialog h2{margin:20px 0 10px}dialog h3{margin:22px 0 8px;font-size:17px}dialog button{text-align:left}dialog .spread{position:sticky;top:-1px;background:white;padding:6px 0}footer{margin-top:26px;font-size:14px;color:#536b6b}footer p{margin:10px 0}#count{font-variant-numeric:tabular-nums}
+@media(max-width:730px){.hero{grid-template-columns:1fr;gap:18px}.road{grid-template-columns:32px 1fr}.road:before{left:12px}.node{width:26px;height:26px;font-size:13px}.phase{padding:14px}.row{gap:6px}button{padding:9px 10px}.filters select{flex:1}.filters input[type=search]{flex-basis:100%}.phase .row button{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
+@media print{nav,.filters,dialog{display:none}body{font-size:11pt;background:white}.hero,.hero p,.hero .eyebrow{color:#123;background:white}.feature,.phase{break-inside:avoid}.cards{grid-template-columns:1fr 1fr}main{width:100%}}
+</style></head>
+<body data-mode="STARTVIEW"><main><nav><b id="project"></b><div class="row"><button id="features">Feature map</button><button id="roadmap">Roadmap</button></div></nav>
+<section class="hero"><div><div class="eyebrow" id="label"></div><h1 id="heading"></h1><p id="goal"></p></div><div><label>Completion target<select id="target"></select></label><div class="spread metrics"><b id="accepted"></b><span id="left"></span></div><div id="bar"></div><div style="font-size:13px;margin:7px 0;color:#d9efe9"><span style="color:#54e3be">●</span> Accepted　<span style="color:#ffce79">●</span> Active or review　<span style="color:#ff9f85">●</span> Blocked or paused　○ Other</div><p id="time"></p><p id="effort"></p></div></section>
+<div class="scope" id="outlook"></div>
+<div class="filters"><input id="search" type="search" aria-label="Search features" placeholder="Search a story, ID or owner"><select id="status" aria-label="Filter by status"></select><label><input id="all" type="checkbox"> Include later work</label><button id="reset">Reset</button></div>
+GRAPH_SLOT
+<div class="spread"><h2 id="sub"></h2><span class="small" id="count" aria-live="polite"></span></div>
+<section id="view"></section><footer><details><summary>How to read these numbers</summary><p>Each feature counts once up to and including the selected milestone. Only an explicit Accepted record with an evidence reference counts toward the target. A source checkbox records completed work. It cannot authorize a release. Counts do not estimate effort, cost or time.</p><p>Use Include later work to see later milestones. Filters change the visible list only. Select a feature for its story, dependencies, owner, task history and next action. Dates are targets supplied by the team. No date means no schedule commitment. Historical approvals retain their original scope even when earlier checklists remain open. New features require current evidence for tests, validation, security, documentation and owner acceptance.</p><p id="coverage"></p></details><p id="stamp"></p></footer>
+<dialog id="panel" aria-labelledby="title"></dialog><noscript>Enable local JavaScript to view the embedded roadmap.</noscript></main>
+<script id="data" type="application/json">PAYLOAD</script><script>
+'use strict';
+const D=JSON.parse(document.getElementById('data').textContent),M=D.milestones,F=D.features,$=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const find=id=>F.find(f=>f.id===id),phase=id=>M.find(m=>m.id===id),index=id=>M.findIndex(m=>m.id===id);
+let mode=document.body.dataset.mode;
+const pill=x=>'<span class="pill '+esc(x)+'">'+esc(x)+'</span>';
+const accepted=a=>a.filter(f=>f.status==='Accepted').length;
+const bar=a=>'<div class="bar" aria-hidden="true">'+a.map(f=>'<i class="'+(f.status==='Accepted'?'done':['Active','Review'].includes(f.status)?'ready':['Blocked','Paused'].includes(f.status)?'stop':'')+'"></i>').join('')+'</div>';
+const link=f=>'<button data-id="'+f.id+'">'+f.id+' · '+esc(f.name)+' '+pill(f.status)+'</button>';
+function detail(id){
+ const f=find(id),m=phase(f.milestone),p=$('panel');
+ const links=a=>a.length?'<div class="row">'+a.map(link).join('')+'</div>':'<p class="small">None recorded</p>';
+ p.innerHTML='<div class="spread"><span class="eyebrow">'+id+' · '+esc(m.name)+'</span><button id="close">Close ×</button></div><h2 id="title">'+esc(f.name)+'</h2>'+pill(f.status)+'　'+esc(f.owner)+'<p>'+esc(f.story)+'</p><h3>Success condition</h3><p>'+esc(f.proof)+'</p><h3>Next action</h3><p>'+esc(f.next)+'</p><h3>Completion check</h3><p>'+esc(f.gate)+'</p><h3>Evidence</h3><p>'+esc(f.evidence||'No acceptance recorded')+'</p><h3>Depends on</h3>'+links(f.depends.map(find))+'<h3>Enables</h3>'+links(F.filter(x=>x.depends.includes(id)))+'<h3>Source tasks · '+f.done+' / '+f.work.length+' checked</h3>'+
+ (f.work.map(t=>'<div class="work"><span class="small">'+esc(t.ref)+' · '+esc(t.status)+' · '+esc(t.owner)+'</span><strong>'+esc(t.goal)+'</strong>'+esc(t.last||t.next)+'</div>').join('')||'<p>No source tasks assigned.</p>')+'<button id="switch">Show '+(mode==='features'?'on roadmap':'on feature map')+' →</button>';
+ $('close').onclick=()=>p.close();$('switch').onclick=()=>{p.close();mode=mode==='features'?'roadmap':'features';$('search').value=id;$('status').value='';$('all').checked=index(f.milestone)>index($('target').value);draw()};
+ if(!p.open)p.showModal();p.scrollTop=0;$('close').focus();
+}
+function card(f){
+ const tip=esc(f.proof+' • Next: '+f.next);
+ return '<button class="feature" data-id="'+f.id+'" title="'+tip+'"><span class="spread"><span class="eyebrow">'+f.id+' · '+esc(phase(f.milestone).name)+'</span>'+pill(f.status)+'</span><strong>'+esc(f.name)+'</strong><span>'+esc(f.story)+'</span><span class="small">'+(f.depends.length?'Needs '+f.depends.join(', '):'No prerequisites')+(f.work.length?' · '+f.done+'/'+f.work.length+' tasks checked':'')+'</span><span class="foot spread">'+esc(f.owner)+(f.status==='Review'?' · '+esc(f.gate):'')+'<b>Details →</b></span></button>'
+}
+function draw(){
+ const t=phase($('target').value),limit=index(t.id),scope=F.filter(f=>index(f.milestone)<=limit);
+ const query=$('search').value.trim().toLowerCase(),filter=$('status').value;
+ const matches=($('all').checked?F:scope).filter(f=>(!filter||f.status===filter)&&(F.some(x=>x.id.toLowerCase()===query)?f.id.toLowerCase()===query:[f.id,f.name,f.story,f.area,f.owner,phase(f.milestone).name].join(' ').toLowerCase().includes(query)));
+ const n=accepted(scope),next=scope.find(f=>f.status==='Blocked')||scope.find(f=>f.gate==='Ready for owner')||scope.find(f=>f.status==='Open'||f.status==='Active')||scope.find(f=>f.status!=='Accepted'&&!f.waiting.length)||scope.find(f=>f.status!=='Accepted');
+ for(const v of ['features','roadmap'])$(v).setAttribute('aria-pressed',String(mode===v));
+ $('label').textContent=mode==='features'?'Product overview · Feature map':'Delivery sequence · Roadmap';
+ $('heading').textContent=t.name;$('goal').textContent=D.goal;
+ $('accepted').textContent=n+' / '+scope.length+' accepted';$('left').textContent=(scope.length-n)+' remaining';
+ $('bar').innerHTML=bar(scope);
+ $('time').textContent=t.status+' · '+(t.date?'Target '+t.date:'No target date set')+' · '+Math.round(n*1000/scope.length)/10+'% by feature count';
+ const tracked=scope.flatMap(f=>f.work);
+ $('effort').textContent=tracked.filter(t=>t.checked).length+' / '+tracked.length+' source tasks checked · '+scope.filter(f=>f.status==='Review').length+' features in review';
+ $('outlook').textContent=next?'Next · '+next.id+' · '+(next.gate==='Ready for owner'?'Owner review of '+next.name+' is pending.':next.next):'All scoped features accepted. '+t.exit;
+ $('sub').textContent=mode==='features'?'User outcomes':'Milestones';
+ document.dispatchEvent(new CustomEvent('feature-filter',{detail:matches.map(x=>x.id)}));
+ $('count').textContent=matches.length+' of '+F.length+' features shown';
+ let content='';
+ if(mode==='features'){
+  for(const area of new Set(matches.map(f=>f.area))){
+   const group=matches.filter(f=>f.area===area);
+   content+='<div class="group"><div class="eyebrow">'+esc(area)+'</div><div class="cards">'+group.map(card).join('')+'</div></div>';
+  }
+ }else{
+  for(const [i,m] of M.entries()){
+   const a=matches.filter(f=>f.milestone===m.id),total=F.filter(f=>f.milestone===m.id);
+   if(!a.length)continue;
+   content+='<div class="road"><div class="node">'+(i+1)+'</div><section class="phase '+(m.id===t.id?'selected':'')+'"><div class="spread"><h3>'+esc(m.name)+'</h3>'+pill(m.status)+'</div><p>'+esc(m.exit)+'</p><div class="small">'+accepted(total)+' / '+total.length+' accepted in this milestone · '+esc(m.date||'Undated')+(m.id===t.id?' · Selected target':'')+'</div>'+bar(total)+'<div class="row">'+a.map(link).join('')+'</div></section></div>'
+  }
+ }
+ $('view').innerHTML=content||'<p class="scope">No matching features. Reset the filters or include work beyond the target.</p>';
+}
+function reset(){$('target').value=D.target;$('search').value='';$('status').value='';$('all').checked=true;draw()}
+document.title=D.project+' · '+document.title;$('project').textContent=D.project;$('stamp').textContent='Local snapshot · Plan '+D.version+' · Task revision '+D.revision+' · Reopen after refresh';
+$('coverage').textContent=D.unmapped.length?'Outside the plan · '+D.unmapped.join(', '):'All parsed task rows are mapped. Features without tasks may represent owner decisions or proposed work.';
+for(const m of M)$('target').add(new Option(m.name,m.id));
+$('status').add(new Option('All statuses',''));for(const s of new Set(F.map(f=>f.status)))$('status').add(new Option(s,s));
+for(const v of ['features','roadmap'])$(v).onclick=()=>{mode=v;draw()};
+for(const v of ['search','target','status','all'])$(v).oninput=draw;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)detail(b.dataset.id)});
+$('reset').onclick=reset;reset();
+</script></body></html>

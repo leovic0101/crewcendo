@@ -1,0 +1,128 @@
+<div id="dependencies" role="region" aria-label="Feature dependencies">
+<style>
+#dependencies{margin:24px 0;background:white;color:#173839;border:1px solid #b7cecc;border-radius:18px;padding:clamp(10px,2vw,23px);font:15px/1.45 system-ui;min-width:0;overflow-wrap:anywhere;text-align:left}
+#dependencies *{box-sizing:border-box}
+#dependencies h2{font:700 25px/1.25 system-ui;color:#173839;margin:0 0 6px}
+#dependencies p{font:inherit;color:inherit;margin:5px 0 12px;max-width:none}
+#dependencies button{font:600 14px/1.35 system-ui;background:white;border:1px solid #acc3c2;color:#164541;cursor:pointer;padding:7px 11px;border-radius:10px;min-width:0;max-width:100%;white-space:normal;transition:none;transform:none}
+#dependencies button:hover,#dependencies button:focus-visible{outline:3px solid #237b9b;outline-offset:1px}
+#dependencies .dg-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:8px 0}
+#dependencies #dg-risk{background:#fff3da;color:#70430c;border-color:#dfbd79}
+#dg-scroll{overflow:auto;max-height:480px;position:relative;background:#f2f7f6;border-radius:12px;margin:14px 0;overscroll-behavior:contain}
+#dg-board{position:relative;margin:auto}
+#dg-board svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}
+#dependencies .dg-card{position:absolute;width:190px;height:118px;text-align:left;display:grid;align-content:space-between;border-left:5px solid #799496;padding:9px;background:#fff;box-shadow:0 2px 5px #163a3410}
+#dependencies .dg-card span{display:block;overflow:auto;max-height:57px}
+#dependencies .dg-card small{font:600 12px/1.4 system-ui;color:inherit}
+#dependencies [data-state=Accepted]{border-left-color:#20896d}
+#dependencies [data-state=Blocked],#dependencies [data-state=Waiting]{border-left-color:#bb492c;background:#fff3eb}
+#dependencies [data-state=Review],#dependencies [data-state=Active]{border-left-color:#2272be}
+#dependencies [aria-pressed=true]{background:#104c4b;color:white;border-color:#104c4b}
+#dg-focus{border-top:1px solid #c9dada;padding-top:12px}
+#dg-focus strong{font-size:17px}
+#dg-index{font:600 12px system-ui;color:#456461}
+@media print{#dg-scroll,#dg-nav{display:none}#dg-print[hidden]{display:block}}
+</style>
+<h2>Feature dependencies</h2>
+<p>Follow arrows from prerequisite to dependent. Branches can progress independently once their shared prerequisites are met. Select a card to trace its connections.</p>
+<div id="dg-nav" class="dg-row"><button id="dg-first">Start here</button><button id="dg-current">Current work</button><button id="dg-risk"></button><button id="dg-prev" aria-label="Scroll left">←</button><button id="dg-next" aria-label="Scroll right">→</button></div>
+<div id="dg-index"></div>
+<div id="dg-scroll" tabindex="0" aria-label="Scrollable feature diagram"><div id="dg-board"><svg aria-hidden="true"><defs><marker id="dg-tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#466c73"/></marker></defs></svg></div></div>
+<div id="dg-focus" aria-live="polite"></div><div hidden id="dg-print"></div>
+<script type="application/json" id="dg-data">GRAPH_DATA</script>
+<script>
+(()=>{
+const get=id=>document.getElementById('dg-'+id), board=get('board'),scroll=get('scroll');
+const data=JSON.parse(get('data').textContent),all=data.features,index=new Map(all.map(f=>[f.id,f]));
+function add(parent,tag,label,cls){
+ const el=document.createElement(tag);el.textContent=label;if(cls)el.className=cls;parent.append(el);return el
+}
+const cards=new Map(),edges=[],depth=new Map();
+function level(f){
+ if(!depth.has(f))depth.set(f,1+Math.max(-1,...f.depends.map(id=>level(index.get(id)))));
+ return depth.get(f)
+}
+const children=f=>all.filter(x=>x.depends.includes(f.id));
+function reach(f,seen=new Set()){
+ for(const x of children(f))if(!seen.has(x)){seen.add(x);reach(x,seen)}
+ return [...seen].filter(x=>x.status!=='Accepted')
+}
+const open=all.filter(x=>x.status!=='Accepted'),current=open.find(x=>x.status==='Active')||open.find(x=>x.state==='Track')||open[0]||all[0];
+const waiting=f=>children(f).filter(x=>x.status==='Waiting'&&x.waiting.includes(f.id));
+const live=open.filter(x=>waiting(x).length).sort((a,b)=>waiting(b).length-waiting(a).length);
+const risk=live[0]||open.filter(x=>reach(x).length).sort((a,b)=>reach(b).length-reach(a).length)[0];
+let selected;
+function focus(f,move=true){
+ selected=f;
+ for(const [key,card] of cards)card.setAttribute('aria-pressed',String(key===f.id));
+ for(const [a,b,path] of edges){
+  const on=[a,b].includes(f.id);path.setAttribute('stroke',on?'#027e77':'#839da4');path.setAttribute('stroke-width',on?'3':'1.6')
+ }
+ const panel=get('focus');panel.replaceChildren();
+ add(panel,'strong',f.id+' · '+f.name+' — '+f.status);
+ add(panel,'p',f.owner+' · '+f.story+' Next step — '+f.next);
+ for(const [label,items] of [['Requires',f.depends.map(id=>index.get(id))],['Feeds into',children(f)]]){
+  const row=add(panel,'div','','dg-row');add(row,'b',label);
+  if(!items.length)add(row,'span','None');
+  for(const x of items)add(row,'button',x.id+' · '+x.name+' ('+x.status+')').onclick=()=>focus(x)
+ }
+ const downstream=reach(f),held=waiting(f);
+ add(panel,'p',downstream.length+' unfinished downstream · '+downstream.filter(x=>x.status==='Proposed').length+' proposed · '+downstream.filter(x=>x.status==='Paused').length+' paused. '+(held.length?'Waiting directly on this feature — '+held.map(x=>x.id).join(', ')+'.':'No direct waiting status recorded.'));
+ if(typeof window.detail==='function')add(panel,'button','Open feature details').onclick=()=>window.detail(f.id);
+ if(move){
+  const card=cards.get(f.id);scroll.scrollLeft=card.offsetLeft+95-scroll.clientWidth/2;scroll.scrollTop=card.offsetTop+59-scroll.clientHeight/2
+ }
+}
+function draw(ids){
+ const visible=new Set();
+ function include(f){if(visible.has(f))return;visible.add(f);f.depends.forEach(id=>include(index.get(id)))}
+ ids.forEach(id=>include(index.get(id)));
+ const nodes=all.filter(x=>visible.has(x)),cols=[];
+ cards.forEach(x=>x.remove());cards.clear();edges.splice(0).forEach(x=>x[2].remove());
+ get('index').textContent=nodes.length+' of '+all.length+' features including prerequisites · '+data.version+' · '+(live.length?'Direct waits recorded.':'No direct waits recorded. Potential impact counts unfinished descendants across the project, including paused work.');
+ scroll.hidden=!nodes.length;get('focus').hidden=!nodes.length;
+ get('first').disabled=!nodes.length;if(!nodes.length)return;
+ for(const f of nodes)(cols[level(f)]??=[]).push(f);
+ const high=Math.max(...cols.map(c=>c.length)),pos=new Map();
+ let lanes=0;
+ for(const f of nodes)for(const id of f.depends)if(level(f)>depth.get(id)+1)lanes++;
+ const top=18+lanes*10;
+ board.style.width=(cols.length*246-20)+'px';board.style.height=(high*138+top)+'px';
+ cols.forEach((col,i)=>col.forEach((f,j)=>{
+  const x=18+i*246,y=top+((high-col.length)/2+j)*138;pos.set(f.id,{x,y});
+  const card=add(board,'button','','dg-card');cards.set(f.id,card);
+  Object.assign(card.style,{left:x+'px',top:y+'px'});card.dataset.state=f.status;card.dataset.key=f.id;
+  card.title=f.story+' · '+f.owner+' · '+f.next;
+  add(card,'small',f.id+' · '+f.status);add(card,'span',f.name);
+  add(card,'small',(f.total?f.done+' of '+f.total+' tasks':'No linked tasks')+' · '+reach(f).length+' downstream');
+  card.onclick=()=>focus(f,false);card.onfocus=()=>focus(f,false)
+ }));
+ let lane=0;
+ for(const f of nodes)for(const id of f.depends){
+  const a=pos.get(id),b=pos.get(f.id),x=a.x+190,y=a.y+59,u=b.x-3,v=b.y+59;
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  const h=8+10*lane;
+  const d=u-x<100?'M'+x+' '+y+' C'+(x+30)+' '+y+' '+(u-30)+' '+v+' '+u+' '+v:
+   'M'+x+' '+y+' h18 V'+h+' H'+(u-18)+' V'+v+' H'+u;
+  if(u-x>=100)lane++;
+  path.setAttribute('d',d);path.setAttribute('fill','none');path.setAttribute('marker-end','url(#dg-tip)');
+  board.querySelector('svg').append(path);edges.push([id,f.id,path])
+ }
+ get('first').onclick=()=>focus(cols[0][0]);
+ focus(ids.includes(current.id)?current:index.get(ids[0]))
+}
+function jump(f){if(!cards.has(f.id))document.getElementById('reset').click();focus(f)}
+get('current').onclick=()=>jump(current);
+get('risk').hidden=!risk;
+if(risk){
+ get('risk').textContent=live.length?'Bottleneck · '+risk.id+' · '+waiting(risk).length+' waiting':'Potential bottleneck · '+risk.id+' · '+reach(risk).length+' downstream';
+ get('risk').onclick=()=>jump(risk)
+}
+get('prev').onclick=()=>scroll.scrollLeft-=246;get('next').onclick=()=>scroll.scrollLeft+=246;
+for(const f of all)add(get('print'),'p',f.id+' · '+f.name+' ('+f.status+') ← '+(f.depends.join(', ')||'Start'));
+draw(all.map(f=>f.id));
+window.addEventListener('resize',()=>{if(selected&&cards.has(selected.id))focus(selected)});
+document.addEventListener('feature-filter',e=>draw(e.detail))
+})();
+</script>
+</div>

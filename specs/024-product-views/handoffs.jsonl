@@ -1,0 +1,2 @@
+{"task": "T004", "date": "2026-12-31", "state": "progress", "to": "Compass", "done": "Codex synchronized the product views, guidance and tests.", "evidence": "task-map/test_product.py and task-map/test_product.cjs", "next": "Verify the completion record before reporting readiness.", "from": "Codex"}
+{"task": "T005", "date": "2026-12-31", "state": "progress", "to": "Compass", "done": "Verified dependency navigation across eight offline documents.", "evidence": "task-map/test_product.cjs", "next": "Check the synchronized diagrams before owner review.", "from": "Codex"}

@@ -2,7 +2,15 @@
 
 [Executive summary](executive-summary.html) · Purpose, team responsibilities, human decisions and long-term direction.
 
-## Current release · Walk 2.1.13
+## Current release · Walk 2.1.14
+
+**Released 31 December 2026 · Build 2.1.1401** · Interactive dependency maps and synchronized project documents. Start with the [feature map](feature-map.html). Select F8 to see the branches, then select F9 to see how many proposed and paused features depend on it. The [roadmap](roadmap.html) uses the same plan.
+
+[User manual](crewcendo-manual.html) · [Template guide](project-documentation.html) · [Release notes](specs/walk-2.1.14.md) · [Decision](decisions/DEC-0018_2026-12-31_walk-2114-release_v01.html) · [Release manifest](validation/Walk-2.1.14-release.json)
+
+The four feature diagrams are standard in new projects. The task map appears with the first saved backlog. Compass checks documentation, tests, validation and security before and after the owner decision. PromptQuest remains open for family playtesting. No additional agent permissions were granted.
+
+## Previous release · Walk 2.1.13
 
 **Released 31 December 2026 · Build 2.1.1301** · Supervised original code generation. Forge authored an original module in a private staging area. The controller recorded ten transfers. Codex reviewed, tested, corrected and integrated the code.
 
@@ -10,9 +18,11 @@
 
 **PromptQuest remains open for family playtesting.** The completed `@walkbuild` run is locked. For general coordination on eligible ForgeMind tasks use `@walkteam` in Local → Ask. M0-04 remains open for citation coverage. M0-02 stays on hold. Run remains paused.
 
+[Feature map](feature-map.html) · [Roadmap](roadmap.html) · [Task map](task-map.html)
+
 ### Start a project
 
-In Crewcendo.code-workspace choose Tasks → Run Task → Crewcendo · Create missing project documents. Select the existing project folder by entering its path. Complete both standalone HTML drafts, then run Crewcendo · Check project documents. [Project documentation guide](project-documentation.html)
+In Crewcendo.code-workspace choose Tasks → Run Task → Crewcendo · Create missing project documents. Select the existing project folder by entering its path. Complete the narrative drafts, connect features to tasks in specs/product-plan.json and refresh the views. Compass verifies tests, validation, security and documentation before declaring completion. [Project documentation guide](project-documentation.html)
 
 ## Previous release · Walk 2.1.12
 

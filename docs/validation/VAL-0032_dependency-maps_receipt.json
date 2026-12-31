@@ -1,0 +1,32 @@
+{
+  "basis": "de55ef14d51be8617349afdf124e54f16a2fea885f9de9d3cae3921fe4ce1745",
+  "blockers": [],
+  "tests": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Seven product tests, four task-map tests and three project document tests passed. The watcher fixture passed two handoffs and invalid input recovery. Walk 2.1.13 retained ten verified receipts.",
+    "path": "docs/validation/VAL-0032_2026-12-31_dependency-maps_v01.html",
+    "sha256": "2c7b039ce58296ef55e492f976c517c4fe7c48259aa7ecc9814c835fa9a2ca76"
+  },
+  "validation": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "After reloading the VS Code window, saving T005 in Crewcendo changed the four plan revisions together from c87f5a859660 to cae290230300. A read-only comparison confirmed the generated output. Offline Chromium checked arrows, branch selection, filters and keyboard navigation at 320 and 1280 pixels across eight documents. An open browser tab may require a reload.",
+    "path": "docs/validation/VAL-0032_2026-12-31_dependency-maps_v01.html",
+    "sha256": "2c7b039ce58296ef55e492f976c517c4fe7c48259aa7ecc9814c835fa9a2ca76"
+  },
+  "security": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Tests covered malformed markers, altered content, escaped HTML, cyclic dependencies, linked evidence, invalid approvals and trust restrictions. The pages use hashed local scripts. Plan inputs are displayed as text. Evidence hashes detect changes but do not authenticate people.",
+    "path": "docs/validation/VAL-0032_2026-12-31_dependency-maps_v01.html",
+    "sha256": "2c7b039ce58296ef55e492f976c517c4fe7c48259aa7ecc9814c835fa9a2ca76"
+  },
+  "documentation": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Templates, standard instructions, the manual and both project sets include dependency guidance or diagrams. The manual replay passed offline. A completed prerequisite can still await owner acceptance. No family playtest or new release is claimed.",
+    "path": "docs/validation/VAL-0032_2026-12-31_dependency-maps_v01.html",
+    "sha256": "2c7b039ce58296ef55e492f976c517c4fe7c48259aa7ecc9814c835fa9a2ca76"
+  }
+}

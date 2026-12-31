@@ -1,5 +1,5 @@
-"""Initialize or check the two standalone project documents. Uses the standard library."""
-import argparse,html,re
+"""Initialize or check the standalone project documents and product views. Uses the standard library."""
+import argparse,html,re,sys,shutil
 from pathlib import Path
 from html.parser import HTMLParser
 HERE=Path(__file__).resolve().parent
@@ -25,6 +25,8 @@ def run(root,init):
     index=root/'docs'
     if index.is_symlink():raise ValueError('Linked docs folder refused')
     if init:index.mkdir(exist_ok=True)
+    sys.path.insert(0,str(HERE.parents[1]/'task-map'))
+    import product
     errors=[]
     for name,sections in FILES.items():
         f=index/name
@@ -44,11 +46,31 @@ def run(root,init):
         audit=Audit()
         audit.feed(data)
         if 'DRAFT_FIELD' in data or 'PROJECT_NAME' in data:audit.errors.append('replace draft fields')
+        if product.gate.BEGIN.decode() not in data:audit.errors.append('missing managed dependency diagram')
         if not audit.diagram:audit.errors.append('add a labelled diagram')
         if re.search(r'@import|url\(\s*["\x27]?(?!data:|#)[^)]',data,re.I):audit.errors.append('review CSS dependencies')
         for key in sections:
             if key not in audit.ids:audit.errors.append('missing section '+key)
         errors.extend(name+' · '+x for x in audit.errors)
+    if errors:raise ValueError("\n".join(errors))
+    if init:
+        folder=root/'.github/instructions'
+        if (root/'.github').is_symlink() or folder.is_symlink():raise ValueError('Linked instructions refused')
+        folder.mkdir(exist_ok=True,parents=True)
+        target=folder/'completion.instructions.md'
+        if target.is_symlink():raise ValueError('Linked instructions refused')
+        if not target.exists():
+            with target.open('xb') as output:output.write((HERE/'completion.instructions.md').read_bytes())
+        product.refresh(root,init=True)
+        if any((root/'specs').glob('*/tasks.md')) and not (index/'task-map.html').exists():
+            product.render.save(root,product.render.generate(root),False)
+    else:
+        if any((root/'specs').glob('*/tasks.md')):
+            product.render.save(root,product.render.generate(root),True)
+        product.refresh(root,check=True)
+        data=product.model(root)
+        if any(f['state']=='Draft' for f in data['features']):errors.append('Complete the draft product plan')
+        if data['unmapped']:errors.append('Unmapped tasks in product plan')
     if errors:raise ValueError('\n'.join(errors))
     if not init:print('Document structure passed. Check meaning and offline rendering separately.')
 if __name__=='__main__':
