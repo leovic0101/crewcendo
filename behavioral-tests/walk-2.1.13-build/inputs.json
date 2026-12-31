@@ -1,0 +1,19 @@
+{
+  "/Volumes/dev/development/Crewcendo/Crewcendo.code-workspace": "b850be7842d05ee18652ff04e952cb69a6989a4bd6018cbc86bf67f22df60653",
+  "/Volumes/dev/development/PromptQuest/specs/001-flight/spec.md": "31c3114789b596e939a35284d07d7a8b12eeb038c12896491e1489ababc5b441",
+  "/Volumes/dev/development/PromptQuest/specs/001-flight/tasks.md": "e66b9c185a4ef738f02efad8a9749fe5c3d63a0697be068b5aafd0b366be9924",
+  "/Volumes/dev/development/PromptQuest/tests/engine.test.cjs": "26c029a4eb3b60bb548c03c432b4063d3bbc76be5611d16065fe2655d6771425",
+  "/Volumes/dev/development/Crewcendo/agents/compass.agent.md": "db9d150ad5307534be269db9f0356ca8a204bf1d6ef4d698656c13f731e5e971",
+  "/Volumes/dev/development/Crewcendo/agents/forge.agent.md": "562af39a1c4de022a2889bb1d7e9b0309843ada63f5bdafdbdcd1ce684054e43",
+  "/Volumes/dev/development/Crewcendo/agents/probe.agent.md": "b8088a3011682f516404b882360ffde5c88d08ed99717c994098ec52dc847b30",
+  "/Volumes/dev/development/Crewcendo/agents/atlas.agent.md": "2714ed913e9221d1257332aa27b79fbd9add1d5e689d0a6b29efca9dcb8af5dd",
+  "/Volumes/dev/development/Crewcendo/agents/scribe.agent.md": "65bdaff7575e79add9731e056659dda34c7331b13bed90e2e06e88dc5967c9ae",
+  "/Volumes/dev/development/Crewcendo/agents/lens.agent.md": "97308f0935a8548c34710b0f76ba82edc6efd8393066af7754e70d42b8c74d42",
+  "/Volumes/dev/development/Crewcendo/agents/sentinel.agent.md": "7bd2e1719a98936657f5416adcbcc43d94be1e6ae4ba373de4f6427987675920",
+  "/Volumes/dev/development/Crewcendo/agents/anchor.agent.md": "292951e2d1234e1a09a0bacc1e1559cd9c8640b5c6a2676a6f45dce24bcb76e5",
+  "/Volumes/dev/development/Crewcendo/agents/bastion.agent.md": "25f6434467327847a30f4225c377dbd8735d033fa7e454c17615040c5f89ddbc",
+  "/Volumes/dev/development/Crewcendo/agents/scout.agent.md": "5da10aa6ee6250d1660393dc4cdbe22e836ef42e1e728686d92c404844d1f73d",
+  "/Volumes/dev/development/Crewcendo/task-map/map.html": "0c41dda203880d43c49aa5d727ad8a21f79730cc2d10bc301b1e4ee824d32865",
+  "/Volumes/dev/development/Crewcendo/task-map/events.py": "a78256813b9bd617b0fb225ead894502d2db2bfdb21f7fd640f7faa67acf27c8",
+  "/Volumes/dev/development/Crewcendo/task-map/render.py": "d3aef2787aee25b29a26ae62866e7f167dc77eb1743ab497da839233f8227d99"
+}

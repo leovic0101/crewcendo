@@ -2,15 +2,21 @@
 
 [Executive summary](executive-summary.html) · Purpose, team responsibilities, human decisions and long-term direction.
 
-## Current release · Walk 2.1.12
+## Current release · Walk 2.1.13
 
-**Released 30 December 2026 · Build 2.1.1201** · Supervised remediation of ForgeMind M0-04 with the Pause, reduced-motion and evidence visibility checks. Animation retained.
+**Released 31 December 2026 · Build 2.1.1301** · Supervised original code generation. Forge authored an original module in a private staging area. The controller recorded ten transfers. Codex reviewed, tested, corrected and integrated the code.
 
-[Interactive manual](crewcendo-manual.html) · [Operator guide](specs/walk-2.1.12.md) · [Owner decision](decisions/DEC-0016_2026-12-30_walk-2112-release_v01.html) · [Live evidence](validation/VAL-0029_2026-12-30_walk-2112-m004_v01.html) · [Release manifest](validation/Walk-2.1.12-release.json)
+[Interactive manual](crewcendo-manual.html) · [Architecture and design](architecture-and-design.html) · [Owner decision](decisions/DEC-0017_2026-12-31_walk-2113-release_v01.html) · [Pilot evidence](validation/VAL-0030_2026-12-31_walk-2113-promptquest_v01.html) · [Release manifest](validation/Walk-2.1.13-release.json) · [Operator guide](specs/walk-2.1.13.md)
 
-For a new eligible task in ForgeMind use Local → Ask with a named Copilot model and `@walkteam TASK-ID objective`. The ordinary Compass picker requires manual handoffs. The separate `@walkfix` run 736c1e4cb735 is complete and locked. Use the manual to replay its ten transfers offline.
+**PromptQuest remains open for family playtesting.** The completed `@walkbuild` run is locked. For general coordination on eligible ForgeMind tasks use `@walkteam` in Local → Ask. M0-04 remains open for citation coverage. M0-02 stays on hold. Run remains paused.
 
-**Next · M0-04 remains open for citation coverage.** Probe and Scribe should test uncited text outside paragraphs and list items. M0-02 stays on hold for inspection only. Run remains paused.
+### Start a project
+
+In Crewcendo.code-workspace choose Tasks → Run Task → Crewcendo · Create missing project documents. Select the existing project folder by entering its path. Complete both standalone HTML drafts, then run Crewcendo · Check project documents. [Project documentation guide](project-documentation.html)
+
+## Previous release · Walk 2.1.12
+
+[Supervised remediation](specs/walk-2.1.12.md) · [Archived manual](MAN-0009_2026-12-30_walk-2.1.12-user-manual_v01.html)
 
 ## Previous release · Walk 2.1.11
 

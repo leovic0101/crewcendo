@@ -356,6 +356,36 @@
         "echo": false,
         "showReuseMessage": false
       }
+    },
+    {
+      "label": "Crewcendo · Create missing project documents",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-IB",
+        "templates/project-docs/documents.py",
+        "init",
+        "${input:projectDocsFolder}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Crewcendo · Check project documents",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-IB",
+        "templates/project-docs/documents.py",
+        "check",
+        "${input:projectDocsFolder}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
     }
   ],
   "inputs": [
@@ -386,6 +416,11 @@
       "id": "reviewID",
       "type": "promptString",
       "description": "Paste the 24-character Crawl run ID"
+    },
+    {
+      "id": "projectDocsFolder",
+      "type": "promptString",
+      "description": "Existing project folder, absolute path or relative to Crewcendo"
     }
   ]
 }
