@@ -1,0 +1,9 @@
+    # Check raw CSS, since XML entity decoding differs from HTML style parsing.
+    # Approve style changes only after repeating the offline browser controls.
+    reviewed = {
+        "overview": "99829569c86b47cbc97140277e0065616ad6b97b57ce9439b6d8576d5f8a185b",
+        "architecture": "ffc94685f7becc4d3f5c391b819841d3b4ae5490eaf294693ff8c4300745568e",
+    }
+    styles = re.findall(r"<style>(.*?)</style>", page, re.DOTALL)
+    if len(styles) != 1 or hashlib.sha256(styles[0].encode()).hexdigest() != reviewed[name]:
+        raise ValueError("unreviewed offline stylesheet: " + name)

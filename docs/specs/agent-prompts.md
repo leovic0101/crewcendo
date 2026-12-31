@@ -1,8 +1,8 @@
 # Crewcendo · Agent prompt guide
 
-Walk 2.1.11 · [User manual](../crewcendo-manual.html) · [Operator guide](walk-2.1.11.md)
+Walk 2.1.12 · [Repair guide](walk-2.1.12.md) · [User manual](../crewcendo-manual.html) · [Operator guide](walk-2.1.11.md)
 
-In ForgeMind Local → Ask, choose a named Copilot model and send one line such as `@walkteam T29 Draft a verification plan with acceptance evidence and human checks.` Check eligibility on the map first. Compass chooses the specialists. Use the offline replay for the locked M0-04 run. Both findings remain open for remediation.
+In ForgeMind Local → Ask, choose a named Copilot model and send one line such as `@walkteam T29 Draft a verification plan with acceptance evidence and human checks.` Check eligibility on the map first. Compass chooses the specialists. Use the offline replay for the locked M0-04 run. Both CSS fixes were accepted with animation retained. The separate @walkfix installation is locked. For the remaining citation issue, use a fresh planning prompt on an eligible task only, for example `@walkteam M0-04 Plan failing citation tests for unsupported section text, headings and captions on both offline pages. Include passing controls. Keep the task open.` Stop if the controller reports a lock or drift.
 
 The role picker examples below are for manual conversations.
 

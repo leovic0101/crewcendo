@@ -8,15 +8,19 @@
 
 [Executive summary](docs/executive-summary.html) · Purpose, team responsibilities, human decisions and long-term direction.
 
-## Current release · Walk 2.1.11
+## Current release · Walk 2.1.12
 
-Crewcendo local build 2.1.1103 uses the renamed workspace. The tagged release below retains its original build and evidence.
+**Released 30 December 2026 · Build 2.1.1201** · Supervised remediation of ForgeMind M0-04 with the Pause, reduced-motion and evidence visibility checks. Animation retained.
 
-**Released 30 December 2026 · Build 2.1.1102** · Supervised dynamic development-task coordination and automatic handoff tracking for eligible ForgeMind tasks.
+[Interactive manual](docs/crewcendo-manual.html) · [Operator guide](docs/specs/walk-2.1.12.md) · [Owner decision](docs/decisions/DEC-0016_2026-12-30_walk-2112-release_v01.html) · [Live evidence](docs/validation/VAL-0029_2026-12-30_walk-2112-m004_v01.html) · [Release manifest](docs/validation/Walk-2.1.12-release.json)
 
-[Interactive user manual](docs/crewcendo-manual.html) · [Operator guide](docs/specs/walk-2.1.11.md) · [Owner decision](docs/decisions/DEC-0015_2026-12-30_walk-2111-release_v01.html) · [Live evidence](docs/validation/VAL-0028_2026-12-30_walk-2111-m004_v01.html) · [Release manifest](docs/validation/Walk-2.1.11-release.json)
+For a new eligible task in ForgeMind use Local → Ask with a named Copilot model and `@walkteam TASK-ID objective`. The ordinary Compass picker requires manual handoffs. The separate `@walkfix` run 736c1e4cb735 is complete and locked. Use the manual to replay its ten transfers offline.
 
-Use Local → Ask with a named Copilot model and `@walkteam TASK-ID objective`. The ordinary Compass picker requires manual handoffs. Agents can plan, review and draft proposals. Only M0-04 has supplemental source context. The accepted run is locked. **ForgeMind M0-04 remains open to remedy motion overrides and hidden evidence.** M0-02 stays on hold for inspection only.
+**Next · M0-04 remains open for citation coverage.** Probe and Scribe should test uncited text outside paragraphs and list items. M0-02 stays on hold for inspection only. Run remains paused.
+
+## Previous release · Walk 2.1.11
+
+[General coordination](docs/specs/walk-2.1.11.md) · [Archived manual](docs/MAN-0008_2026-12-30_walk-2.1.11-user-manual_v01.html)
 
 ## Previous release · Walk 2.1.10
 

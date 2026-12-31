@@ -40,3 +40,5 @@ Review snapshots are advisory. Use the internal 2.0.7 controller for the single 
 [DEC-0014 · Walk 2.1.10 dynamic orchestration and tracking](DEC-0014_2026-12-30_walk-2110-release_v01.html) · [Manual](../MAN-0007_2026-12-30_walk-2.1.10-user-manual_v01.html)
 
 [DEC-0015 · Walk 2.1.11 supervised task coordination](DEC-0015_2026-12-30_walk-2111-release_v01.html) · [Manual](../MAN-0008_2026-12-30_walk-2.1.11-user-manual_v01.html) · [Executive summary](../RPT-0002_2026-12-30_walk-2111-executive-summary_v01.html)
+
+[DEC-0016 · Walk 2.1.12 supervised remediation](../decisions/DEC-0016_2026-12-30_walk-2112-release_v01.html) · [Manual](../MAN-0009_2026-12-30_walk-2.1.12-user-manual_v01.html) · [Evidence](../validation/VAL-0029_2026-12-30_walk-2112-m004_v01.html)

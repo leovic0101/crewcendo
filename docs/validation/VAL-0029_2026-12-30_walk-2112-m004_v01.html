@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none'"><title>Crewcendo · Walk 2.1.12 decision</title>
+<style>*{box-sizing:border-box}body{max-width:1020px;padding:3vw;margin:auto;background:#eef3f6;color:#163347;font:17px/1.55 system-ui}section,header{padding:clamp(15px,3vw,32px);background:white;border-radius:16px;margin:16px 0}header{background:#123549;color:white}small{letter-spacing:1px;color:#94eacb}h1{font-size:clamp(28px,4.5vw,46px);line-height:1.15}h2{font-size:22px;margin:0 0 10px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}code{overflow-wrap:anywhere}details{border-top:1px solid #d2dbe0;padding:12px 0}summary{cursor:pointer;font-weight:640}summary:hover,summary:focus{color:#046852}.choice{border-left:6px solid #d68924}.flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.flow span{padding:6px 9px;border-radius:8px;background:#e1f3ea;color:#195645}.flow .lead{background:#e5edf9;color:#204063}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.grid div{background:#f0f6f7;padding:14px;border-radius:10px}.grid b{display:block;font-size:22px}li{margin-bottom:10px}footer{font-size:14px}</style>
+<header><small>CREWCENDO　/　WALK 2.1.12　/　30 DEC 2026</small>
+<h1>Can we keep the animation and trust the checks?</h1>
+<p>Both ForgeMind pages already worked. The tests could still pass when new styles broke Pause, ignored reduced motion or hid the evidence. The new checks caught every tested change.</p></header>
+<section class="choice"><h2>One decision pending</h2>
+<p><b>Recommendation · Accept supervised repair build 2.1.1201 and the two local CSS regression fixes with animation retained.</b> Keep M0-04 open for the separate citation issue, dependency and human checks. M0-02 remains on hold. This decision grants no publication, product acceptance or device authority.</p>
+<div class="grid"><div><b>10 of 10</b>handoffs verified</div><div><b>131 of 131</b>development tests passed</div><div><b>14 of 14</b>browser faults detected</div></div></section>
+<section><h2>One prompt, five specialists</h2>
+<p>ForgeMind workspace · VS Code Copilot Chat · Local / Ask · GPT-6.1 Terra · 90 seconds. Each specialist returned to Compass before the next dispatch.</p>
+<div class="flow"><span class="lead">Compass</span> → <span>Probe</span> → <span>Forge</span> → <span>Lens</span> → <span>Atlas</span> → <span>Sentinel</span> → <span class="lead">Compass → You</span></div>
+<p>Compass chose Lens and Atlas and managed the order within policy. Independent Probe, bounded Forge and final Sentinel were required. Each role used a fresh Copilot request with project guidance under the same account. No agent received tools or direct write access.</p>
+<details><summary>What each role contributed</summary><ul>
+<li>Probe identified the CSS weakness and questioned unsupported claims.</li>
+<li>Forge selected transparent evidence rows as the extra test. A local controller built and tested prewritten code. Forge did not author an unrestricted patch.</li>
+<li>Lens called for keyboard, motion and accessibility checks.</li>
+<li>Atlas preferred static diagrams to simplify verification.</li>
+<li>Sentinel recommended holding task closure and verifying test discovery, rendering and citation coverage. Compass returned the choice to the owner.</li></ul>
+<p>Codex verified the candidate, integrated it locally and added a separate browser suite after the agent review. Sentinel did not run that suite.</p></details>
+<details><summary>Ten recorded transfers and task map revisions</summary><p>Baseline 3c31417e6171. A separate observer captured the starting map and ten updates. All eleven opened offline. The audit checked response order, journal entries and the exact maps before subsequent calls.</p><ol><li>Compass → Probe · <code>2f09068bca0e</code></li><li>Probe → Compass · <code>d1f40f8f2fbc</code></li><li>Compass → Forge · <code>ab89b92ba1cd</code></li><li>Forge → Compass · <code>1341241e6176</code></li><li>Compass → Lens · <code>c433f4228f3a</code></li><li>Lens → Compass · <code>16b090bf60f3</code></li><li>Compass → Atlas · <code>3243acfc6b4a</code></li><li>Atlas → Compass · <code>6c48a5f7dd8e</code></li><li>Compass → Sentinel · <code>b6548bc02147</code></li><li>Sentinel → Compass · <code>41ba49a97e88</code></li></ol></details>
+</section>
+<section><h2>What changed in ForgeMind</h2>
+<p><b>Before</b> · The previous checks accepted ten changed copies, five per page. The negative tests failed as expected.</p>
+<p><b>After</b> · Both originals pass. Any change to reviewed stylesheet text now requires review. The default suite rejected all ten copies. Both added tests appeared in discovery. The original helper alone still accepts the mutations.</p>
+<p><b>Browser evidence</b> · Offline Chromium detected forced motion during Pause and reduced motion plus five ways of hiding rows, quotes or the register on each page. Each original had 38 reachable entries and 47 working references. Keyboard checks covered Space, Enter and Back. Layouts fit down to 320 pixels.</p>
+<details><summary>Why two kinds of checks?</summary><p>The Python tests detect stylesheet drift, even a harmless edit. The reduced-motion fixture uses trace on both pages. Only the architecture page defines trace. The browser tests use scan for overview and trace for architecture to prove that animation actually resumes on broken copies. A digest cannot prove accessibility. Independently review changes before refreshing it.</p>
+<p>Eleven controller tests and six host checks passed separately, covering permissions, invalid routes, tool requests, stale state, missing map refresh and other stop conditions.</p></details></section>
+<section><h2>What remains open</h2>
+<p>Probe and Sentinel identified a separate gap. A synthetic uncited assertion placed directly inside a section passed validation on both pages. No inaccurate original claim was established. Assign Probe and Scribe to agree which text needs a citation and add negative tests before closing M0-04.</p>
+<p>M0-01 remains open. VoiceOver, actual 400% zoom and human readability still need verification. The ForgeMind remediation guide covers these checks. No print or production trial took place.</p></section>
+<section><h2>Alternatives and cost</h2>
+<p><b>Retain animation</b> · No page rewrite. Use the fast Python checks on every run and local Chromium for style reviews. The tradeoff is reviewing even cosmetic changes.</p>
+<p><b>Switch to static diagrams</b> · Fewer motion cases in the long term. Requires changing both pages and their test contract. It still needs evidence visibility checks.</p>
+<p><b>Defer</b> · Keep this candidate unaccepted and request broader citation coverage first. This delays adopting two independently tested protections.</p></section>
+<section><details><summary>Exact request and local evidence identifiers</summary>
+<pre>@walkfix M0-04 Remediate the motion overrides and hidden evidence gaps on both offline pages. Prepare and verify the bounded test-first repair. Keep the task open for one final human decision.</pre>
+<p>Run <code>736c1e4cb7359a2f6b28764d9eb944c09388387e6c29f86698aa66a6805844f8</code></p><p>tests/test_m0_style_guard.py · SHA-256 <code>2b76545ffcc764fd0291c25880c747266c22b238dc3b2d8724aa4eba2386b2fe</code></p>
+<p>tools/check_m0_browser.cjs · SHA-256 <code>407db4f63d06b7a9e71708f2a36dbca16a9e2b0e04f4bdb5696b8bebb7114cb5</code></p>
+<p>Replay procedures are in Crewcendo docs/specs/walk-2.1.12.md and ForgeMind docs/agents/m0-04-remediation.md. This offline report records no approval.</p></details></section>
+<footer>VAL-0029 · Supervised development only · Local working changes</footer></html>
