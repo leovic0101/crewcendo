@@ -1,0 +1,39 @@
+{
+  "workspace": "ForgeMind.code-workspace",
+  "roots": [
+    "forgemind",
+    "Crewcendo",
+    "juriscope/juriscope",
+    "PromptQuest"
+  ],
+  "policy": [
+    ".github/copilot-instructions.md",
+    ".specify/memory/constitution.md",
+    "docs/agents/Team.md"
+  ],
+  "permissions": [
+    "policy-read",
+    "synthetic-review"
+  ],
+  "sections": {
+    "specs/001-local-print/spec.md": [
+      "# ",
+      "- **SUP-01",
+      "- **HITL-01",
+      "| AT-02 "
+    ],
+    "specs/001-local-print/plan.md": [
+      "# ",
+      "Build one local",
+      "## Execution sequence",
+      "1. "
+    ],
+    "specs/001-local-print/tasks.md": [
+      "# ",
+      "Every item",
+      "[Compass]",
+      "## M0",
+      "Scope and decisions"
+    ]
+  }
+}

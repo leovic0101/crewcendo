@@ -20,14 +20,20 @@ for(const root of process.argv.slice(4)){
    assert((await p.innerText('#dg-focus')).includes('Requires\nNone'));
    await p.focus('#dg-risk');await p.keyboard.press('Enter');
    const isCrew=graph.features.some(x=>x.id==='MAP');
+   const transferred=isCrew&&graph.features.find(x=>x.id==='F12')?.status==='Accepted';
    const delivered=isCrew&&graph.features.find(x=>x.id==='F11')?.status==='Accepted';
    const repaired=isCrew&&graph.features.find(x=>x.id==='F10')?.status==='Accepted';
    const released=isCrew&&graph.features.find(x=>x.id==='F9').status==='Accepted';
-   assert((await p.innerText('#dg-focus')).includes(delivered?'2 unfinished downstream':repaired?'3 unfinished downstream':released?'4 unfinished downstream':isCrew?'5 unfinished downstream':'3 unfinished downstream'));
+   assert((await p.innerText('#dg-focus')).includes(transferred?'1 unfinished downstream':delivered?'2 unfinished downstream':repaired?'3 unfinished downstream':released?'4 unfinished downstream':isCrew?'5 unfinished downstream':'3 unfinished downstream'));
    await p.click('#dg-current');
-   assert.equal(await p.locator('.dg-card[aria-pressed=true]').getAttribute('data-key'),delivered?'F12':repaired?'F11':released?'F10':isCrew?(graph.features.find(x=>x.id==='MAP').status==='Accepted'?'F9':'MAP'):'P4');
+   assert.equal(await p.locator('.dg-card[aria-pressed=true]').getAttribute('data-key'),transferred?'F13':delivered?'F12':repaired?'F11':released?'F10':isCrew?(graph.features.find(x=>x.id==='MAP').status==='Accepted'?'F9':'MAP'):'P4');
    await p.locator('#dg-focus button').first().click();
-   assert.equal(await p.locator('.dg-card[aria-pressed=true]').getAttribute('data-key'),delivered?'F11':repaired?'F10':released?'F9':isCrew?'F8':'P3');
+   assert.equal(await p.locator('.dg-card[aria-pressed=true]').getAttribute('data-key'),transferred?'F12':delivered?'F11':repaired?'F10':released?'F9':isCrew?'F8':'P3');
+   if(transferred){
+    assert.equal(graph.features.find(x=>x.id==='F13').status,'Paused');
+    await p.locator('#dg-focus button').first().click();
+    assert.equal(await p.locator('.dg-card[aria-pressed=true]').getAttribute('data-key'),'F11');
+   }
    if(delivered){
     await p.locator('#dg-focus button').first().click();
     assert.equal(await p.locator('.dg-card[aria-pressed=true]').getAttribute('data-key'),'F10');

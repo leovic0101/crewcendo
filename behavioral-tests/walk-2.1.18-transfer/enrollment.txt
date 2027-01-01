@@ -1,0 +1,3 @@
+ForgeMind.code-workspace matched. Denied untrusted, extra, wrong, missing, cancelled and hooks off.
+Crewcendo.code-workspace matched. Denied untrusted, extra, wrong, missing, cancelled and hooks off.
+TR-01 full check with simulated VS Code and memory files: approved policy passed, changed policy rejected with project drift, reversed roots rejected. check(t) precedes sendRequest. No live policy mutation.

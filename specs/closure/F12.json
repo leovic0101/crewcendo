@@ -1,0 +1,39 @@
+{
+  "basis": "d816af461590253a29bd3482f6daf9d36038b0ad5e988e94b10aa45ffa5e365f",
+  "blockers": [],
+  "tests": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Thirteen delivery tests, extension route checks and paired offline browser checks passed. Baseline reopened.",
+    "path": "docs/decisions/DEC-0023_2026-12-31_walk-2118-forgemind_v01.html",
+    "sha256": "58e1e7ab575fdf32a4df45378881637286ea8fe01d43be11ac28cb3c3b1daf9e"
+  },
+  "validation": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Compared ZIP, HTML, checked installation and independent extraction. Replayed 19 model inputs and 18 handoffs offline.",
+    "path": "docs/decisions/DEC-0023_2026-12-31_walk-2118-forgemind_v01.html",
+    "sha256": "58e1e7ab575fdf32a4df45378881637286ea8fe01d43be11ac28cb3c3b1daf9e"
+  },
+  "security": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Synthetic fixture, verified baseline and browser script pins, no agent tools. Scoped local review only. Digest and local account limitations in DEC-0023.",
+    "path": "docs/decisions/DEC-0023_2026-12-31_walk-2118-forgemind_v01.html",
+    "sha256": "58e1e7ab575fdf32a4df45378881637286ea8fe01d43be11ac28cb3c3b1daf9e"
+  },
+  "documentation": {
+    "result": "pass",
+    "reviewer": "Codex",
+    "summary": "Operator guide, risk review and synchronized diagrams. Stable mission and architecture remain applicable. No release or acceptance recorded.",
+    "path": "docs/decisions/DEC-0023_2026-12-31_walk-2118-forgemind_v01.html",
+    "sha256": "58e1e7ab575fdf32a4df45378881637286ea8fe01d43be11ac28cb3c3b1daf9e"
+  },
+  "acceptance": {
+    "by": "Project owner",
+    "basis": "d816af461590253a29bd3482f6daf9d36038b0ad5e988e94b10aa45ffa5e365f",
+    "result": "accepted",
+    "path": "docs/decisions/DEC-0024_2026-12-31_walk-2118-release_v01.html",
+    "sha256": "1327e81bb0789fe7cded62ec806f9a36921e5f9e5bc05361c8b5dda23314f09b"
+  }
+}

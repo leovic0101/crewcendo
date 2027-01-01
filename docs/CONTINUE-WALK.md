@@ -2,13 +2,21 @@
 
 [Executive summary](executive-summary.html) · Purpose, team responsibilities, human decisions and long-term direction.
 
-## Current release · Walk 2.1.17
+## Current release · Walk 2.1.18
+
+**Build 2.1.1805 · 31 December 2026** · The owner accepted the supervised ForgeMind workspace trial. Open the [offline viewer](../apps/forgemind-lens/Handoff-Lens.html) locally. Search for **changed** to see why the simulated print job stays on hold. [Downloadable ZIP](../apps/forgemind-lens/Handoff-Lens.zip) · [Installation and recovery](specs/walk-2.1.18.md)
+
+[User manual](crewcendo-manual.html) · [Interactive review](decisions/DEC-0023_2026-12-31_walk-2118-forgemind_v01.html) · [Owner acceptance](decisions/DEC-0024_2026-12-31_walk-2118-release_v01.html) · [Release checks](validation/VAL-0039_2026-12-31_walk-2118-release_v01.html) · [Manifest](validation/Walk-2.1.18-release.json)
+
+Compass requested changes. Further checks on the same build verified all 18 transfers, policy rejection and safe stops after interrupted handoffs. The one-use session `0016956f75fa` remains locked. Scope covers a fixed, inspection-only development workflow. No print authority or unrestricted task execution was granted. Run stays paused. **PromptQuest remains open for family playtesting.**
+
+## Previous release · Walk 2.1.17
 
 **Build 2.1.1709 · 31 December 2026** · Supervised local delivery of Handoff Lens. Open the [offline viewer](../apps/handoff-lens/Handoff-Lens.html) from a local checkout, or use the [ZIP](../apps/handoff-lens/Handoff-Lens.zip) and [installation guide](specs/walk-2.1.17.md). Select Probe in the example to see four handoffs.
 
-[User manual](crewcendo-manual.html) · [Interactive review](decisions/DEC-0021_2026-12-31_walk-2117-handoff-lens_v01.html) · [Owner acceptance](decisions/DEC-0022_2026-12-31_walk-2117-release_v01.html) · [Release checks](validation/VAL-0038_2026-12-31_walk-2117-release_v01.html) · [Manifest](validation/Walk-2.1.17-release.json)
+[Archived manual](MAN-0014_2026-12-31_walk-2.1.17-user-manual_v01.html) · [Interactive review](decisions/DEC-0021_2026-12-31_walk-2117-handoff-lens_v01.html) · [Owner acceptance](decisions/DEC-0022_2026-12-31_walk-2117-release_v01.html) · [Release checks](validation/VAL-0038_2026-12-31_walk-2117-release_v01.html) · [Manifest](validation/Walk-2.1.17-release.json)
 
-Compass requested changes. The owner accepted the unchanged package after additional local verification. Run `e22aa791661b` is locked. Use the offline audit for replay. The next proposal is F12, repeating the workflow in a second project under separately reviewed permissions. **PromptQuest remains open for family playtesting.**
+Compass requested changes. The owner accepted the unchanged package after additional local verification. Run `e22aa791661b` is locked. Use the offline audit for replay. F12 followed in 2.1.18. Use the original checkout for historical replay. **PromptQuest remains open for family playtesting.**
 
 ## Previous release · Walk 2.1.16
 

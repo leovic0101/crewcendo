@@ -1,0 +1,2 @@
+# Supervised transfer
+Use the released portable viewer as rollback. Reuse its browser contract, constrained expression grammar and checked installer. Test the profile against both root lists, then run the ForgeMind enrollment once. Map each handoff in F12. Verify a clean install twice and reconstruct the private evidence before presenting the decision. Only synthetic fixtures and approved policy go to Copilot. No changes to the printing product backlog.

@@ -1,0 +1,74 @@
+[
+  {
+    "task": "DEMO",
+    "state": "progress",
+    "to": "Forge",
+    "done": "Trace a simulated request for a dual-extruder job.",
+    "evidence": "Fictional example 1",
+    "next": "Inspect the next example",
+    "from": "Compass"
+  },
+  {
+    "task": "DEMO",
+    "state": "progress",
+    "to": "Compass",
+    "done": "Drafted a synthetic proposal. No machine is connected.",
+    "evidence": "Fictional example 2",
+    "next": "Inspect the next example",
+    "from": "Forge"
+  },
+  {
+    "task": "DEMO",
+    "state": "progress",
+    "to": "Probe",
+    "done": "Check whether the proposed file matches the reviewed digest.",
+    "evidence": "Fictional example 3",
+    "next": "Inspect the next example",
+    "from": "Compass"
+  },
+  {
+    "task": "DEMO",
+    "state": "progress",
+    "to": "Compass",
+    "done": "Detected a changed file. Prior consent cannot cover it.",
+    "evidence": "Fictional example 4",
+    "next": "Inspect the next example",
+    "from": "Probe"
+  },
+  {
+    "task": "DEMO",
+    "state": "progress",
+    "to": "Probe",
+    "done": "Recheck the simulated refusal with a replacement file.",
+    "evidence": "Fictional example 5",
+    "next": "Inspect the next example",
+    "from": "Compass"
+  },
+  {
+    "task": "DEMO",
+    "state": "progress",
+    "to": "Compass",
+    "done": "Verified independently that a changed digest remains blocked.",
+    "evidence": "Fictional example 6",
+    "next": "Inspect the next example",
+    "from": "Probe"
+  },
+  {
+    "task": "DEMO",
+    "state": "progress",
+    "to": "Sentinel",
+    "done": "Review the evidence for any implied permission.",
+    "evidence": "Fictional example 7",
+    "next": "Inspect the next example",
+    "from": "Compass"
+  },
+  {
+    "task": "DEMO",
+    "state": "progress",
+    "to": "Compass",
+    "done": "Keep the job on hold. A human must review any new proposal.",
+    "evidence": "Fictional example 8",
+    "next": "Decision left open",
+    "from": "Sentinel"
+  }
+]

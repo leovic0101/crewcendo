@@ -355,13 +355,47 @@
       "story": "I want the same process to work across projects without custom controllers.",
       "proof": "A second project runs the same protected workflow under its own reviewed permissions.",
       "owner": "Compass",
-      "tasks": [],
+      "tasks": [
+        "028-forgemind-transfer"
+      ],
       "depends": [
         "F11"
       ],
-      "state": "Proposed",
+      "state": "Track",
       "evidence": "",
-      "next": "Compare the same workflow in two independently enrolled projects."
+      "next": "Review the ForgeMind transfer, scoped permissions and offline evidence.",
+      "files": [
+        "behavioral-tests/walk-2.1.18-transfer/audit.py",
+        "behavioral-tests/walk-2.1.18-transfer/baseline.html",
+        "behavioral-tests/walk-2.1.18-transfer/browser.cjs",
+        "behavioral-tests/walk-2.1.18-transfer/controller.py",
+        "behavioral-tests/walk-2.1.18-transfer/deep.cjs",
+        "behavioral-tests/walk-2.1.18-transfer/extension.js",
+        "behavioral-tests/walk-2.1.18-transfer/install.py",
+        "behavioral-tests/walk-2.1.18-transfer/lens.html",
+        "behavioral-tests/walk-2.1.18-transfer/package.json",
+        "behavioral-tests/walk-2.1.18-transfer/permit.py",
+        "behavioral-tests/walk-2.1.18-transfer/previous-plan.json",
+        "behavioral-tests/walk-2.1.18-transfer/profile.json",
+        "behavioral-tests/walk-2.1.18-transfer/runner.py",
+        "behavioral-tests/walk-2.1.18-transfer/sample.json",
+        "behavioral-tests/walk-2.1.18-transfer/setup.py",
+        "behavioral-tests/walk-2.1.18-transfer/test_delivery.py",
+        "behavioral-tests/walk-2.1.18-transfer/test_extension.cjs",
+        "behavioral-tests/walk-2.1.18-transfer/usability.cjs",
+        "behavioral-tests/walk-2.1.18-transfer/verify17.cjs",
+        "behavioral-tests/walk-2.1.18-transfer/inputs.json",
+        "behavioral-tests/walk-2.1.18-transfer/test_profile.cjs",
+        "specs/028-forgemind-transfer/tasks.md",
+        "specs/028-forgemind-transfer/spec.md",
+        "specs/028-forgemind-transfer/plan.md",
+        "specs/028-forgemind-transfer/handoffs.jsonl",
+        "apps/forgemind-lens/Handoff-Lens.html",
+        "apps/forgemind-lens/Handoff-Lens.zip",
+        "apps/forgemind-lens/install.py",
+        "apps/forgemind-lens/rule.txt",
+        "apps/forgemind-lens/README.md"
+      ]
     },
     {
       "id": "F13",
