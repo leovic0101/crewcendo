@@ -1,5 +1,5 @@
 {
-  "goal": "Give one brief, follow the work and decide whether to accept the result. The proposed Walk finish line is one locally runnable feature delivered under supervision.",
+  "goal": "Walk is complete. Use one brief, inspect handoffs and make one final human decision within an enrolled workflow. Run is paused until the owner explicitly resumes it.",
   "target": "WALK",
   "milestones": [
     {
@@ -26,15 +26,15 @@
     {
       "id": "WALK",
       "name": "Walk · Complete feature delivery",
-      "status": "Proposed",
-      "exit": "Suggested target for discussion. Demonstrate a complete feature without manual relays or a task-specific repair menu.",
-      "date": ""
+      "status": "Delivered",
+      "exit": "Delivered through Walk 2.1.18 build 2.1.1805. Local supervised delivery and second-project validation. See docs/Walk-stable.html.",
+      "date": "2027-01-01"
     },
     {
       "id": "RUN",
       "name": "Run · Autonomous delivery",
       "status": "Paused",
-      "exit": "The owner paused Run. Reassess identity, recovery and authority before any expansion.",
+      "exit": "Owner paused all Run work, including 3.0.1. Gather experience on two projects before reassessing. No automatic restart.",
       "date": ""
     }
   ],
@@ -412,6 +412,24 @@
       "state": "Paused",
       "evidence": "docs/CONTINUE-RUN.md · historical investigation only.",
       "next": "Remain paused pending owner direction."
+    },
+    {
+      "id": "R301",
+      "name": "Run 3.0.1 · Supervised repair trial",
+      "area": "Build and verify",
+      "milestone": "RUN",
+      "story": "Reproduce a defect independently and test a local fix before integration.",
+      "proof": "Failing example, valid control, verified candidate and review of unsupported handoffs.",
+      "owner": "Compass",
+      "tasks": [
+        "029-run301-reader"
+      ],
+      "depends": [
+        "F12"
+      ],
+      "state": "Paused",
+      "evidence": "VAL-0041 documents a separate trial. No Run implementation ships with Walk.",
+      "next": "Preserve unresolved routing and independent reproduction questions until explicit owner direction."
     },
     {
       "id": "F14",

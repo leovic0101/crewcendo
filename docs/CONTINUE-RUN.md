@@ -1,6 +1,14 @@
 # Run roadmap and engineering handoff
 
-**Paused by owner on 26 December 2026.** [Start with Walk 2.0.7](CONTINUE.md). This document contains the diagnosis. Keep it out of any blind Sentinel session. A file or an old request is not permission to restart the experiment.
+**Paused until further notice by the owner on 1 January 2027. Use [Walk stable](Walk-stable.html) for the next projects. Do not run new trials or resume automatically.** [Current results](validation/VAL-0041_2027-01-01_run-301-reader_v01.html) · [Open tasks](../specs/029-run301-reader/tasks.md)
+
+## Archived trial context
+
+The follow-up local reviews did not prove a valid failure and passing control together. No new Forge handoff qualified. The routing prototype and grader working changes are outside the stable tag. Keep the reader candidate separate.
+
+The owner formally accepted only the narrow VAL-0040 grader repair. The integrated parser matches its reviewed SHA-256. The reader candidate is separate. Compass made an unsupported recommendation in the first attempt, then routed a reproduced failure in a fresh trial. Preserve the earlier attempts. The original blind-discovery goal remains open. The host supplied an unlabelled test sweep and the specialist authored a separate reproduction. Historical Walk sign-offs and broad autonomous authority are separate. The architecture and operator manual remain those of the released Walk build because no new user-facing workflow has shipped.
+
+Keep this file and the validation documents out of blind agent inputs. The historical notes below describe the original pause and are superseded for this trial.
 
 ## Intended outcome
 
@@ -8,7 +16,7 @@ Move from a fixed, supervised workflow to genuine model-assisted work. Keep role
 
 | Proposed milestone | Capability | Minimum evidence |
 |---|---|---|
-| 3.0.1 · Open, paused | Live Compass, Forge and Sentinel collaboration | Native profile identity, blind local discovery, reproducible failure, Forge-authored change, unchanged tests, end-to-end rerun and readable evidence |
+| 3.0.1 · Paused | Live Compass, Forge and Sentinel collaboration | Native profile identity, blind local discovery, reproducible failure, Forge-authored change, unchanged tests, end-to-end rerun and readable evidence |
 | 3.0.2 | Controlled routing | Allowed handoff reaches the assigned recipient. Wrong, expired and replayed work is refused. |
 | 3.0.3 | Specification-driven planning | One objective becomes a traceable Spec Kit plan with owners, dependencies, evidence and escalation for real decisions. |
 | 3.0.4 | Isolated development | A new feature is implemented in a disposable scope. Protected tests and unrelated files stay unchanged. |
@@ -42,4 +50,4 @@ The original project and controller remain the authority. Unreleased investigati
 4. After independent reproduction, send the verified finding to the actual local Forge. Keep the prior release immutable. Stage the smallest executable fix in a new candidate. Run the same reproduction, protected suite, original behavioral tests and complete evaluator before and after. Record role identities, input digests, test digests, exact diff, durations, residual risks and stops. A comment-only change is insufficient.
 5. Rerun the chain on the Mac, verify clean extraction, provide manual replication steps and issue a new standalone report revision under `docs/validation/`. Let the operator make one final decision only when evidence supports it. A report cannot confer approval.
 
-**Current next action is Walk only.** The above is historical handoff context.
+The above records the original handoff. See the current trial at the top of this file.

@@ -1,0 +1,44 @@
+{
+  "tag": "walk-stable-2.1.18",
+  "baseline": "5fa54ff0f75843737421cd355787c3afec3436ca",
+  "build": "2.1.1805",
+  "date": "2027-01-01",
+  "Walk": "Delivered for supervised use",
+  "Run": "Paused until explicit owner direction",
+  "scope": "Phase closeout. No new implementation or authorization. Historical trial summaries retained for continuity.",
+  "guide": "docs/Walk-stable.html",
+  "historical_verification": {
+    "manifest_entries": 51,
+    "delivery_tests": 13,
+    "transfers": 18,
+    "interrupted_handoffs": 4,
+    "clean_recovery": true,
+    "note": "Historical test requires the original plan. January data triggered the expected checksum refusal. The December plan passed and the January plan was restored."
+  },
+  "updated_baseline_files": [
+    "docs/architecture-and-design.html",
+    "docs/executive-summary.html",
+    "docs/feature-map.html",
+    "docs/roadmap.html",
+    "docs/task-map.html",
+    "specs/product-plan.json"
+  ],
+  "sha256": {
+    ".github/README.md": "e8b5104b7b6aa262d85199c8f0b4e849c49ed0804200cdd463ff7f331b1e0144",
+    "WALK.md": "a7c5a5b06a7b059836bfb6b63ddfb9bd2537362265884f3badafbcec7df3c21b",
+    "docs/CONTINUE-RUN.md": "c6591aba40b885e01c93303214b435972f905c7985859ab66f87b5939048ddf3",
+    "docs/Walk-stable.html": "7a76d73ea8d9e3b4e068b6be74f10680e33a848d2a8ae6d0a6e75dec9918aa7d",
+    "docs/architecture-and-design.html": "9cda3c8c519f1e3dea939b06b20ce4c78625eaedde70db1adcee5fcca3502db5",
+    "docs/executive-summary.html": "0e1217e0d0c392de184b9f340c2aa22988c8a8404fdf5229770b905611b13a20",
+    "docs/feature-map.html": "b222b4fe7ed9fa18ddc706c2b48afe6da411938edc1000ef2eea92ccf050c6c5",
+    "docs/roadmap.html": "5980aec8a40a084ec5dc6f5c3e561a7a21f745fabf263b548453a4662749cc30",
+    "docs/task-map.html": "8383d59d7d446032a6f02677589c5d139a354bf3be3813b715ee3fbabaa771bc",
+    "docs/validation/VAL-0040_2027-01-01_run-301-candidate_v01.html": "0635078a87fbe3e085c435864c09b811e3ba2bd3e6bb397df43e39ceef15b54c",
+    "docs/validation/VAL-0041_2027-01-01_run-301-reader_v01.html": "dae82177091e1451d07d5661110dd629f74808a1086a1f5f50b8d6190fea072c",
+    "specs/029-run301-reader/handoffs.jsonl": "46be5172558f6377c128f30e458b5690c3441d14d1f21ef7e014d586987bbb65",
+    "specs/029-run301-reader/plan.md": "c23a008dc5c39c2c9730c428db61fee757403a61e24815fb9ad5779f206cf37a",
+    "specs/029-run301-reader/spec.md": "52d5172766ec0a96369121cd9244c1fee86e040514efb09c79bb3b752eed05a2",
+    "specs/029-run301-reader/tasks.md": "4200cb9ceb0b36b8ef60ce75c0eda98fbdca5d0a82b2e719991d07141cc956d2",
+    "specs/product-plan.json": "b0c305d6b781ba1719dcb83e6a4bb3c1f48056305ef74aae0c971ce88cb34112"
+  }
+}

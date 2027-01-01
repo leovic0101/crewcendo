@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none'"><title>Crewcendo | Run 3.0.1 · Reader trial</title>
+<style>*{box-sizing:border-box}body{max-width:980px;margin:auto;padding:3vw;font:17px/1.55 system-ui;background:#edf3f4;color:#14374a;overflow-wrap:anywhere}header,section,details{margin:14px 0;padding:clamp(16px,3vw,32px);border-radius:15px;background:white}header{background:#103648;color:white}small{color:#92e4d2;letter-spacing:.1em}h1{line-height:1.1;font-size:clamp(30px,5vw,48px)}summary{font-weight:bold;cursor:pointer}pre{white-space:pre-wrap;background:#f2f6f6;padding:14px;font:14px/1.5 monospace}.flow{display:flex;gap:8px;flex-wrap:wrap}.flow div{flex:1 0 126px;background:#e2f3ee;padding:14px;border-radius:10px}.flow div:last-child{background:#ffedcb}h2{margin-top:0}@media(prefers-reduced-motion:no-preference){.flow div{animation:pulse 1s ease both}.flow div:nth-child(2){animation-delay:1s}.flow div:nth-child(3){animation-delay:2s}.flow div:nth-child(4){animation-delay:3s}@keyframes pulse{50%{background:#70d8c3}}}</style>
+<header><small>CREWCENDO　 /　 VAL-0041　 /　 1 JAN 2027</small><h1>When one short row breaks the map</h1><p>Run 3.0.1 stays open. The accepted grader repair is integrated. The new reader change is a separate candidate.</p></header>
+<section><h2>What the team demonstrated</h2><div class="flow"><div><b>Compass →</b><br>Selected Sentinel</div><div><b>Sentinel →</b><br>Found a crash</div><div><b>Compass →</b><br>Routed to Forge</div><div><b>Forge →</b><br>Fixed the parser</div><div><b>Owner</b><br>Review pending</div></div>
+<p>Three of 18 Markdown samples crashed when the reader looked for a second cell that was missing. All three now yield a task. The other 15 results matched exactly, including expected validation errors. All four original tests passed on both versions. Six generated pages opened offline in Chromium and responded to task selection.</p>
+<p><b>Recommendation</b> — Keep the patch in review. The task ID remains visible but a missing description produces an empty title. A visible “Description missing” label would be clearer. Rejecting incomplete rows instead would keep the previous map intact at the cost of losing the refresh. Neither alternative was implemented.</p></section>
+<section><h2>How independent was this?</h2><p>Native local Copilot CLI profiles shared one Ollama gemma4:26b model. The host mediated requests and checked outputs. The first Compass recommendation was unsupported and was blocked. A later reader submission lacked a control. A separate state review returned no verified response. Blind parser inputs repeated the same case.</p>
+<p>The host generated an unlabelled 18-input sweep before diagnosis. Sentinel chose samples 1 and 2, diagnosed the unsafe second-cell access and supplied a separate short-row test and control. The host extracted literal Markdown from its differently formatted reply. The first sample has matching one-cell header and data widths, so the failure is broader than Sentinel's header mismatch explanation. Both failures and controls repeated twice. Forge received the finding, code and results without a suggested correction. Its first patch failed syntax. The only repair feedback was Python’s compiler error.</p>
+<p>Compass’s closing message incorrectly called this Crawl 1.1. Its blank-title concern was confirmed. No agent authorized integration. This demonstrates an assisted discovery and a working repair. Fully independent discovery from source alone and reliable autonomous routing remain unproven.</p></section>
+<details><summary>Reproduction and exact patch</summary><p>Selected sweep case and control</p><pre>| ID |
+| --- |
+| T001 |
+</pre><pre>| ID | Work |
+| --- | --- |
+| T001 | Build |
+</pre><p>Sentinel’s separate case and control</p><pre>| ID | Status |
+| --- | --- |
+| T001 |
+</pre><pre>| ID | Status |
+| --- | --- |
+| T001 | Done |
+</pre><pre>--- a/task-map/render.py
++++ b/task-map/render.py
+@@ -40,7 +40,7 @@
+             if not re.fullmatch(&#x27;[A-Z]+[0-9]+&#x27;,key):key=&#x27;L&#x27;+str(i)
+             result=fields.get(&#x27;Result&#x27;,&#x27;&#x27;)
+             state=&#x27;Checked&#x27; if result==&#x27;Complete&#x27; else &#x27;Open&#x27; if result.startswith(&#x27;Pending&#x27;) else &#x27;Progress&#x27;
+-            goal=fields.get(&#x27;Work&#x27;,fields.get(&#x27;Implementation and check&#x27;,fields.get(&#x27;Evidence&#x27;,row[1])))
++            goal=fields.get(&#x27;Work&#x27;,fields.get(&#x27;Implementation and check&#x27;,fields.get(&#x27;Evidence&#x27;,row[1] if len(row)&gt;1 else &#x27;&#x27;)))
+             add(key,goal,fields.get(&#x27;Owner&#x27;,&#x27;Unassigned&#x27;),fields.get(&#x27;Depends on&#x27;,&#x27;&#x27;),state,[&#x27; · &#x27;.join(row)])
+             continue
+         m=re.match(r&#x27;^[-*] \[([xX ])\] (.+)&#x27;,line)
+</pre>Candidate renderer SHA-256 <code>aa1f36cec0da3628db137b62fc58f10e1f86fd400c34b3b1d7a7f03052d64b36</code></details>
+<details><summary>Compass plan</summary><pre>NEXT Sentinel
+
+**Scope:** Local review of Crewcendo&#x27;s Spec Kit task map reader (`parse(src)`) and event applicator (`apply_events(data, raw)`).
+
+**Role Routing:**
+* **Sentinel:** Evaluate documented behavior against the Spec Kit requirements for correctness, edge-case handling in parsing, and state integrity during event application.
+
+**Pass/Stop Conditions:**
+* **Pass:** Sentinel provides evidence-backed improvements or confirms behavior aligns with the spec without identifying contract violations.
+* **STOP:** Sentinel identifies a failure in the contract (e.g., `parse` failing on valid spec formats or `apply_events` violating state invariants) or detects a material change in scope/dependencies.</pre></details><details><summary>Sentinel classification</summary><pre>TEST: 1
+CONTROL: 2
+EXPECTED: A dictionary containing the parsed task T001.
+DIAGNOSIS: The parser fails with `IndexError` when a table header is present but the row contains fewer columns than the header (e.g., a single-column table `| ID | \n | T001 |`). The code assumes `row[1]` exists for any table row, which is not guaranteed if the header and row lengths mismatch.</pre></details><details><summary>Compass route</summary><pre>NEXT Forge
+The parser triggers an `IndexError` when processing table rows with fewer columns than the header, failing to handle mismatched row lengths.</pre></details><details><summary>Original Sentinel follow-up</summary><pre>&quot;{\&quot;inputs\&quot;: [\&quot;| ID | Status |\\n| --- | --- |\\n| T001 |\\n\&quot;], \&quot;results\&quot;: [[\&quot;IndexError\&quot;, \&quot;list index out of range\&quot;]]}\&quot;
+&quot;{\&quot;inputs\&quot;: [\&quot;| ID | Status |\\n| --- | --- |\\n| T001 | Done |\\n\&quot;], \&quot;results\&quot;: [{\&quot;T001\&quot;: {\&quot;status\&quot;: \&quot;Done\&quot;}}]}&quot;</pre></details><details><summary>Compass closing response</summary><pre>### Plan: Crawl 1.1 Local Release Review
+
+**Outcome:** Validate the fix for `IndexError` in `task-map/render.py` and confirm stability of the task-map rendering logic under edge-case inputs.
+
+**Scope:** Local verification of the `render.py` patch. No deployment or external routing.
+
+| ID | Outcome | Owner | Prerequisites | Effort | Status | Acceptance Evidence |
+|---|---|---|---|---|---|---|
+| P1 | Pin role graph &amp; inventory | Compass | None | Low | Pending | Verified role/route manifest |
+| P2 | Execute offline test suite | Forge | P1 | Med | Pending | 0 crashes on provided edge-case inputs |
+| P3 | Validate 10 role contracts | Probe | P2 | Med | Pending | Test results for all 10 roles |
+| P4 | Final recommendation | Compass | P3 | Low | Pending | Sanitized handoff report |
+
+**Critical Path:** P1 $\rightarrow$ P2 $\rightarrow$ P3 $\rightarrow$ P4
+
+**Unresolved Human Decisions:**
+1. **Acceptance:** Does the fix for `IndexError` (handling empty/short rows) meet the required robustness for production task-map rendering?
+2. **Risk Tolerance:** Is the fallback to `row[1]` or empty string acceptable for malformed input rows?
+
+**Residual Risks:**
+* **Data Integrity:** Malformed rows will now render with empty goals instead of crashing, potentially masking upstream data issues.
+* **Scope Drift:** Ensure no changes are made to the production renderer beyond the identified `IndexError` fix.</pre></details>
+<section><h2>Walk completion</h2><p>The three Walk groups have all 12 tracked features accepted. Seven use historical decisions and five passed the current completion checks. All 331 file comparisons across the ten tagged releases from 2.1.9 through 2.1.18 matched. The final release replay reconstructed 18 transfers. Releases 2.1.2–2.1.8 have decision records. These results do not mean every historical pilot received approval.</p><p>The 2.0.7 checkpoint reports no operator decision. The 2.1.1 pilot still lists T10 as pending. Leave both as historical exceptions unless the owner supplies separate dispositions. No new approvals were inferred.</p></section>
+<section><h2>Accepted grader change</h2><p>The owner accepted the narrow VAL-0040 repair. Five repeated-field cases failed before integration. All 12 grader tests now pass. The installed source matches the accepted SHA-256 digest.</p><code>5875ca5ac324a7412ac0c809cc9e52092ddae6ba4636b937823d56d05ac945dd</code></section>
+<details open><summary>Repeat the reader trial offline</summary><pre>1. Extract Crewcendo-Run301-reader.zip into a fresh directory on the Mac. Open Terminal in the Reader folder.
+2. Run python3 -IB replay.py with Python 3.9 or later. No model, network or credentials are needed.
+3. Expect four existing tests on each version. Expect 18 comparison inputs and three changed outcomes. Each pair should run twice.
+4. Open after00.html and after10.html. Select T001. The task is visible but the description is blank. Open after01.html and after11.html. The titles should be Build and Done.
+5. Compare candidate.patch with the two render.py files. No test should change. If a result differs, stop and keep the folder for investigation. Discard the extracted directory to roll back. This test never installs an extension.</pre></details></html>
